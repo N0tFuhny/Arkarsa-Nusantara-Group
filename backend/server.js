@@ -1,0 +1,471 @@
+const path = require('path');
+const dotenv = require('dotenv');
+const envPath = path.join(__dirname, '.env');
+const inheritedPort = process.env.PORT;
+const envResult = dotenv.config({ path: envPath, override: true });
+
+if (envResult.error && envResult.error.code !== 'ENOENT') {
+  throw new Error(`Gagal memuat konfigurasi dari ${envPath}: ${envResult.error.message}`);
+}
+
+for (const name of ['DATABASE_URL', 'JWT_SECRET', 'ADMIN_PASSWORD', 'ADMIN_USERNAME']) {
+  const value = process.env[name];
+  if (!value || !value.trim()) {
+    throw new Error(`Konfigurasi ${name} wajib diatur melalui environment atau ${envPath}`);
+  }
+}
+if (inheritedPort) {
+  process.env.PORT = inheritedPort;
+}
+
+const express = require('express');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+const pool = require('./db');
+const contentConfig = require('../frontend/site-content.json');
+const legacyCorruptedContentPaths = [
+  'delivery.title',
+  'delivery.minimumLabel',
+  'delivery.freeShippingLabel',
+  'hero.badge',
+  'hero.trustFeatures.0',
+  'hero.trustFeatures.1',
+  'hero.trustFeatures.2',
+  'stock.readyLabel',
+  'stock.unavailableLabel',
+  'footer.text',
+  'contact.heroButton',
+  'contact.quoteButton',
+  'contact.headerButton',
+  'contact.mobileButton',
+];
+const legacyHomepageCopy = [
+  { path: 'seo.pageTitle', value: 'Arkarsa Nusantara Group - Supplier Telur Ayam Negeri Premium Jabodetabek' },
+  { path: 'seo.metaDescription', value: 'Pemasok Telur Ayam Negeri Premium B2B untuk Bakery, Toko Kue & Grosir Sembako Jabodetabek. Garansi retur 100%, stok stabil & harga tangan pertama Rp 22.500/kg.' },
+  { path: 'hero.titleStart', value: 'Solusi Rantai Pasok Telur Segar, ' },
+  { path: 'hero.titleHighlight', value: 'Andal & Tepat Waktu' },
+  { path: 'hero.descriptionEnd', value: '. Cangkang bersih, ukuran seragam, dan garansi retur 100%.' },
+  { path: 'hero.trustFeatures.1', value: 'Cangkang Kokoh' },
+  { path: 'advantages.items.1.title', value: 'Garansi Retur 100%' },
+  { path: 'delivery.title', value: 'Pengiriman & Gratis Ongkir' },
+  { path: 'delivery.minimumValue', value: '750 kg (50 ikat)' }
+];
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+const JWT_SECRET = process.env.JWT_SECRET;
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
+const ADMIN_PATH = process.env.ADMIN_PATH || '/admin.html';
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const projectRoot = path.resolve(__dirname, '..');
+const frontendRoot = path.join(projectRoot, 'frontend');
+
+if (ADMIN_PATH !== '/admin.html' && !/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(ADMIN_PATH)) {
+  throw new Error('ADMIN_PATH harus berupa path URL, misalnya /admin.html atau /panel-internal-acak');
+}
+if (IS_PRODUCTION && !process.env.ADMIN_PATH) {
+  throw new Error('ADMIN_PATH wajib diatur di production agar route admin tidak memakai alamat default.');
+}
+if (IS_PRODUCTION && JWT_SECRET.length < 32) {
+  throw new Error('JWT_SECRET harus memiliki minimal 32 karakter di production.');
+}
+if (IS_PRODUCTION && process.env.ADMIN_PASSWORD.length < 16) {
+  throw new Error('ADMIN_PASSWORD harus memiliki minimal 16 karakter di production.');
+}
+
+function matchesContentSchema(value, template) {
+  if (typeof template === 'string') {
+    return typeof value === 'string' && value.length <= 2000 && !value.includes('\0');
+  }
+
+  if (Array.isArray(template)) {
+    return Array.isArray(value) &&
+      value.length === template.length &&
+      template.every((item, index) => matchesContentSchema(value[index], item));
+  }
+
+  if (template && typeof template === 'object') {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    const expectedKeys = Object.keys(template).sort();
+    const actualKeys = Object.keys(value).sort();
+    return expectedKeys.length === actualKeys.length &&
+      expectedKeys.every((key, index) =>
+        key === actualKeys[index] && matchesContentSchema(value[key], template[key])
+      );
+  }
+
+  return false;
+}
+
+function migrateContent(savedContent) {
+  function merge(defaultValue, savedValue) {
+    if (typeof defaultValue === 'string') {
+      return typeof savedValue === 'string' ? savedValue : defaultValue;
+    }
+
+    if (Array.isArray(defaultValue)) {
+      return defaultValue.map((value, index) => merge(value, Array.isArray(savedValue) ? savedValue[index] : undefined));
+    }
+
+    return Object.fromEntries(
+      Object.entries(defaultValue).map(([key, value]) => [
+        key,
+        merge(value, savedValue && typeof savedValue === 'object' ? savedValue[key] : undefined)
+      ])
+    );
+  }
+
+  const migrated = merge(contentConfig.defaults, savedContent);
+  if (savedContent && typeof savedContent === 'object') {
+    for (const { path: contentPath, value: oldValue } of legacyHomepageCopy) {
+      const pathParts = contentPath.split('.');
+      const savedValue = pathParts.reduce((current, key) => current && current[key], savedContent);
+      if (savedValue === oldValue) {
+        const parent = pathParts.slice(0, -1).reduce((current, key) => current[key], migrated);
+        parent[pathParts[pathParts.length - 1]] = pathParts.reduce(
+          (current, key) => current[key],
+          contentConfig.defaults
+        );
+      }
+    }
+
+    const legacyDeliveryCopy = [
+      {
+        path: 'seo.openGraphDescription',
+        oldValue: 'Suplai telur segar Grade A langsung dari kandang. Harga penetrasi {price}/kg. Garansi retur 100% & Bebas Ongkir radius 5 km.'
+      },
+      {
+        path: 'contact.whatsappMessages.quote',
+        oldValue: 'Halo Tim Sales Arkarsa Nusantara Group, mohon bantu siapkan penawaran harga resmi untuk kebutuhan usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJumlah kebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon sertakan MOQ, ongkos kirim, dan estimasi pengiriman. Terima kasih.'
+      },
+      {
+        path: 'hero.trustFeatures.2',
+        oldValue: 'Bebas Ongkir 5 Km'
+      },
+      {
+        path: 'advantages.items.2.descriptionEnd',
+        oldValue: ' khusus radius 5 km (Jatiasih & sekitarnya).'
+      }
+    ];
+    for (const { path: contentPath, oldValue } of legacyDeliveryCopy) {
+      const pathParts = contentPath.split('.');
+      const savedValue = pathParts.reduce((value, key) => value && value[key], savedContent);
+      if (savedValue === oldValue) {
+        const parentPath = pathParts.slice(0, -1);
+        const parent = parentPath.reduce((value, key) => value[key], migrated);
+        parent[pathParts[pathParts.length - 1]] = parentPath
+          .concat(pathParts[pathParts.length - 1])
+          .reduce((value, key) => value[key], contentConfig.defaults);
+      }
+    }
+
+    const savedMessage = savedContent.contact && savedContent.contact.whatsappMessage;
+    if (typeof savedMessage === 'string' && savedMessage.trim()) {
+      const defaultMessages = contentConfig.defaults.contact.whatsappMessages;
+      migrated.contact.whatsappMessages = Object.fromEntries(
+        Object.keys(defaultMessages).map((key) => [key, defaultMessages[key]])
+      );
+    }
+  }
+
+  return migrated;
+}
+
+if (process.env.TRUST_PROXY === 'true') {
+  app.set('trust proxy', 1);
+}
+app.use(express.json({ limit: '100kb' }));
+
+// -------------------------------------------------------------
+// 1. PUBLIC ENDPOINT: Diambil oleh Landing Page (index.html)
+// -------------------------------------------------------------
+app.get('/api/settings', async (req, res) => {
+  try {
+    const result = await pool.query(
+      'SELECT price_per_kg, price_per_crate, is_stock_ready, content FROM site_settings ORDER BY id DESC LIMIT 1'
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Data setting tidak ditemukan' });
+    }
+    res.json({
+      success: true,
+      data: {
+        ...result.rows[0],
+        content: matchesContentSchema(result.rows[0].content, contentConfig.defaults) &&
+          /^\d{8,15}$/.test(result.rows[0].content.contact.whatsappNumber)
+          ? result.rows[0].content
+          : contentConfig.defaults
+      }
+    });
+  } catch (err) {
+    console.error('Error fetching settings:', err);
+    res.status(500).json({ success: false, message: 'Server Internal Error' });
+  }
+});
+
+// -------------------------------------------------------------
+// 2. AUTH ENDPOINT: Login Admin
+// -------------------------------------------------------------
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_FAILURES = 8;
+const loginFailures = new Map();
+let lastLoginFailureCleanup = Date.now();
+
+function trackLoginAttempt(req, res, next) {
+  const key = req.ip || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const attempt = loginFailures.get(key);
+  if (attempt && attempt.resetAt <= now) loginFailures.delete(key);
+  if (loginFailures.size > 0 && (loginFailures.size > 1000 || now - lastLoginFailureCleanup >= LOGIN_WINDOW_MS)) {
+    for (const [address, record] of loginFailures) {
+      if (record.resetAt <= now) loginFailures.delete(address);
+    }
+    lastLoginFailureCleanup = now;
+  }
+  if (attempt && attempt.resetAt > now && attempt.count >= LOGIN_MAX_FAILURES) {
+    return res.status(429).json({
+      success: false,
+      message: 'Terlalu banyak percobaan masuk. Coba lagi dalam 15 menit.'
+    });
+  }
+  req.loginAttemptKey = key;
+  next();
+}
+
+function recordLoginFailure(req) {
+  const now = Date.now();
+  const current = loginFailures.get(req.loginAttemptKey);
+  if (!current || current.resetAt <= now) {
+    loginFailures.set(req.loginAttemptKey, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+    return;
+  }
+  current.count += 1;
+}
+
+app.post('/api/admin/login', trackLoginAttempt, async (req, res) => {
+  const { username, password } = req.body || {};
+  if (typeof username !== 'string' || typeof password !== 'string' || !username.trim() || !password) {
+    return res.status(400).json({ success: false, message: 'Username dan password wajib diisi' });
+  }
+  if (username.trim() !== ADMIN_USERNAME) {
+    recordLoginFailure(req);
+    return res.status(401).json({ success: false, message: 'Username atau password salah' });
+  }
+
+  try {
+    const userResult = await pool.query(
+      'SELECT id, username, password_hash FROM admin_users WHERE username = $1',
+      [username.trim()]
+    );
+    if (userResult.rows.length === 0) {
+      recordLoginFailure(req);
+      return res.status(401).json({ success: false, message: 'Username atau password salah' });
+    }
+
+    const user = userResult.rows[0];
+    const validPassword = await bcrypt.compare(password, user.password_hash);
+    if (!validPassword) {
+      recordLoginFailure(req);
+      return res.status(401).json({ success: false, message: 'Username atau password salah' });
+    }
+
+    loginFailures.delete(req.loginAttemptKey);
+
+    const token = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      { expiresIn: '8h' }
+    );
+
+    res.json({ success: true, message: 'Login Berhasil', token });
+  } catch (err) {
+    console.error('Error logging in:', err);
+    res.status(500).json({ success: false, message: 'Server Internal Error' });
+  }
+});
+
+// MIDDLEWARE AUTHENTICATION (Cek JWT Token)
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+  
+  if (!token) {
+    return res.status(401).json({ success: false, message: 'Akses ditolak, token tidak ditemukan' });
+  }
+
+  jwt.verify(token, JWT_SECRET, (err, user) => {
+    if (err) {
+      return res.status(403).json({ success: false, message: 'Token tidak valid atau kadaluwarsa' });
+    }
+    req.user = user;
+    next();
+  });
+};
+
+// -------------------------------------------------------------
+// 3. PRIVATE ENDPOINT: Update Data dari Admin Panel (admin.html)
+// -------------------------------------------------------------
+app.put('/api/admin/settings', authenticateToken, async (req, res) => {
+  const { price_per_kg, price_per_crate, is_stock_ready, content } = req.body || {};
+  const calculatedCratePrice = price_per_kg * 15;
+  if (
+    !Number.isSafeInteger(price_per_kg) ||
+    price_per_kg <= 0 ||
+    !Number.isSafeInteger(calculatedCratePrice) ||
+    (price_per_crate !== undefined && price_per_crate !== calculatedCratePrice) ||
+    typeof is_stock_ready !== 'boolean'
+  ) {
+    return res.status(400).json({ success: false, message: 'Harga atau status stok tidak valid' });
+  }
+  if (
+    content !== undefined &&
+    (!matchesContentSchema(content, contentConfig.defaults) ||
+      !/^\d{8,15}$/.test(content.contact.whatsappNumber))
+  ) {
+    return res.status(400).json({ success: false, message: 'Konten website atau nomor WhatsApp tidak valid' });
+  }
+
+  try {
+    const updateQuery = `
+      UPDATE site_settings 
+      SET price_per_kg = $1, 
+          price_per_crate = $2, 
+          is_stock_ready = $3, 
+          content = COALESCE($4::jsonb, content),
+          updated_at = NOW() 
+      WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+      RETURNING *;
+    `;
+    const result = await pool.query(updateQuery, [
+      price_per_kg,
+      calculatedCratePrice,
+      is_stock_ready,
+      content === undefined ? null : JSON.stringify(content)
+    ]);
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Data setting tidak ditemukan' });
+    }
+
+    res.json({ 
+      success: true, 
+      message: 'Data landing page berhasil diperbarui!', 
+      data: result.rows[0] 
+    });
+  } catch (err) {
+    console.error('Error updating settings:', err);
+    res.status(500).json({ success: false, message: 'Gagal memperbarui data' });
+  }
+});
+
+const publicFiles = {
+  '/': 'index.html',
+  '/index.html': 'index.html',
+  [ADMIN_PATH]: 'admin.html',
+  '/admin.css': 'admin.css',
+  '/styles.css': 'styles.css',
+  '/admin.js': 'admin.js',
+  '/landing.js': 'landing.js',
+  '/site-content.json': 'site-content.json',
+  '/arkarsa_nusantara_group_logo.jpeg': 'arkarsa_nusantara_group_logo.jpeg'
+};
+
+app.get(Object.keys(publicFiles), (req, res, next) => {
+  res.sendFile(path.join(frontendRoot, publicFiles[req.path]), (err) => {
+    if (err) next(err);
+  });
+});
+
+// Start Server
+async function startServer() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS admin_users (
+      id BIGSERIAL PRIMARY KEY,
+      username TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS site_settings (
+      id BIGSERIAL PRIMARY KEY,
+      price_per_kg BIGINT NOT NULL DEFAULT 0,
+      price_per_crate BIGINT NOT NULL DEFAULT 0,
+      is_stock_ready BOOLEAN NOT NULL DEFAULT FALSE,
+      content JSONB NOT NULL DEFAULT '{}'::jsonb,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+  await pool.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS content JSONB');
+  await pool.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()');
+  const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+  await pool.query(
+    `INSERT INTO admin_users (username, password_hash)
+     VALUES ($1, $2)
+     ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash`,
+    [ADMIN_USERNAME, adminPasswordHash]
+  );
+  await pool.query(
+    `INSERT INTO site_settings (price_per_kg, price_per_crate, is_stock_ready, content)
+     SELECT 0, 0, FALSE, $1::jsonb
+     WHERE NOT EXISTS (SELECT 1 FROM site_settings)`,
+    [JSON.stringify(contentConfig.defaults)]
+  );
+  const currentSettings = await pool.query(
+    'SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1'
+  );
+  if (currentSettings.rows.length > 0) {
+    const { id, content } = currentSettings.rows[0];
+    const migratedContent = migrateContent(content);
+    await pool.query(
+      'UPDATE site_settings SET content = $1::jsonb WHERE id = $2',
+      [JSON.stringify(migratedContent), id]
+    );
+  }
+  await pool.query(
+    `UPDATE site_settings
+     SET content = jsonb_set(content, '{seo,metaDescription}', to_jsonb($1::text))
+     WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+       AND content->'seo'->>'metaDescription' = $2`,
+    [
+      contentConfig.defaults.seo.metaDescription,
+      'Pemasok Telur Ayam Negeri Premium B2B untuk Bakery, Toko Kue & Grosir Sembako Jabodetabek. Garansi retur 100%, stok stabil & harga tangan pertama Rp 22.500/kg.'
+    ]
+  );
+  await pool.query(
+    `UPDATE site_settings
+     SET content = jsonb_set(content, '{seo,pageTitle}', to_jsonb($1::text))
+     WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+       AND content->'seo'->>'pageTitle' = $2`,
+    [
+      contentConfig.defaults.seo.pageTitle,
+      'Arkarsa Nusantara Group - Supplier Telur Ayam Negeri Premium Jabodetabek'
+    ]
+  );
+  await pool.query(
+    `UPDATE site_settings
+     SET content = jsonb_set(content, '{seo,openGraphDescription}', to_jsonb($1::text))
+     WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+       AND content->'seo'->>'openGraphDescription' = $2`,
+    [
+      contentConfig.defaults.seo.openGraphDescription,
+      'Suplai telur segar Grade A langsung dari kandang. Harga penetrasi Rp 22.500/kg. Garansi retur 100% & Bebas Ongkir radius 5 km.'
+    ]
+  );
+  for (const contentPath of legacyCorruptedContentPaths) {
+    const pathParts = contentPath.split('.');
+    await pool.query(
+      `UPDATE site_settings
+       SET content = jsonb_set(content, $1::text[], to_jsonb($2::text), true)
+       WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+         AND content #>> $1::text[] LIKE '?%'`,
+       [pathParts, pathParts.reduce((value, key) => value[key], contentConfig.defaults)]
+    );
+  }
+
+  app.listen(PORT, () => {
+    console.log(`🚀 Server Back-End Arkarsa berjalan di http://localhost:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Gagal menyiapkan database atau menjalankan server:', err);
+  process.exitCode = 1;
+});

@@ -1,0 +1,29 @@
+# Runtime secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and generated files
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+dist/
+build/
+.cache/
+coverage/
+.nyc_output/
+.render/
+.vercel/
+
+# Local operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

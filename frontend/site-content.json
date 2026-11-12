@@ -1,0 +1,316 @@
+{
+  "defaults": {
+    "seo": {
+      "pageTitle": "Arkarsa Nusantara Group | Pasokan Pangan B2B Jabodetabek",
+      "metaDescription": "Pemasok telur ayam negeri untuk bakery, toko kue, grosir dan agen di Jabodetabek. Pasokan terjadwal, penawaran transparan, dan layanan B2B.",
+      "openGraphTitle": "Arkarsa Nusantara Group | Pasokan Pangan B2B",
+      "openGraphDescription": "Pasokan telur untuk kebutuhan bisnis Anda. Diskusikan volume, harga, ketersediaan, dan jadwal pengiriman dengan tim sales.",
+      "businessDescription": "Distributor dan pemasok telur ayam negeri untuk bakery, toko kue, grosir dan agen di area Jabodetabek.",
+      "areaServed": "Jabodetabek",
+      "addressLocality": "Bekasi",
+      "addressRegion": "Jawa Barat",
+      "addressCountry": "ID"
+    },
+    "brand": {
+      "name": "ARKARSA NUSANTARA",
+      "sub": "GROUP",
+      "descriptor": "SUPPLY & DISTRIBUTION"
+    },
+    "navigation": {
+      "capabilities": "Layanan",
+      "sectors": "Industri",
+      "delivery": "Distribusi",
+      "about": "Tentang kami",
+      "routinePrompt": "Kebutuhan pasokan rutin?",
+      "routineLink": "Bicara dengan tim kami",
+      "secondaryAction": "Lihat cara kami bekerja",
+      "utilityStockReady": "Melayani pesanan bisnis di Jabodetabek",
+      "utilityStockCheck": "Ketersediaan stok dikonfirmasi oleh tim sales",
+      "partnerLabel": "MITRA PASOKAN ANDA",
+      "regionLabel": "JABODETABEK - INDONESIA"
+    },
+    "contact": {
+      "whatsappNumber": "6281278060632",
+      "headerButton": "Hubungi sales",
+      "heroButton": "Jadwalkan kebutuhan pasokan",
+      "quoteButton": "Minta penawaran pasokan",
+      "mobileButton": "Hubungi sales via WhatsApp",
+      "whatsappMessages": {
+        "header": "Halo Tim Arkarsa Nusantara Group, saya ingin mendiskusikan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan pilihan jadwal pengiriman. Terima kasih.",
+        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
+        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
+        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
+      }
+    },
+    "stock": {
+      "readyLabel": "STOK SIAP DIJADWALKAN",
+      "unavailableLabel": "KETERSEDIAAN DIKONFIRMASI SALES"
+    },
+    "hero": {
+      "badge": "MITRA PASOKAN PANGAN B2B · JABODETABEK",
+      "titleStart": "Pasokan yang terjaga.",
+      "titleHighlight": "Operasional yang lancar.",
+      "descriptionStart": "Telur ayam negeri pilihan untuk kebutuhan rutin ",
+      "bakeryAudience": "bakery dan toko kue",
+      "descriptionMiddle": " maupun ",
+      "groceryAudience": "grosir dan agen",
+      "descriptionEnd": ". Kami membantu bisnis Anda mendapatkan kualitas konsisten dengan pengiriman yang dapat direncanakan.",
+      "operationsLabel": "STATUS OPERASIONAL",
+      "operationsUpdateLabel": "SUPPLY UPDATE",
+      "priceLabel": "HARGA REFERENSI",
+      "priceUnit": "/ kg",
+      "crateUnit": "Peti 15 kg",
+      "priceDisclaimer": "Harga mengikuti kondisi pasar. Konfirmasi harga dan ketersediaan sebelum pemesanan.",
+      "trustFeatures": [
+        "Sortir Harian",
+        "Pasokan terjadwal",
+        "Pengiriman terkoordinasi"
+      ]
+    },
+    "proof": {
+      "eyebrow": "DIBANGUN UNTUK KEBUTUHAN USAHA",
+      "title": "Pasokan bahan baku yang bisa Anda andalkan setiap hari.",
+      "items": [
+        { "code": "A1", "title": "Standar mutu terjaga", "description": "Sortir dan pengecekan rutin" },
+        { "code": "B2B", "title": "Skema sesuai volume", "description": "Untuk usaha dan distributor" },
+        { "code": "JKT", "title": "Pengiriman regional", "description": "Jabodetabek dan sekitarnya" }
+      ]
+    },
+    "advantages": {
+      "title": "Pasokan dirancang untuk usaha yang terus bergerak.",
+      "eyebrow": "KEMAMPUAN OPERASIONAL",
+      "lead": "Dari konsistensi produk hingga koordinasi pengiriman, kami menyederhanakan kebutuhan pasokan harian agar tim Anda bisa fokus melayani pelanggan.",
+      "items": [
+        {
+          "label": "01 / MUTU",
+          "title": "Mutu pilihan, sortir harian",
+          "description": "Telur segar disortir untuk mendapatkan cangkang bersih dan ukuran yang seragam."
+        },
+        {
+          "label": "02 / KEAMANAN",
+          "title": "Penanganan dan garansi",
+          "description": "Kami membantu menangani laporan produk rusak saat penerimaan sesuai ketentuan yang disepakati."
+        },
+        {
+          "label": "03 / JANGKAUAN",
+          "title": "Jangkauan distribusi",
+          "descriptionStart": "Pengiriman ke lokasi usaha secara terkoordinasi. ",
+          "descriptionHighlight": "Pilihan ongkir tersedia",
+          "descriptionEnd": " sesuai volume pesanan dan area layanan."
+        },
+        {
+          "label": "04 / NILAI",
+          "title": "Harga yang mudah direncanakan",
+          "descriptionStart": "Harga mengikuti pasar harian. ",
+          "descriptionEnd": " untuk membantu menyusun kebutuhan usaha."
+        }
+      ]
+    },
+    "solutions": {
+      "title": "Solusi untuk setiap alur bisnis.",
+      "eyebrow": "KAMI MEMAHAMI PROSES ANDA",
+      "lead": "Rencana suplai yang menyesuaikan karakter produksi, penyimpanan, dan distribusi setiap mitra.",
+      "cards": [
+        {
+          "badge": "PRODUKSI PANGAN",
+          "title": "Bakery, Pastry & Toko Kue",
+          "summary": "Pasokan terukur agar standar resep dan ritme produksi Anda tetap terjaga.",
+          "points": [
+            {
+              "lead": "Kualitas konsisten:",
+              "text": " mendukung hasil adonan di setiap batch."
+            },
+            {
+              "lead": "Pengiriman terencana:",
+              "text": " membantu menjaga ketersediaan bahan baku."
+            },
+            {
+              "lead": "Pasokan berulang:",
+              "text": " disesuaikan dengan jadwal produksi Anda."
+            }
+          ]
+        },
+        {
+          "badge": "DISTRIBUSI & RETAIL",
+          "title": "Grosir Sembako & Agen Telur",
+          "summary": "Penanganan dan koordinasi pengiriman untuk menjaga perputaran stok.",
+          "points": [
+            {
+              "lead": "Kemasan siap salur:",
+              "text": " mudah ditata saat penerimaan."
+            },
+            {
+              "lead": "Volume fleksibel:",
+              "text": " bicarakan kebutuhan rutin maupun musiman."
+            },
+            {
+              "lead": "Dukungan penawaran:",
+              "text": " konfirmasi harga berdasarkan kebutuhan Anda."
+            }
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "eyebrow": "DISTRIBUSI & PENGIRIMAN",
+      "title": "Jadwal jelas. Penerimaan lebih siap.",
+      "description": "Tim kami membantu mencocokkan volume pesanan dan cakupan layanan sebelum jadwal pengiriman disepakati.",
+      "minimumLabel": "Minimum pemesanan",
+      "minimumValue": "Diskusikan volume dengan sales",
+      "freeShippingLabel": "Cakupan layanan",
+      "freeShippingValue": "Jabodetabek dan area sekitar, berdasarkan alamat tujuan.",
+      "noteTitle": "CATATAN PENGIRIMAN",
+      "noteDescription": "Biaya dan estimasi waktu dikonfirmasi berdasarkan jumlah, alamat, serta jadwal pemesanan."
+    },
+    "about": {
+      "eyebrow": "TENTANG ARKARSA",
+      "title": "Rantai pasok yang dibangun dari hubungan jangka panjang.",
+      "description": "Kami bekerja bersama pelaku usaha pangan untuk menjaga ketersediaan bahan baku dengan komunikasi yang jelas dan layanan yang dapat diandalkan.",
+      "link": "Kenali layanan kami",
+      "pointOne": "Komunikasi langsung dengan tim sales.",
+      "pointTwo": "Penawaran mengikuti kebutuhan usaha Anda."
+    },
+    "contactSection": {
+      "eyebrow": "MULAI DARI KEBUTUHAN ANDA",
+      "title": "Mari rencanakan pasokan berikutnya.",
+      "description": "Sampaikan jenis usaha, volume, dan lokasi Anda. Tim sales kami akan membantu menyiapkan informasi yang sesuai.",
+      "supportNote": "Tim sales siap membantu kebutuhan B2B Anda"
+    },
+    "footer": {
+      "brand": "ARKARSA NUSANTARA GROUP",
+      "descriptor": "SUPPLY & DISTRIBUTION",
+      "backToTop": "KEMBALI KE ATAS",
+      "region": "BEKASI - JAWA BARAT - INDONESIA",
+      "tagline": "MITRA PASOKAN PANGAN B2B",
+      "text": "© 2026 Arkarsa Nusantara Group. Mitra pasokan pangan untuk bisnis Indonesia."
+    }
+  },
+  "fields": [
+    { "path": "seo.pageTitle", "section": "SEO", "label": "Judul halaman", "multiline": false },
+    { "path": "seo.metaDescription", "section": "SEO", "label": "Deskripsi halaman (gunakan {price} untuk harga/kg)", "multiline": true },
+    { "path": "seo.openGraphTitle", "section": "SEO", "label": "Judul preview tautan", "multiline": false },
+    { "path": "seo.openGraphDescription", "section": "SEO", "label": "Deskripsi preview tautan (gunakan {price} untuk harga/kg)", "multiline": true },
+    { "path": "seo.businessDescription", "section": "SEO", "label": "Deskripsi bisnis terstruktur", "multiline": true },
+    { "path": "seo.areaServed", "section": "SEO", "label": "Area layanan", "multiline": false },
+    { "path": "seo.addressLocality", "section": "SEO", "label": "Kota/alamat bisnis", "multiline": false },
+    { "path": "seo.addressRegion", "section": "SEO", "label": "Provinsi/wilayah", "multiline": false },
+    { "path": "seo.addressCountry", "section": "SEO", "label": "Kode negara", "multiline": false },
+    { "path": "brand.descriptor", "section": "Brand & kontak", "label": "Deskriptor brand di header", "multiline": false },
+    { "path": "brand.name", "section": "Brand & kontak", "label": "Nama brand", "multiline": false },
+    { "path": "brand.sub", "section": "Brand & kontak", "label": "Subnama brand", "multiline": false },
+    { "path": "contact.whatsappNumber", "section": "Brand & kontak", "label": "Nomor WhatsApp sales (format internasional, angka saja)", "multiline": false },
+    { "path": "contact.headerButton", "section": "Brand & kontak", "label": "Tombol kontak di navigasi", "multiline": false },
+    { "path": "contact.heroButton", "section": "Brand & kontak", "label": "Tombol jadwalkan pasokan", "multiline": false },
+    { "path": "contact.quoteButton", "section": "Brand & kontak", "label": "Tombol minta penawaran", "multiline": false },
+    { "path": "contact.mobileButton", "section": "Brand & kontak", "label": "Tombol kontak mobile", "multiline": false },
+    { "path": "navigation.capabilities", "section": "Navigasi & beranda", "label": "Menu layanan", "multiline": false },
+    { "path": "navigation.sectors", "section": "Navigasi & beranda", "label": "Menu industri", "multiline": false },
+    { "path": "navigation.delivery", "section": "Navigasi & beranda", "label": "Menu distribusi", "multiline": false },
+    { "path": "navigation.about", "section": "Navigasi & beranda", "label": "Menu tentang kami", "multiline": false },
+    { "path": "navigation.routinePrompt", "section": "Navigasi & beranda", "label": "Pengantar tautan kontak atas", "multiline": false },
+    { "path": "navigation.routineLink", "section": "Navigasi & beranda", "label": "Tautan kontak atas", "multiline": false },
+    { "path": "navigation.secondaryAction", "section": "Navigasi & beranda", "label": "Tautan sekunder hero", "multiline": false },
+    { "path": "navigation.utilityStockReady", "section": "Navigasi & beranda", "label": "Pesan bar atas saat pasokan siap", "multiline": false },
+    { "path": "navigation.utilityStockCheck", "section": "Navigasi & beranda", "label": "Pesan bar atas saat stok perlu konfirmasi", "multiline": false },
+    { "path": "navigation.partnerLabel", "section": "Navigasi & beranda", "label": "Label bawah hero", "multiline": false },
+    { "path": "navigation.regionLabel", "section": "Navigasi & beranda", "label": "Wilayah bawah hero", "multiline": false },
+    { "path": "contact.whatsappMessages.header", "section": "Pesan untuk sales", "label": "Pesan kontak dari navigasi (gunakan {price} untuk harga/kg)", "multiline": true },
+    { "path": "contact.whatsappMessages.hero", "section": "Pesan untuk sales", "label": "Pesan jadwalkan pasokan (gunakan {price} dan {cratePrice})", "multiline": true },
+    { "path": "contact.whatsappMessages.quote", "section": "Pesan untuk sales", "label": "Pesan minta penawaran (gunakan {price} dan {cratePrice})", "multiline": true },
+    { "path": "contact.whatsappMessages.mobile", "section": "Pesan untuk sales", "label": "Pesan kontak mobile (gunakan {price} untuk harga/kg)", "multiline": true },
+    { "path": "stock.readyLabel", "section": "Harga & ketersediaan", "label": "Label pasokan siap dijadwalkan", "multiline": false },
+    { "path": "stock.unavailableLabel", "section": "Harga & ketersediaan", "label": "Label perlu konfirmasi sales", "multiline": false },
+    { "path": "hero.badge", "section": "Harga & ketersediaan", "label": "Label mitra pasokan", "multiline": false },
+    { "path": "hero.operationsLabel", "section": "Harga & ketersediaan", "label": "Label status operasional", "multiline": false },
+    { "path": "hero.operationsUpdateLabel", "section": "Harga & ketersediaan", "label": "Label pembaruan kartu pasokan", "multiline": false },
+    { "path": "hero.titleStart", "section": "Harga & ketersediaan", "label": "Judul utama, bagian pertama", "multiline": false },
+    { "path": "hero.titleHighlight", "section": "Harga & ketersediaan", "label": "Judul utama, sorotan", "multiline": false },
+    { "path": "hero.descriptionStart", "section": "Harga & ketersediaan", "label": "Deskripsi utama, pembuka", "multiline": true },
+    { "path": "hero.bakeryAudience", "section": "Harga & ketersediaan", "label": "Segmen bakery dan toko kue", "multiline": false },
+    { "path": "hero.descriptionMiddle", "section": "Harga & ketersediaan", "label": "Penghubung deskripsi", "multiline": false },
+    { "path": "hero.groceryAudience", "section": "Harga & ketersediaan", "label": "Segmen grosir dan agen", "multiline": false },
+    { "path": "hero.descriptionEnd", "section": "Harga & ketersediaan", "label": "Deskripsi utama, penutup", "multiline": true },
+    { "path": "hero.priceLabel", "section": "Harga & ketersediaan", "label": "Label harga referensi", "multiline": false },
+    { "path": "hero.priceUnit", "section": "Harga & ketersediaan", "label": "Satuan harga per kg", "multiline": false },
+    { "path": "hero.crateUnit", "section": "Harga & ketersediaan", "label": "Satuan harga per peti", "multiline": false },
+    { "path": "hero.priceDisclaimer", "section": "Harga & ketersediaan", "label": "Catatan harga dan ketersediaan", "multiline": true },
+    { "path": "hero.trustFeatures.0", "section": "Harga & ketersediaan", "label": "Poin layanan singkat 1", "multiline": false },
+    { "path": "hero.trustFeatures.1", "section": "Harga & ketersediaan", "label": "Poin layanan singkat 2", "multiline": false },
+    { "path": "hero.trustFeatures.2", "section": "Harga & ketersediaan", "label": "Poin layanan singkat 3", "multiline": false },
+    { "path": "proof.eyebrow", "section": "Ringkasan layanan", "label": "Label bagian", "multiline": false },
+    { "path": "proof.title", "section": "Ringkasan layanan", "label": "Judul ringkasan", "multiline": false },
+    { "path": "proof.items.0.code", "section": "Ringkasan layanan", "label": "Kode poin 1", "multiline": false },
+    { "path": "proof.items.0.title", "section": "Ringkasan layanan", "label": "Judul poin 1", "multiline": false },
+    { "path": "proof.items.0.description", "section": "Ringkasan layanan", "label": "Deskripsi poin 1", "multiline": false },
+    { "path": "proof.items.1.code", "section": "Ringkasan layanan", "label": "Kode poin 2", "multiline": false },
+    { "path": "proof.items.1.title", "section": "Ringkasan layanan", "label": "Judul poin 2", "multiline": false },
+    { "path": "proof.items.1.description", "section": "Ringkasan layanan", "label": "Deskripsi poin 2", "multiline": false },
+    { "path": "proof.items.2.code", "section": "Ringkasan layanan", "label": "Kode poin 3", "multiline": false },
+    { "path": "proof.items.2.title", "section": "Ringkasan layanan", "label": "Judul poin 3", "multiline": false },
+    { "path": "proof.items.2.description", "section": "Ringkasan layanan", "label": "Deskripsi poin 3", "multiline": false },
+    { "path": "advantages.title", "section": "Layanan pasokan", "label": "Judul bagian kemampuan", "multiline": false },
+    { "path": "advantages.eyebrow", "section": "Layanan pasokan", "label": "Label bagian kemampuan", "multiline": false },
+    { "path": "advantages.lead", "section": "Layanan pasokan", "label": "Pengantar bagian kemampuan", "multiline": true },
+    { "path": "advantages.items.0.label", "section": "Layanan pasokan", "label": "Kategori layanan 1", "multiline": false },
+    { "path": "advantages.items.0.title", "section": "Layanan pasokan", "label": "Mutu, judul", "multiline": false },
+    { "path": "advantages.items.0.description", "section": "Layanan pasokan", "label": "Mutu, deskripsi", "multiline": true },
+    { "path": "advantages.items.1.title", "section": "Layanan pasokan", "label": "Penanganan produk, judul", "multiline": false },
+    { "path": "advantages.items.1.label", "section": "Layanan pasokan", "label": "Kategori layanan 2", "multiline": false },
+    { "path": "advantages.items.1.description", "section": "Layanan pasokan", "label": "Penanganan produk, deskripsi", "multiline": true },
+    { "path": "advantages.items.2.title", "section": "Layanan pasokan", "label": "Jangkauan distribusi, judul", "multiline": false },
+    { "path": "advantages.items.2.label", "section": "Layanan pasokan", "label": "Kategori layanan 3", "multiline": false },
+    { "path": "advantages.items.2.descriptionStart", "section": "Layanan pasokan", "label": "Jangkauan, bagian pembuka", "multiline": true },
+    { "path": "advantages.items.2.descriptionHighlight", "section": "Layanan pasokan", "label": "Jangkauan, sorotan", "multiline": false },
+    { "path": "advantages.items.2.descriptionEnd", "section": "Layanan pasokan", "label": "Jangkauan, bagian penutup", "multiline": false },
+    { "path": "advantages.items.3.title", "section": "Layanan pasokan", "label": "Harga, judul", "multiline": false },
+    { "path": "advantages.items.3.label", "section": "Layanan pasokan", "label": "Kategori layanan 4", "multiline": false },
+    { "path": "advantages.items.3.descriptionStart", "section": "Layanan pasokan", "label": "Harga, bagian pembuka", "multiline": false },
+    { "path": "advantages.items.3.descriptionEnd", "section": "Layanan pasokan", "label": "Harga, bagian penutup", "multiline": false },
+    { "path": "solutions.title", "section": "Industri mitra", "label": "Judul bagian industri", "multiline": false },
+    { "path": "solutions.eyebrow", "section": "Industri mitra", "label": "Label bagian industri", "multiline": false },
+    { "path": "solutions.lead", "section": "Industri mitra", "label": "Pengantar bagian industri", "multiline": true },
+    { "path": "solutions.cards.0.badge", "section": "Industri mitra", "label": "Bakery, kategori", "multiline": false },
+    { "path": "solutions.cards.0.title", "section": "Industri mitra", "label": "Bakery, judul", "multiline": false },
+    { "path": "solutions.cards.0.summary", "section": "Industri mitra", "label": "Bakery, pengantar", "multiline": true },
+    { "path": "solutions.cards.0.points.0.lead", "section": "Industri mitra", "label": "Bakery, poin 1, judul", "multiline": false },
+    { "path": "solutions.cards.0.points.0.text", "section": "Industri mitra", "label": "Bakery, poin 1, deskripsi", "multiline": true },
+    { "path": "solutions.cards.0.points.1.lead", "section": "Industri mitra", "label": "Bakery, poin 2, judul", "multiline": false },
+    { "path": "solutions.cards.0.points.1.text", "section": "Industri mitra", "label": "Bakery, poin 2, deskripsi", "multiline": true },
+    { "path": "solutions.cards.0.points.2.lead", "section": "Industri mitra", "label": "Bakery, poin 3, judul", "multiline": false },
+    { "path": "solutions.cards.0.points.2.text", "section": "Industri mitra", "label": "Bakery, poin 3, deskripsi", "multiline": true },
+    { "path": "solutions.cards.1.badge", "section": "Industri mitra", "label": "Grosir, kategori", "multiline": false },
+    { "path": "solutions.cards.1.title", "section": "Industri mitra", "label": "Grosir, judul", "multiline": false },
+    { "path": "solutions.cards.1.summary", "section": "Industri mitra", "label": "Grosir, pengantar", "multiline": true },
+    { "path": "solutions.cards.1.points.0.lead", "section": "Industri mitra", "label": "Grosir, poin 1, judul", "multiline": false },
+    { "path": "solutions.cards.1.points.0.text", "section": "Industri mitra", "label": "Grosir, poin 1, deskripsi", "multiline": true },
+    { "path": "solutions.cards.1.points.1.lead", "section": "Industri mitra", "label": "Grosir, poin 2, judul", "multiline": false },
+    { "path": "solutions.cards.1.points.1.text", "section": "Industri mitra", "label": "Grosir, poin 2, deskripsi", "multiline": true },
+    { "path": "solutions.cards.1.points.2.lead", "section": "Industri mitra", "label": "Grosir, poin 3, judul", "multiline": false },
+    { "path": "solutions.cards.1.points.2.text", "section": "Industri mitra", "label": "Grosir, poin 3, deskripsi", "multiline": true },
+    { "path": "delivery.title", "section": "Pengiriman", "label": "Judul distribusi dan pengiriman", "multiline": false },
+    { "path": "delivery.eyebrow", "section": "Pengiriman", "label": "Label bagian pengiriman", "multiline": false },
+    { "path": "delivery.description", "section": "Pengiriman", "label": "Pengantar pengiriman", "multiline": true },
+    { "path": "delivery.minimumLabel", "section": "Pengiriman", "label": "Label minimum pemesanan", "multiline": false },
+    { "path": "delivery.minimumValue", "section": "Pengiriman", "label": "Minimum pemesanan", "multiline": false },
+    { "path": "delivery.freeShippingLabel", "section": "Pengiriman", "label": "Label cakupan layanan", "multiline": false },
+    { "path": "delivery.freeShippingValue", "section": "Pengiriman", "label": "Area dan ketentuan layanan", "multiline": false },
+    { "path": "delivery.noteTitle", "section": "Pengiriman", "label": "Label catatan pengiriman", "multiline": false },
+    { "path": "delivery.noteDescription", "section": "Pengiriman", "label": "Catatan biaya dan estimasi", "multiline": true },
+    { "path": "about.eyebrow", "section": "Tentang Arkarsa", "label": "Label bagian tentang", "multiline": false },
+    { "path": "about.title", "section": "Tentang Arkarsa", "label": "Judul tentang", "multiline": true },
+    { "path": "about.description", "section": "Tentang Arkarsa", "label": "Deskripsi tentang", "multiline": true },
+    { "path": "about.link", "section": "Tentang Arkarsa", "label": "Tautan tentang", "multiline": false },
+    { "path": "about.pointOne", "section": "Tentang Arkarsa", "label": "Poin layanan 1", "multiline": false },
+    { "path": "about.pointTwo", "section": "Tentang Arkarsa", "label": "Poin layanan 2", "multiline": false },
+    { "path": "contactSection.eyebrow", "section": "Ajakan kontak", "label": "Label bagian kontak", "multiline": false },
+    { "path": "contactSection.title", "section": "Ajakan kontak", "label": "Judul ajakan kontak", "multiline": true },
+    { "path": "contactSection.description", "section": "Ajakan kontak", "label": "Deskripsi ajakan kontak", "multiline": true },
+    { "path": "contactSection.supportNote", "section": "Ajakan kontak", "label": "Catatan di bawah tombol", "multiline": false },
+    { "path": "footer.brand", "section": "Footer", "label": "Nama brand footer", "multiline": false },
+    { "path": "footer.descriptor", "section": "Footer", "label": "Deskriptor footer", "multiline": false },
+    { "path": "footer.backToTop", "section": "Footer", "label": "Tautan kembali ke atas", "multiline": false },
+    { "path": "footer.region", "section": "Footer", "label": "Wilayah footer", "multiline": false },
+    { "path": "footer.tagline", "section": "Footer", "label": "Tagline footer", "multiline": false },
+    { "path": "footer.text", "section": "Footer", "label": "Teks footer", "multiline": false }
+  ]
+}

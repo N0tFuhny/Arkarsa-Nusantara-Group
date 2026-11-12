@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#142b24" />
+  <meta name="description" content="Portal pengelolaan informasi Arkarsa Nusantara Group." />
+  <title>Portal Operasional | Arkarsa Nusantara Group</title>
+  <link rel="icon" href="/arkarsa_nusantara_group_logo.jpeg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body class="admin-page">
+  <div class="admin-utility"><span><i aria-hidden="true"></i> ARKARSA NUSANTARA GROUP</span><span>PORTAL OPERASIONAL INTERNAL</span></div>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="admin-brand" href="/" aria-label="Arkarsa Nusantara Group, buka situs utama">
+        <img src="/arkarsa_nusantara_group_logo.jpeg" alt="" />
+        <span class="brand-copy"><strong>ARKARSA NUSANTARA</strong><small>GROUP · SUPPLY &amp; DISTRIBUTION</small></span>
+      </a>
+      <a class="site-preview-link" href="/" target="_blank" rel="noopener">Lihat situs utama <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section id="login-view" class="login-layout" aria-labelledby="login-title">
+      <div class="login-intro">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> AKSES TIM</p>
+        <h1 id="login-title">Kelola informasi pasokan Anda.</h1>
+        <p>Masuk untuk memperbarui harga referensi, ketersediaan stok, dan konten yang ditampilkan kepada mitra.</p>
+        <div class="login-note"><span class="note-index">01</span><span>Perubahan dipublikasikan ke situs setelah disimpan.</span></div>
+      </div>
+      <div class="login-panel">
+        <div class="panel-heading">
+          <span class="panel-kicker">PORTAL MANAJEMEN</span>
+          <h2>Masuk ke dashboard</h2>
+          <p>Gunakan akun admin perusahaan Anda.</p>
+        </div>
+        <form id="form-login" class="login-form">
+          <div class="form-field">
+            <label for="login-username">Username admin</label>
+            <input type="text" id="login-username" autocomplete="username" placeholder="Masukkan username" required />
+          </div>
+          <div class="form-field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" autocomplete="current-password" placeholder="Masukkan password" required />
+          </div>
+          <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+          <button type="submit" class="button button-primary">Masuk ke portal <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="login-panel-foot"><span class="lock-mark" aria-hidden="true">•</span> Area khusus tim Arkarsa</div>
+      </div>
+    </section>
+
+    <section id="dashboard-view" class="dashboard-view hidden" aria-labelledby="dashboard-title">
+      <div class="dashboard-toolbar">
+        <div class="dashboard-heading">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> PENGELOLAAN SITUS</p>
+          <h1 id="dashboard-title">Informasi operasional</h1>
+          <p>Perbarui detail yang dilihat calon mitra sebelum menghubungi sales.</p>
+        </div>
+        <div class="toolbar-actions">
+          <span class="connection-status"><i aria-hidden="true"></i> Server terhubung</span>
+          <a class="button button-outline" href="/" target="_blank" rel="noopener">Lihat situs <span aria-hidden="true">↗</span></a>
+          <button id="btn-logout" class="button button-secondary" type="button">Keluar</button>
+        </div>
+      </div>
+
+      <form id="form-update" class="settings-form">
+        <section class="settings-section pricing-section" aria-labelledby="pricing-title">
+          <div class="section-heading">
+            <div><p class="eyebrow"><span class="eyebrow-mark"></span> INFORMASI PASOKAN</p><h2 id="pricing-title">Harga &amp; ketersediaan</h2></div>
+            <p>Nilai ini ditampilkan pada beranda dan digunakan untuk mengisi pesan WhatsApp.</p>
+          </div>
+          <div class="field-grid">
+            <div class="form-field price-field">
+              <label for="input-price-kg">Harga referensi per kilogram</label>
+              <div class="input-prefix"><span>Rp</span><input type="number" id="input-price-kg" min="1" step="1" placeholder="Masukkan harga" required /></div>
+              <span class="field-help">Konfirmasi harga akhir dengan tim sales sebelum pemesanan.</span>
+            </div>
+            <div class="form-field">
+              <label for="input-price-crate">Harga referensi per peti 15 kg</label>
+              <div class="input-prefix input-readonly"><span>Rp</span><input type="number" id="input-price-crate" min="1" step="1" aria-describedby="crate-price-help" readonly /></div>
+              <span id="crate-price-help" class="field-help">Dihitung otomatis dari harga per kg × 15 kg.</span>
+            </div>
+            <div class="form-field stock-field">
+              <label for="input-stock-status">Ketersediaan pasokan</label>
+              <select id="input-stock-status">
+                <option value="true">Siap dijadwalkan</option>
+                <option value="false">Perlu konfirmasi sales</option>
+              </select>
+              <span class="field-help">Status yang terlihat pada beranda publik.</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="content-editor-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> KONTEN BERANDA</p><h2>Pesan untuk calon mitra</h2></div><p>Pilih bagian yang ingin Anda perbarui.</p></div>
+        <div class="content-editor-layout">
+          <aside class="editor-sidebar" aria-label="Navigasi konten beranda">
+            <p class="editor-sidebar-label">BAGIAN BERANDA</p>
+            <nav id="content-navigation" class="content-navigation" aria-label="Bagian konten"></nav>
+            <label class="mobile-section-picker" for="content-section-select">Pilih bagian konten</label>
+            <select id="content-section-select" class="mobile-section-select" aria-label="Pilih bagian konten"></select>
+          </aside>
+          <div id="content-fields" class="content-sections"></div>
+        </div>
+
+        <div class="form-actions">
+          <p id="update-message" class="form-message" role="status" aria-live="polite"></p>
+          <button type="submit" class="button button-primary">Simpan &amp; publikasikan <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="admin-footer"><span>ARKARSA NUSANTARA GROUP</span><span>MITRA PASOKAN PANGAN B2B · BEKASI, INDONESIA</span></footer>
+  </main>
+  <script src="/admin.js" defer></script>
+</body>
+</html>
