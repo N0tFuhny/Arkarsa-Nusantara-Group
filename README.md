@@ -68,6 +68,6 @@ Homepage lokal tersedia di `http://localhost:5001/`. Rincian prasyarat database 
 
 ## Status deploy
 
-Konfigurasi mendukung pengembangan lokal, Docker, Render, dan Vercel Functions. Vercel menjalankan Express sebagai function dan menyajikan aset homepage dari `public/` hasil build; file admin disertakan ke bundle function agar route admin dapat memakai `ADMIN_PATH`. Sebelum dipakai untuk operasi produksi, siapkan PostgreSQL produksi yang persisten dan dapat dijangkau dari hosting, secret khusus production, role database dengan hak minimum, backup yang dapat dipulihkan, serta pemeriksaan keamanan dan operasional. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
+Konfigurasi build untuk pengembangan lokal, Docker, Render, dan Vercel Functions tersedia. GitHub Actions memeriksa syntax JavaScript, memuat entry point Express, dan memastikan halaman admin tidak tersalin ke aset publik. Vercel menyajikan aset homepage dari `public/` hasil build dan menyertakan halaman admin di bundle function untuk route `ADMIN_PATH`. Untuk go-live produksi tetap diperlukan PostgreSQL hosted yang persisten, secret production khusus, backup yang sudah diuji, serta pengaturan akses dan monitoring. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
 
 Jangan commit `backend/.env`, password, token, atau connection string database. Gunakan `backend/.env.example` sebagai contoh konfigurasi.

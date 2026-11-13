@@ -57,7 +57,7 @@ Root repository harus menjadi root service. Backend membaca konfigurasi konten p
 
 Database Docker lokal pada jaringan privat tidak bisa dijangkau Render. Gunakan PostgreSQL ter-host yang sesuai, dan gunakan database terpisah dari data operasional sampai konfigurasi backup, keamanan, dan pemulihan siap.
 
-`ADMIN_PATH` hanya mengurangi pemindaian acak dan bukan pengganti login. API admin tetap memerlukan kredensial dan token. Login membatasi delapan kegagalan per alamat IP dalam 15 menit. Untuk membatasi akses admin demo publik berdasarkan identitas, tambahkan Cloudflare Access atau gerbang identitas sejenis.
+`ADMIN_PATH` hanya mengurangi pemindaian acak dan bukan pengganti login. API admin tetap memerlukan kredensial dan token. Login membatasi delapan percobaan per alamat IP dalam 15 menit menggunakan catatan PostgreSQL bersama agar batas tetap berlaku lintas instance Vercel. Hanya hash SHA-256 dari alamat IP yang disimpan dan catatan lama dibersihkan berkala. Untuk membatasi akses admin demo publik berdasarkan identitas, tambahkan Cloudflare Access atau gerbang identitas sejenis.
 
 Konfigurasi `render.yaml` saat ini memilih paket Free. Render menyatakan paket Free ditujukan untuk eksperimen dan demo, bukan aplikasi produksi. Free Web Service dapat tidur setelah 15 menit tanpa trafik dan Free PostgreSQL berakhir setelah 30 hari. Pilih paket dan database persisten yang sesuai jika demo perlu tersedia terus-menerus.
 
@@ -69,7 +69,7 @@ Repository ini memakai Express sebagai satu Vercel Function. Build menyalin aset
 
 1. Siapkan PostgreSQL ter-host yang menerima koneksi dari Vercel. Database pada Docker lokal/jaringan privat tidak dapat diakses dari Vercel.
 2. Impor repository di Vercel dengan **Root Directory** pada folder repository (root proyek), bukan `backend/`.
-3. Tambahkan environment variables pada Vercel untuk Production dan Preview yang dipakai:
+3. Tambahkan environment variables pada Vercel untuk Production. Gunakan database dan kredensial terpisah untuk Preview; jangan arahkan Preview ke database produksi. Aktifkan Deployment Protection untuk preview yang tidak boleh diakses publik.
    - `DATABASE_URL`: URL PostgreSQL produksi; gunakan pooler jika penyedia database menyediakannya.
    - `JWT_SECRET`: random secret minimal 32 karakter.
    - `ADMIN_USERNAME`: nama akun admin deployment.
@@ -85,10 +85,12 @@ Repository ini memakai Express sebagai satu Vercel Function. Build menyalin aset
    Remove-Item Env:ENV_FILE
    ```
 
-   File `.env.vercel` diabaikan Git. `db:prepare` membuat/memperbarui tabel, menyelaraskan akun admin dari environment, dan mengisi konten awal jika database masih kosong. Jangan jalankan persiapan ini dari setiap request atau deployment otomatis.
+   File `.env.vercel` diabaikan Git. Jika memakai pengguna migrasi database terpisah, set `MIGRATION_DATABASE_URL` di shell sebelum perintah `npm run db:prepare`; URL ini hanya digunakan oleh perintah tersebut. `db:prepare` membuat/memperbarui tabel, menyelaraskan akun admin dari environment, dan mengisi konten awal jika database masih kosong. Jangan jalankan persiapan ini dari setiap request atau deployment otomatis.
 5. Deploy dari root repository. Setelah domain aktif, homepage menggunakan domain root dan halaman admin tersedia pada `https://<domain>/<ADMIN_PATH>`.
 
 Gunakan PostgreSQL terkelola dan URL yang dirancang untuk function/serverless. Pool koneksi runtime dibatasi kecil untuk deployment Vercel. Pastikan jaringan database mengizinkan koneksi dari deployment, atau gunakan mekanisme koneksi/pooler yang direkomendasikan penyedia database. Pilih region function dekat database. Vercel tetap membutuhkan database eksternal; konfigurasi ini memindahkan aplikasi API ke Functions, bukan memindahkan database ke Vercel.
+
+Jika `ADMIN_PASSWORD` diubah di Vercel, jalankan kembali `npm run db:prepare` dengan environment baru agar hash akun admin di PostgreSQL ikut diperbarui. Jangan gunakan password lokal di `backend/.env` untuk hosting. Untuk pemisahan hak akses lebih baik, gunakan kredensial migrasi yang punya hak perubahan skema hanya saat menjalankan `db:prepare`, dan kredensial runtime dengan hak data yang diperlukan aplikasi.
 
 Untuk mencoba routing Vercel di komputer lokal, jalankan `vercel dev` dari root repository setelah environment variables tersedia. Build command yang dikonfigurasi adalah `npm run build:vercel`; aset hasil build berada di `public/` dan folder tersebut tidak di-commit.
 
@@ -97,6 +99,7 @@ Untuk mencoba routing Vercel di komputer lokal, jalankan `vercel dev` dari root 
 | Nama | Kegunaan |
 | --- | --- |
 | `DATABASE_URL` | Connection string PostgreSQL |
+| `MIGRATION_DATABASE_URL` | Opsional; kredensial dengan izin migrasi, hanya dipakai `db:prepare` |
 | `DATABASE_HOST` | Opsional; Compose mengatur host database ke alias jaringan privat |
 | `JWT_SECRET` | Menandatangani token admin; minimal 32 karakter di production |
 | `ADMIN_USERNAME` | Nama akun admin |

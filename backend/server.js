@@ -1,4 +1,5 @@
 const path = require('path');
+const crypto = require('crypto');
 const dotenv = require('dotenv');
 const envPath = path.join(__dirname, '.env');
 const inheritedPort = process.env.PORT;
@@ -52,6 +53,7 @@ const legacyHomepageCopy = [
 ];
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET;
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
@@ -174,6 +176,19 @@ function migrateContent(savedContent) {
 if (process.env.TRUST_PROXY === 'true') {
   app.set('trust proxy', 1);
 }
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+  });
+  next();
+});
+app.use('/api/admin', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 app.use(express.json({ limit: '100kb' }));
 
 // -------------------------------------------------------------
@@ -208,38 +223,46 @@ app.get('/api/settings', async (req, res) => {
 // -------------------------------------------------------------
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 8;
-const loginFailures = new Map();
-let lastLoginFailureCleanup = Date.now();
 
-function trackLoginAttempt(req, res, next) {
-  const key = req.ip || req.socket.remoteAddress || 'unknown';
-  const now = Date.now();
-  const attempt = loginFailures.get(key);
-  if (attempt && attempt.resetAt <= now) loginFailures.delete(key);
-  if (loginFailures.size > 0 && (loginFailures.size > 1000 || now - lastLoginFailureCleanup >= LOGIN_WINDOW_MS)) {
-    for (const [address, record] of loginFailures) {
-      if (record.resetAt <= now) loginFailures.delete(address);
+async function trackLoginAttempt(req, res, next) {
+  const address = req.ip || req.socket.remoteAddress || 'unknown';
+  const key = crypto.createHash('sha256').update(address).digest('hex');
+
+  try {
+    if (Math.random() < 0.01) {
+      await pool.query("DELETE FROM admin_login_attempts WHERE reset_at < NOW() - INTERVAL '1 day'");
     }
-    lastLoginFailureCleanup = now;
-  }
-  if (attempt && attempt.resetAt > now && attempt.count >= LOGIN_MAX_FAILURES) {
-    return res.status(429).json({
-      success: false,
-      message: 'Terlalu banyak percobaan masuk. Coba lagi dalam 15 menit.'
-    });
-  }
-  req.loginAttemptKey = key;
-  next();
-}
+    const result = await pool.query(
+      `INSERT INTO admin_login_attempts (ip_hash, attempts, reset_at)
+       VALUES ($1, 1, NOW() + ($2 * INTERVAL '1 millisecond'))
+       ON CONFLICT (ip_hash) DO UPDATE SET
+         attempts = LEAST(
+           CASE WHEN admin_login_attempts.reset_at <= NOW() THEN 1 ELSE admin_login_attempts.attempts + 1 END,
+           $3
+         ),
+         reset_at = CASE
+           WHEN admin_login_attempts.reset_at <= NOW() THEN EXCLUDED.reset_at
+           ELSE admin_login_attempts.reset_at
+         END
+       RETURNING attempts, reset_at`,
+      [key, LOGIN_WINDOW_MS, LOGIN_MAX_FAILURES + 1]
+    );
+    const attempt = result.rows[0];
+    if (Number(attempt.attempts) > LOGIN_MAX_FAILURES) {
+      const retryAfter = Math.max(1, Math.ceil((new Date(attempt.reset_at) - Date.now()) / 1000));
+      res.set('Retry-After', String(retryAfter));
+      return res.status(429).json({
+        success: false,
+        message: 'Terlalu banyak percobaan masuk. Coba lagi dalam 15 menit.'
+      });
+    }
 
-function recordLoginFailure(req) {
-  const now = Date.now();
-  const current = loginFailures.get(req.loginAttemptKey);
-  if (!current || current.resetAt <= now) {
-    loginFailures.set(req.loginAttemptKey, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
-    return;
+    req.loginAttemptKey = key;
+    next();
+  } catch (err) {
+    console.error('Error checking login rate limit:', err);
+    res.status(503).json({ success: false, message: 'Login sementara tidak tersedia' });
   }
-  current.count += 1;
 }
 
 app.post('/api/admin/login', trackLoginAttempt, async (req, res) => {
@@ -248,7 +271,6 @@ app.post('/api/admin/login', trackLoginAttempt, async (req, res) => {
     return res.status(400).json({ success: false, message: 'Username dan password wajib diisi' });
   }
   if (username.trim() !== ADMIN_USERNAME) {
-    recordLoginFailure(req);
     return res.status(401).json({ success: false, message: 'Username atau password salah' });
   }
 
@@ -258,18 +280,16 @@ app.post('/api/admin/login', trackLoginAttempt, async (req, res) => {
       [username.trim()]
     );
     if (userResult.rows.length === 0) {
-      recordLoginFailure(req);
       return res.status(401).json({ success: false, message: 'Username atau password salah' });
     }
 
     const user = userResult.rows[0];
     const validPassword = await bcrypt.compare(password, user.password_hash);
     if (!validPassword) {
-      recordLoginFailure(req);
       return res.status(401).json({ success: false, message: 'Username atau password salah' });
     }
 
-    loginFailures.delete(req.loginAttemptKey);
+    await pool.query('DELETE FROM admin_login_attempts WHERE ip_hash = $1', [req.loginAttemptKey]);
 
     const token = jwt.sign(
       { id: user.id, username: user.username },
@@ -371,6 +391,12 @@ const publicFiles = {
 };
 
 app.get(Object.keys(publicFiles), (req, res, next) => {
+  if (req.path === ADMIN_PATH) {
+    res.set({
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow, noarchive'
+    });
+  }
   res.sendFile(path.join(frontendRoot, publicFiles[req.path]), (err) => {
     if (err) next(err);
   });
@@ -391,6 +417,11 @@ async function initializeDatabase() {
       is_stock_ready BOOLEAN NOT NULL DEFAULT FALSE,
       content JSONB NOT NULL DEFAULT '{}'::jsonb,
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS admin_login_attempts (
+      ip_hash CHAR(64) PRIMARY KEY,
+      attempts SMALLINT NOT NULL DEFAULT 0,
+      reset_at TIMESTAMPTZ NOT NULL
     );
   `);
   await pool.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS content JSONB');
