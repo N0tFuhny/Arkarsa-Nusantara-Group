@@ -34,7 +34,7 @@ Express menyajikan file pada `frontend/` dan API di `/api`. Homepage membaca har
 | Database | PostgreSQL |
 | Login admin | bcrypt dan JSON Web Token |
 | Container lokal | Docker, Docker Compose |
-| Hosting demo | Render Web Service |
+| Hosting demo | Vercel Functions atau Render Web Service |
 
 ## Struktur proyek
 
@@ -42,9 +42,12 @@ Express menyajikan file pada `frontend/` dan API di `/api`. Homepage membaca har
 Arkarsa-Nusantara-Group/
 |-- frontend/             # Homepage, portal admin, aset, dan konfigurasi konten
 |-- backend/              # Express API, koneksi database, dan Dockerfile
-|-- docs/SETUP.md         # Panduan konfigurasi lokal, Docker, dan Render
+|-- docs/SETUP.md         # Panduan konfigurasi lokal, Docker, Render, dan Vercel
 |-- compose.yaml          # Service backend pada jaringan Docker privat
 |-- render.yaml           # Konfigurasi Render Web Service
+|-- vercel.json           # Konfigurasi fungsi dan bundling halaman admin
+|-- server.js             # Entry point Express untuk Vercel
+|-- scripts/              # Persiapan aset statis saat build Vercel
 |-- .gitignore            # Mengecualikan secret dan file hasil build
 |-- .dockerignore         # Mencegah secret dan dependency lokal masuk image
 `-- README.md             # Ringkasan proyek
@@ -52,7 +55,7 @@ Arkarsa-Nusantara-Group/
 
 ## Menjalankan proyek
 
-Panduan konfigurasi environment, menjalankan backend, Docker, dan demo Render tersedia di [docs/SETUP.md](docs/SETUP.md).
+Panduan konfigurasi environment, menjalankan backend, Docker, serta demo Render dan Vercel tersedia di [docs/SETUP.md](docs/SETUP.md).
 
 Untuk alur Docker pada mesin yang sudah memiliki PostgreSQL di jaringan `arkarsa-db-private`:
 
@@ -65,6 +68,6 @@ Homepage lokal tersedia di `http://localhost:5001/`. Rincian prasyarat database 
 
 ## Status deploy
 
-Konfigurasi saat ini mendukung pengembangan lokal dan demo. Sebelum dipakai untuk operasi produksi, siapkan hosting dan PostgreSQL produksi yang persisten, secret khusus production, role database dengan hak minimum, backup yang dapat dipulihkan, serta pemeriksaan keamanan dan operasional. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh service Render.
+Konfigurasi mendukung pengembangan lokal, Docker, Render, dan Vercel Functions. Vercel menjalankan Express sebagai function dan menyajikan aset homepage dari `public/` hasil build; file admin disertakan ke bundle function agar route admin dapat memakai `ADMIN_PATH`. Sebelum dipakai untuk operasi produksi, siapkan PostgreSQL produksi yang persisten dan dapat dijangkau dari hosting, secret khusus production, role database dengan hak minimum, backup yang dapat dipulihkan, serta pemeriksaan keamanan dan operasional. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
 
 Jangan commit `backend/.env`, password, token, atau connection string database. Gunakan `backend/.env.example` sebagai contoh konfigurasi.

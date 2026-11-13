@@ -13,7 +13,12 @@ if (process.env.DATABASE_HOST) {
   connectionString = databaseUrl.toString();
 }
 
-const pool = new Pool({ connectionString });
+const pool = new Pool({
+  connectionString,
+  max: process.env.VERCEL === '1' ? 2 : 10,
+  idleTimeoutMillis: 10000,
+  connectionTimeoutMillis: 5000
+});
 
 pool.on('error', (err) => {
   console.error('Unexpected PostgreSQL pool error:', err);

@@ -1,6 +1,6 @@
 # Panduan Setup Arkarsa Nusantara Group
 
-Dokumen ini berisi panduan konfigurasi lokal, menjalankan backend dengan Docker, dan menyiapkan demo Render.
+Dokumen ini berisi panduan konfigurasi lokal, menjalankan backend dengan Docker, dan menyiapkan deployment Render atau Vercel.
 
 ## Konfigurasi lokal
 
@@ -63,6 +63,35 @@ Konfigurasi `render.yaml` saat ini memilih paket Free. Render menyatakan paket F
 
 GitHub Pages hanya menyajikan file statis, sehingga tidak dapat menjalankan Express API atau menghubungkan aplikasi ini langsung ke PostgreSQL.
 
+## Deploy ke Vercel Functions
+
+Repository ini memakai Express sebagai satu Vercel Function. Build menyalin aset frontend selain `admin.html` ke `public/` untuk disajikan sebagai file statis. Halaman admin tetap dimuat oleh Express melalui `ADMIN_PATH`, dan `vercel.json` menyertakan file tersebut ke bundle function. Server tidak menjalankan `listen()` atau perubahan skema database pada setiap invocation; server lokal dan Docker tetap menyiapkan database saat start.
+
+1. Siapkan PostgreSQL ter-host yang menerima koneksi dari Vercel. Database pada Docker lokal/jaringan privat tidak dapat diakses dari Vercel.
+2. Impor repository di Vercel dengan **Root Directory** pada folder repository (root proyek), bukan `backend/`.
+3. Tambahkan environment variables pada Vercel untuk Production dan Preview yang dipakai:
+   - `DATABASE_URL`: URL PostgreSQL produksi; gunakan pooler jika penyedia database menyediakannya.
+   - `JWT_SECRET`: random secret minimal 32 karakter.
+   - `ADMIN_USERNAME`: nama akun admin deployment.
+   - `ADMIN_PASSWORD`: password unik minimal 16 karakter.
+   - `ADMIN_PATH`: path acak panjang, diawali `/`, misalnya `/ops-<random>`.
+   - `TRUST_PROXY`: set ke `true` agar pembatasan login memakai alamat IP pengunjung yang diteruskan Vercel.
+4. Jalankan persiapan skema database **sekali** menggunakan `DATABASE_URL` yang sama dengan deployment. Cara praktisnya, setelah memasang Vercel CLI dan menghubungkan proyek lokal:
+
+   ```powershell
+   vercel env pull backend/.env.vercel --environment=production
+   $env:ENV_FILE = "backend/.env.vercel"
+   npm run db:prepare
+   Remove-Item Env:ENV_FILE
+   ```
+
+   File `.env.vercel` diabaikan Git. `db:prepare` membuat/memperbarui tabel, menyelaraskan akun admin dari environment, dan mengisi konten awal jika database masih kosong. Jangan jalankan persiapan ini dari setiap request atau deployment otomatis.
+5. Deploy dari root repository. Setelah domain aktif, homepage menggunakan domain root dan halaman admin tersedia pada `https://<domain>/<ADMIN_PATH>`.
+
+Gunakan PostgreSQL terkelola dan URL yang dirancang untuk function/serverless. Pool koneksi runtime dibatasi kecil untuk deployment Vercel. Pastikan jaringan database mengizinkan koneksi dari deployment, atau gunakan mekanisme koneksi/pooler yang direkomendasikan penyedia database. Pilih region function dekat database. Vercel tetap membutuhkan database eksternal; konfigurasi ini memindahkan aplikasi API ke Functions, bukan memindahkan database ke Vercel.
+
+Untuk mencoba routing Vercel di komputer lokal, jalankan `vercel dev` dari root repository setelah environment variables tersedia. Build command yang dikonfigurasi adalah `npm run build:vercel`; aset hasil build berada di `public/` dan folder tersebut tidak di-commit.
+
 ## Environment variables
 
 | Nama | Kegunaan |
@@ -74,5 +103,7 @@ GitHub Pages hanya menyajikan file statis, sehingga tidak dapat menjalankan Expr
 | `ADMIN_PASSWORD` | Password akun admin; minimal 16 karakter di production |
 | `ADMIN_PATH` | Path admin; wajib disetel di production |
 | `TRUST_PROXY` | Aktifkan pembacaan IP asli di belakang reverse proxy tepercaya |
+
+Vercel menyediakan `VERCEL=1` pada runtime; konfigurasi pool PostgreSQL menggunakan nilai ini untuk membatasi koneksi per function instance.
 
 Jangan masukkan `.env`, URL database, password, atau token ke GitHub. `.gitignore` mengecualikan file `.env`, sedangkan `.env.example` boleh di-commit.

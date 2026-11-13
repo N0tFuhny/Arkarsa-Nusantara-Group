@@ -2,7 +2,7 @@ const path = require('path');
 const dotenv = require('dotenv');
 const envPath = path.join(__dirname, '.env');
 const inheritedPort = process.env.PORT;
-const envResult = dotenv.config({ path: envPath, override: true });
+const envResult = dotenv.config({ path: envPath });
 
 if (envResult.error && envResult.error.code !== 'ENOENT') {
   throw new Error(`Gagal memuat konfigurasi dari ${envPath}: ${envResult.error.message}`);
@@ -377,7 +377,7 @@ app.get(Object.keys(publicFiles), (req, res, next) => {
 });
 
 // Start Server
-async function startServer() {
+async function initializeDatabase() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS admin_users (
       id BIGSERIAL PRIMARY KEY,
@@ -460,12 +460,22 @@ async function startServer() {
     );
   }
 
-  app.listen(PORT, () => {
-    console.log(`🚀 Server Back-End Arkarsa berjalan di http://localhost:${PORT}`);
+}
+
+async function startServer() {
+  await initializeDatabase();
+  return app.listen(PORT, () => {
+    console.log(`Server Back-End Arkarsa berjalan di http://localhost:${PORT}`);
   });
 }
 
-startServer().catch((err) => {
-  console.error('Gagal menyiapkan database atau menjalankan server:', err);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  startServer().catch((err) => {
+    console.error('Gagal menyiapkan database atau menjalankan server:', err);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = app;
+module.exports.initializeDatabase = initializeDatabase;
+module.exports.closeDatabase = () => pool.end();

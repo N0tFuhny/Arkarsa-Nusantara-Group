@@ -20,6 +20,7 @@ coverage/
 .nyc_output/
 .render/
 .vercel/
+public/
 
 # Local operating system and editor files
 .DS_Store
