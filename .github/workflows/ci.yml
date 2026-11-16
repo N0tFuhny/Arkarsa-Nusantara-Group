@@ -29,6 +29,7 @@ jobs:
           node --check frontend/landing.js
           node --check frontend/products.js
           node --check frontend/about.js
+          node --check frontend/reveal.js
           node --check scripts/check-csp-hash.js
           node --check scripts/check-content-schema.js
           node --check scripts/smoke-test-pages.js
@@ -45,6 +46,7 @@ jobs:
           test -e public/about.js
           test -e public/product.css
           test -e public/products.js
+          test -e public/reveal.js
       - name: Smoke test page routes and security headers
         run: node scripts/smoke-test-pages.js
         env:

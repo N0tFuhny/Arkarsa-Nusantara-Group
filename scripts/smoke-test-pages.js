@@ -33,7 +33,8 @@ const server = app.listen(0, '127.0.0.1', async () => {
       ['/tentang-kami', 'TENTANG ARKARSA NUSANTARA GROUP'],
       ['/tentang-kami', 'data-content="aboutPage.storyTitle"'],
       ['/about.css', '.about-cover'],
-      ['/about.js', 'loadAboutContact']
+      ['/about.js', 'loadAboutContact'],
+      ['/reveal.js', 'IntersectionObserver']
     ]) {
       const response = await fetch(`${baseUrl}${route}`);
       assert.equal(response.status, 200, `${route} should return HTTP 200`);

@@ -479,6 +479,7 @@ const publicFiles = {
   '/landing.js': 'landing.js',
   '/products.js': 'products.js',
   '/about.js': 'about.js',
+  '/reveal.js': 'reveal.js',
   '/site-content.json': 'site-content.json',
   '/arkarsa_nusantara_group_logo.jpeg': 'arkarsa_nusantara_group_logo.jpeg'
 };
