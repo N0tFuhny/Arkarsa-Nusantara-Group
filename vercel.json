@@ -3,7 +3,7 @@
   "buildCommand": "npm run build:vercel",
   "functions": {
     "server.js": {
-      "includeFiles": "frontend/admin.html"
+      "includeFiles": "frontend/*.html"
     }
   },
   "headers": [

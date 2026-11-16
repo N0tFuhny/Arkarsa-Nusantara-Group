@@ -381,11 +381,15 @@ app.put('/api/admin/settings', authenticateToken, async (req, res) => {
 const publicFiles = {
   '/': 'index.html',
   '/index.html': 'index.html',
+  '/produk': 'products.html',
+  '/produk.html': 'products.html',
   [ADMIN_PATH]: 'admin.html',
   '/admin.css': 'admin.css',
   '/styles.css': 'styles.css',
+  '/product.css': 'product.css',
   '/admin.js': 'admin.js',
   '/landing.js': 'landing.js',
+  '/products.js': 'products.js',
   '/site-content.json': 'site-content.json',
   '/arkarsa_nusantara_group_logo.jpeg': 'arkarsa_nusantara_group_logo.jpeg'
 };

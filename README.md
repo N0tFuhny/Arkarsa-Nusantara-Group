@@ -1,12 +1,14 @@
 # Arkarsa Nusantara Group
 
-Website B2B untuk Arkarsa Nusantara Group, pemasok telur ayam negeri bagi bakery, toko kue, grosir, dan pelaku usaha pangan di Jabodetabek. Website membantu calon mitra memahami layanan, melihat informasi harga dan status stok yang dikelola admin, lalu menghubungi tim sales melalui WhatsApp.
+Website B2B untuk Arkarsa Nusantara Group, pemasok telur ayam negeri bagi bakery, toko kue, grosir, dan pelaku usaha pangan di Jabodetabek. Website membantu calon mitra memahami layanan, melihat produk serta informasi harga dan stok, lalu mengirim permintaan penawaran ke tim sales melalui WhatsApp.
 
 Proyek ini berisi homepage publik, portal admin, API, dan penyimpanan PostgreSQL dalam satu aplikasi. Frontend dibuat dengan HTML, CSS, dan JavaScript; backend memakai Node.js dan Express.
 
 ## Fitur utama
 
 - Homepage berisi profil layanan pasokan B2B, informasi harga, ketersediaan stok, dan kanal kontak sales.
+- Halaman produk Telur Ayam Negeri Grade A dengan ringkasan spesifikasi dan formulir permintaan pasokan.
+- Formulir produk menyusun permintaan ke WhatsApp; pesanan belum tersimpan atau terkonfirmasi sampai sales menindaklanjuti.
 - Pesan WhatsApp disusun dari informasi yang tampil pada website.
 - Portal admin untuk memperbarui harga per kilogram, harga per peti 15 kg, status stok, serta konten homepage.
 - API publik untuk membaca pengaturan website dan endpoint admin yang memerlukan login serta token.
@@ -40,7 +42,7 @@ Express menyajikan file pada `frontend/` dan API di `/api`. Homepage membaca har
 
 ```text
 Arkarsa-Nusantara-Group/
-|-- frontend/             # Homepage, portal admin, aset, dan konfigurasi konten
+|-- frontend/             # Homepage, halaman produk, portal admin, aset, dan konfigurasi konten
 |-- backend/              # Express API, koneksi database, dan Dockerfile
 |-- package.json          # Dependency dan perintah proyek untuk lokal, Docker, dan Vercel
 |-- package-lock.json     # Lockfile dependency proyek
@@ -70,6 +72,6 @@ Homepage lokal tersedia di `http://localhost:5001/`. Rincian prasyarat database 
 
 ## Status deploy
 
-Konfigurasi build untuk pengembangan lokal, Docker, Render, dan Vercel Functions tersedia. GitHub Actions memeriksa syntax JavaScript, memuat entry point Express, dan memastikan halaman admin tidak tersalin ke aset publik. Vercel menyajikan aset homepage dari `public/` hasil build dan menyertakan halaman admin di bundle function untuk route `ADMIN_PATH`. Untuk go-live produksi tetap diperlukan PostgreSQL hosted yang persisten, secret production khusus, backup yang sudah diuji, serta pengaturan akses dan monitoring. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
+Konfigurasi build untuk pengembangan lokal, Docker, Render, dan Vercel Functions tersedia. GitHub Actions memeriksa syntax JavaScript, memuat entry point Express, dan memastikan halaman admin tidak tersalin ke aset publik. Vercel menyajikan aset frontend dari `public/` hasil build dan menyertakan halaman yang dilayani Express ke bundle function. Untuk go-live produksi tetap diperlukan PostgreSQL hosted yang persisten, secret production khusus, backup yang sudah diuji, serta pengaturan akses dan monitoring. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
 
 Jangan commit `backend/.env`, password, token, atau connection string database. Gunakan `backend/.env.example` sebagai contoh konfigurasi.

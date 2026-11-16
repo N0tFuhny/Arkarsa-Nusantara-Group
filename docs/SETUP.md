@@ -15,7 +15,7 @@ Dokumen ini berisi panduan konfigurasi lokal, menjalankan backend dengan Docker,
    npm start
    ```
 
-6. Buka `http://localhost:5000/`. Admin lokal tersedia di `http://localhost:5000/admin.html`, kecuali `ADMIN_PATH` diatur di `.env`.
+6. Buka `http://localhost:5000/` untuk homepage atau `http://localhost:5000/produk` untuk halaman produk. Admin lokal tersedia di `http://localhost:5000/admin.html`, kecuali `ADMIN_PATH` diatur di `.env`.
 
 Server menyiapkan tabel yang dibutuhkan saat startup dan membuat atau menyelaraskan akun admin dari environment. Database baru memulai harga pada `0`; masuk ke admin dan isi harga sebelum demo ditayangkan.
 
@@ -30,7 +30,7 @@ docker start arkarsa-postgres-private
 docker compose up --build -d
 ```
 
-Homepage tersedia di `http://localhost:5001/`; admin lokal biasanya di `http://localhost:5001/admin.html`, kecuali `ADMIN_PATH` diatur. Port 5001 dipakai agar tidak berbenturan dengan server Node yang berjalan langsung di host.
+Homepage tersedia di `http://localhost:5001/`, halaman produk di `http://localhost:5001/produk`, dan admin lokal biasanya di `http://localhost:5001/admin.html`, kecuali `ADMIN_PATH` diatur. Port 5001 dipakai agar tidak berbenturan dengan server Node yang berjalan langsung di host.
 
 Jika port 5001 terpakai, pilih port lain di PowerShell:
 
@@ -65,7 +65,7 @@ GitHub Pages hanya menyajikan file statis, sehingga tidak dapat menjalankan Expr
 
 ## Deploy ke Vercel Functions
 
-Repository ini memakai Express sebagai satu Vercel Function. Build menyalin aset frontend selain `admin.html` ke `public/` untuk disajikan sebagai file statis. Halaman admin tetap dimuat oleh Express melalui `ADMIN_PATH`, dan `vercel.json` menyertakan file tersebut ke bundle function. Server tidak menjalankan `listen()` atau perubahan skema database pada setiap invocation; server lokal dan Docker tetap menyiapkan database saat start.
+Repository ini memakai Express sebagai satu Vercel Function. Build menyalin aset frontend selain `admin.html` ke `public/` untuk disajikan sebagai file statis. Homepage dan halaman produk dapat diakses publik; halaman admin tetap dimuat oleh Express melalui `ADMIN_PATH`. `vercel.json` menyertakan file HTML yang dilayani Express ke bundle function. Server tidak menjalankan `listen()` atau perubahan skema database pada setiap invocation; server lokal dan Docker tetap menyiapkan database saat start.
 
 1. Siapkan PostgreSQL ter-host yang menerima koneksi dari Vercel. Database pada Docker lokal/jaringan privat tidak dapat diakses dari Vercel.
 2. Impor repository di Vercel dengan **Root Directory** pada folder repository (root proyek), bukan `backend/`.
@@ -86,7 +86,7 @@ Repository ini memakai Express sebagai satu Vercel Function. Build menyalin aset
    ```
 
    File `.env.vercel` diabaikan Git. Jika memakai pengguna migrasi database terpisah, set `MIGRATION_DATABASE_URL` di shell sebelum perintah `npm run db:prepare`; URL ini hanya digunakan oleh perintah tersebut. `db:prepare` membuat/memperbarui tabel, menyelaraskan akun admin dari environment, dan mengisi konten awal jika database masih kosong. Jangan jalankan persiapan ini dari setiap request atau deployment otomatis.
-5. Deploy dari root repository. Setelah domain aktif, homepage menggunakan domain root dan halaman admin tersedia pada `https://<domain>/<ADMIN_PATH>`.
+5. Deploy dari root repository. Setelah domain aktif, homepage menggunakan domain root, halaman produk tersedia pada `https://<domain>/produk`, dan halaman admin tersedia pada `https://<domain>/<ADMIN_PATH>`.
 
 Gunakan PostgreSQL terkelola dan URL yang dirancang untuk function/serverless. Pool koneksi runtime dibatasi kecil untuk deployment Vercel. Pastikan jaringan database mengizinkan koneksi dari deployment, atau gunakan mekanisme koneksi/pooler yang direkomendasikan penyedia database. Pilih region function dekat database. Vercel tetap membutuhkan database eksternal; konfigurasi ini memindahkan aplikasi API ke Functions, bukan memindahkan database ke Vercel.
 
