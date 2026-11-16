@@ -473,6 +473,7 @@ const publicFiles = {
   [ADMIN_PATH]: 'admin.html',
   '/admin.css': 'admin.css',
   '/styles.css': 'styles.css',
+  '/editorial.css': 'editorial.css',
   '/product.css': 'product.css',
   '/about.css': 'about.css',
   '/admin.js': 'admin.js',
