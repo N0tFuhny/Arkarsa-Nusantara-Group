@@ -1,10 +1,30 @@
-# Runtime secrets
+# Credentials and local environment files
 .env
 .env.*
-!.env.example
 **/.env
 **/.env.*
+!.env.example
 !**/.env.example
+.vercel/
+.npmrc
+!.npmrc.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+**/secrets/
+
+# Local databases and generated state
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
 
 # Dependencies and generated files
 node_modules/
@@ -19,7 +39,6 @@ build/
 coverage/
 .nyc_output/
 .render/
-.vercel/
 public/
 
 # Local operating system and editor files
@@ -28,6 +47,3 @@ Thumbs.db
 Desktop.ini
 .vscode/
 .idea/
-
-.vercel
-.env*

@@ -3,8 +3,15 @@
 **/node_modules/
 **/.env
 **/.env.*
-!**/.env.example
 **/*.log
 **/.DS_Store
+.vercel/
+public/
+dist/
+coverage/
 .vscode/
 .idea/
+.gitignore
+.dockerignore
+docs/
+.github/

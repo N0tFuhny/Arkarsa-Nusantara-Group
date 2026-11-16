@@ -11,8 +11,8 @@ Dokumen ini berisi panduan konfigurasi lokal, menjalankan backend dengan Docker,
 5. Jalankan:
 
    ```powershell
-   npm ci --prefix backend
-   npm start --prefix backend
+   npm ci
+   npm start
    ```
 
 6. Buka `http://localhost:5000/`. Admin lokal tersedia di `http://localhost:5000/admin.html`, kecuali `ADMIN_PATH` diatur di `.env`.

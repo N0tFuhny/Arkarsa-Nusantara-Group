@@ -42,6 +42,8 @@ Express menyajikan file pada `frontend/` dan API di `/api`. Homepage membaca har
 Arkarsa-Nusantara-Group/
 |-- frontend/             # Homepage, portal admin, aset, dan konfigurasi konten
 |-- backend/              # Express API, koneksi database, dan Dockerfile
+|-- package.json          # Dependency dan perintah proyek untuk lokal, Docker, dan Vercel
+|-- package-lock.json     # Lockfile dependency proyek
 |-- docs/SETUP.md         # Panduan konfigurasi lokal, Docker, Render, dan Vercel
 |-- compose.yaml          # Service backend pada jaringan Docker privat
 |-- render.yaml           # Konfigurasi Render Web Service
