@@ -89,6 +89,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       `(${formatRupiah(pricePerCrate)} / ${content.hero.crateUnit})`;
     document.getElementById('advantage-price').textContent =
       `${formattedPrice}/${content.hero.priceUnit.replace(/^\s*\/\s*/, '')}`;
+    document.getElementById('price-kg')
+      .closest('.price-amount')
+      .classList.add('is-settled');
 
     document.getElementById('utility-stock').textContent = data.is_stock_ready
       ? content.navigation.utilityStockReady
@@ -139,6 +142,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('price-kg').textContent = 'Hubungi sales';
     document.getElementById('price-crate').textContent = 'Harga dan ketersediaan dikonfirmasi sebelum pemesanan';
     document.getElementById('advantage-price').textContent = 'Hubungi sales';
+
+    const fallbackNumber = readFallbackWhatsappNumber();
+    if (fallbackNumber) {
+      const fallbackMessage = encodeURIComponent(
+        'Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha saya. Mohon informasi harga, ketersediaan, dan jadwal pengiriman. Terima kasih.'
+      );
+      document.querySelectorAll('.wa-link').forEach((link) => {
+        link.href = `https://wa.me/${fallbackNumber}?text=${fallbackMessage}`;
+      });
+    }
     console.warn('API tidak tersedia atau konten tidak valid; menampilkan informasi konfirmasi sales:', error);
   }
 });
+
+function readFallbackWhatsappNumber() {
+  const schemaElement = document.getElementById('business-schema');
+  if (!schemaElement) return '';
+  try {
+    const schema = JSON.parse(schemaElement.textContent);
+    return typeof schema.telephone === 'string' ? schema.telephone.replace(/^\+/, '') : '';
+  } catch (schemaError) {
+    return '';
+  }
+}

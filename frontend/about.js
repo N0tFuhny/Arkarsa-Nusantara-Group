@@ -33,7 +33,7 @@ async function loadAboutContact() {
 
   const areaServed = content.seo?.areaServed || 'Jabodetabek';
   document.getElementById('about-service-area').textContent = areaServed;
-  document.getElementById('about-utility-status').textContent = `Mitra pasokan telur untuk bisnis di ${areaServed}`;
+  document.getElementById('about-utility-status').textContent = `Pasokan telur untuk usaha di ${areaServed}`;
 
   const message = 'Halo Tim Arkarsa Nusantara Group, saya ingin mengenal layanan pasokan telur untuk usaha saya. Mohon informasi harga, ketersediaan, dan cakupan pengiriman. Terima kasih.';
   const link = document.getElementById('about-whatsapp-link');

@@ -16,13 +16,14 @@ for (const name of ['DATABASE_URL', 'ADMIN_USERNAME', 'ADMIN_PASSWORD']) {
 
 const bcrypt = require('bcrypt');
 const pool = require('./db');
+const { runQuery } = require('./db');
 
 async function createAdmin() {
   const username = process.env.ADMIN_USERNAME;
   const plainPassword = process.env.ADMIN_PASSWORD;
 
   try {
-    await pool.query(`
+    await runQuery(`
       CREATE TABLE IF NOT EXISTS admin_users (
         id BIGSERIAL PRIMARY KEY,
         username TEXT NOT NULL UNIQUE,
@@ -32,7 +33,7 @@ async function createAdmin() {
     const saltRounds = 10;
     const passwordHash = await bcrypt.hash(plainPassword, saltRounds);
 
-    const result = await pool.query(
+    const result = await runQuery(
       `INSERT INTO admin_users (username, password_hash)
        VALUES ($1, $2)
        ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash`,

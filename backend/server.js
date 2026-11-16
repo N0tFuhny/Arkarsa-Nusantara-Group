@@ -23,7 +23,9 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const pool = require('./db');
+const { runQuery } = require('./db');
 const contentConfig = require('../frontend/site-content.json');
+const contentHistory = require('./content-history.json');
 const legacyCorruptedContentPaths = [
   'delivery.title',
   'delivery.minimumLabel',
@@ -99,6 +101,12 @@ const legacyDefaultCopy = [
   ['advantages.items.3.title', 'Harga yang mudah direncanakan'],
   ['advantages.items.3.descriptionStart', 'Harga mengikuti pasar harian. '],
   ['advantages.items.3.descriptionEnd', ' untuk membantu menyusun kebutuhan usaha.'],
+  ['advantages.items.3.descriptionStart', 'Harga dapat berubah mengikuti pasar. Hubungi tim sales'],
+  ['advantages.items.3.descriptionEnd', ' untuk mengecek harga sebelum memesan.'],
+  ['proof.items.0.code', 'A1'],
+  ['proof.items.1.code', 'B2B'],
+  ['proof.items.2.code', 'JKT'],
+  ['aboutPage.storyEyebrow', 'PROFIL PERUSAHAAN'],
   ['solutions.title', 'Solusi untuk setiap alur bisnis.'],
   ['solutions.eyebrow', 'KAMI MEMAHAMI PROSES ANDA'],
   ['solutions.lead', 'Rencana suplai yang menyesuaikan karakter produksi, penyimpanan, dan distribusi setiap mitra.'],
@@ -279,9 +287,50 @@ function migrateContent(savedContent) {
         Object.keys(defaultMessages).map((key) => [key, defaultMessages[key]])
       );
     }
+
+    migrateHistorySnapshots(savedContent, migrated);
   }
 
   return migrated;
+}
+
+function getContentPath(source, contentPath) {
+  return contentPath.split('.').reduce((value, key) => (value ? value[key] : undefined), source);
+}
+
+function listContentPaths(source, prefix = '') {
+  if (typeof source === 'string') return [prefix];
+  if (Array.isArray(source)) {
+    return source.flatMap((item, index) => listContentPaths(item, prefix ? `${prefix}.${index}` : String(index)));
+  }
+  if (source && typeof source === 'object') {
+    return Object.entries(source).flatMap(([key, value]) =>
+      listContentPaths(value, prefix ? `${prefix}.${key}` : key)
+    );
+  }
+  return [];
+}
+
+// Saved content from an earlier release is refreshed to the current defaults whenever it still
+// matches a released default word for word. Edited copy keeps its value.
+function migrateHistorySnapshots(savedContent, migrated) {
+  const contentPaths = listContentPaths(contentConfig.defaults);
+
+  for (const snapshot of contentHistory) {
+    for (const contentPath of contentPaths) {
+      const snapshotValue = getContentPath(snapshot, contentPath);
+      if (typeof snapshotValue !== 'string') continue;
+      if (getContentPath(savedContent, contentPath) !== snapshotValue) continue;
+
+      const currentValue = getContentPath(contentConfig.defaults, contentPath);
+      if (typeof currentValue !== 'string') continue;
+
+      const pathParts = contentPath.split('.');
+      const leaf = pathParts.pop();
+      const parent = pathParts.reduce((value, key) => value[key], migrated);
+      parent[leaf] = currentValue;
+    }
+  }
 }
 
 if (process.env.TRUST_PROXY === 'true') {
@@ -293,7 +342,7 @@ app.use((req, res, next) => {
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-OkPuUHURnbM6bNxF/ayl10G/uLrpC0TZ8CPvPZ3H/4k='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; upgrade-insecure-requests"
+    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-RvmwjwIKj7Zd3Bnu/PIxhQFgX+zuKJK3wfRgj/K/cYc='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; upgrade-insecure-requests"
   });
   if (IS_PRODUCTION && req.secure) {
     res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -320,7 +369,7 @@ function detectImageType(buffer) {
 app.get('/api/media/:key', async (req, res) => {
   if (!MEDIA_KEYS.has(req.params.key)) return res.sendStatus(404);
   try {
-    const result = await pool.query('SELECT mime_type, image_data, updated_at FROM site_media WHERE media_key = $1', [req.params.key]);
+    const result = await runQuery('SELECT mime_type, image_data, updated_at FROM site_media WHERE media_key = $1', [req.params.key]);
     if (!result.rows.length) return res.sendStatus(404);
     const media = result.rows[0];
     res.set({
@@ -339,7 +388,7 @@ app.get('/api/media/:key', async (req, res) => {
 
 app.get('/api/admin/media', (req, res, next) => authenticateToken(req, res, next), async (req, res) => {
   try {
-    const result = await pool.query('SELECT media_key, updated_at FROM site_media ORDER BY media_key');
+    const result = await runQuery('SELECT media_key, updated_at FROM site_media ORDER BY media_key');
     res.json({ success: true, data: result.rows.map((row) => ({ key: row.media_key, updatedAt: row.updated_at })) });
   } catch (error) {
     console.error('Gagal memuat daftar media:', error);
@@ -362,7 +411,7 @@ app.post('/api/admin/media/:key', (req, res, next) => authenticateToken(req, res
       return res.status(415).json({ success: false, message: 'Isi file tidak cocok dengan format gambar yang diizinkan.' });
     }
     try {
-      await pool.query(
+      await runQuery(
         `INSERT INTO site_media (media_key, mime_type, image_data, updated_at)
          VALUES ($1, $2, $3, NOW())
          ON CONFLICT (media_key) DO UPDATE SET mime_type = EXCLUDED.mime_type, image_data = EXCLUDED.image_data, updated_at = NOW()`,
@@ -379,7 +428,7 @@ app.post('/api/admin/media/:key', (req, res, next) => authenticateToken(req, res
 app.delete('/api/admin/media/:key', (req, res, next) => authenticateToken(req, res, next), async (req, res) => {
   if (!MEDIA_KEYS.has(req.params.key)) return res.status(404).json({ success: false, message: 'Slot gambar tidak dikenal.' });
   try {
-    await pool.query('DELETE FROM site_media WHERE media_key = $1', [req.params.key]);
+    await runQuery('DELETE FROM site_media WHERE media_key = $1', [req.params.key]);
     return res.json({ success: true, message: 'Gambar kustom dihapus.' });
   } catch (error) {
     console.error('Gagal menghapus media situs:', error);
@@ -392,7 +441,7 @@ app.delete('/api/admin/media/:key', (req, res, next) => authenticateToken(req, r
 // -------------------------------------------------------------
 app.get('/api/settings', async (req, res) => {
   try {
-    const result = await pool.query(
+    const result = await runQuery(
       'SELECT price_per_kg, price_per_crate, is_stock_ready, content FROM site_settings ORDER BY id DESC LIMIT 1'
     );
     if (result.rows.length === 0) {
@@ -404,7 +453,7 @@ app.get('/api/settings', async (req, res) => {
         ...result.rows[0],
         content: matchesContentSchema(result.rows[0].content, contentConfig.defaults) &&
           /^\d{8,15}$/.test(result.rows[0].content.contact.whatsappNumber)
-          ? result.rows[0].content
+          ? migrateContent(result.rows[0].content)
           : contentConfig.defaults
       }
     });
@@ -426,9 +475,9 @@ async function trackLoginAttempt(req, res, next) {
 
   try {
     if (Math.random() < 0.01) {
-      await pool.query("DELETE FROM admin_login_attempts WHERE reset_at < NOW() - INTERVAL '1 day'");
+      await runQuery("DELETE FROM admin_login_attempts WHERE reset_at < NOW() - INTERVAL '1 day'");
     }
-    const result = await pool.query(
+    const result = await runQuery(
       `INSERT INTO admin_login_attempts (ip_hash, attempts, reset_at)
        VALUES ($1, 1, NOW() + ($2 * INTERVAL '1 millisecond'))
        ON CONFLICT (ip_hash) DO UPDATE SET
@@ -471,7 +520,7 @@ app.post('/api/admin/login', trackLoginAttempt, async (req, res) => {
   }
 
   try {
-    const userResult = await pool.query(
+    const userResult = await runQuery(
       'SELECT id, username, password_hash FROM admin_users WHERE username = $1',
       [username.trim()]
     );
@@ -485,7 +534,7 @@ app.post('/api/admin/login', trackLoginAttempt, async (req, res) => {
       return res.status(401).json({ success: false, message: 'Username atau password salah' });
     }
 
-    await pool.query('DELETE FROM admin_login_attempts WHERE ip_hash = $1', [req.loginAttemptKey]);
+    await runQuery('DELETE FROM admin_login_attempts WHERE ip_hash = $1', [req.loginAttemptKey]);
 
     const token = jwt.sign(
       { id: user.id, username: user.username },
@@ -552,7 +601,7 @@ app.put('/api/admin/settings', authenticateToken, async (req, res) => {
       WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
       RETURNING *;
     `;
-    const result = await pool.query(updateQuery, [
+    const result = await runQuery(updateQuery, [
       price_per_kg,
       calculatedCratePrice,
       is_stock_ready,
@@ -585,6 +634,7 @@ const publicFiles = {
   '/admin.css': 'admin.css',
   '/styles.css': 'styles.css',
   '/editorial.css': 'editorial.css',
+  '/motion.css': 'motion.css',
   '/product.css': 'product.css',
   '/about.css': 'about.css',
   '/admin.js': 'admin.js',
@@ -613,7 +663,7 @@ const schemaMigrations = [
   {
     version: 1,
     name: 'create-core-tables',
-    up: (client) => client.query(`
+    up: (client) => client.runQuery(`
       CREATE TABLE IF NOT EXISTS admin_users (
         id BIGSERIAL PRIMARY KEY,
         username TEXT NOT NULL UNIQUE,
@@ -633,9 +683,9 @@ const schemaMigrations = [
     version: 2,
     name: 'add-content-and-login-protection',
     up: async (client) => {
-      await client.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS content JSONB NOT NULL DEFAULT \'{}\'::jsonb');
-      await client.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()');
-      await client.query(`
+      await client.runQuery('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS content JSONB NOT NULL DEFAULT \'{}\'::jsonb');
+      await client.runQuery('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()');
+      await client.runQuery(`
         CREATE TABLE IF NOT EXISTS admin_login_attempts (
           ip_hash CHAR(64) PRIMARY KEY,
           attempts SMALLINT NOT NULL DEFAULT 0,
@@ -648,26 +698,26 @@ const schemaMigrations = [
     version: 3,
     name: 'normalize-and-seed-site-content',
     up: async (client) => {
-      await client.query(
+      await client.runQuery(
         `INSERT INTO site_settings (price_per_kg, price_per_crate, is_stock_ready, content)
          SELECT 0, 0, FALSE, $1::jsonb
          WHERE NOT EXISTS (SELECT 1 FROM site_settings)`,
         [JSON.stringify(contentConfig.defaults)]
       );
 
-      const currentSettings = await client.query(
+      const currentSettings = await client.runQuery(
         'SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1'
       );
       if (currentSettings.rows.length > 0) {
         const { id, content } = currentSettings.rows[0];
         const migratedContent = migrateContent(content);
-        await client.query(
+        await client.runQuery(
           'UPDATE site_settings SET content = $1::jsonb WHERE id = $2',
           [JSON.stringify(migratedContent), id]
         );
       }
 
-      await client.query(
+      await client.runQuery(
         `UPDATE site_settings
          SET content = jsonb_set(content, '{seo,metaDescription}', to_jsonb($1::text))
          WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
@@ -677,7 +727,7 @@ const schemaMigrations = [
           'Pemasok Telur Ayam Negeri Premium B2B untuk Bakery, Toko Kue & Grosir Sembako Jabodetabek. Garansi retur 100%, stok stabil & harga tangan pertama Rp 22.500/kg.'
         ]
       );
-      await client.query(
+      await client.runQuery(
         `UPDATE site_settings
          SET content = jsonb_set(content, '{seo,pageTitle}', to_jsonb($1::text))
          WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
@@ -687,7 +737,7 @@ const schemaMigrations = [
           'Arkarsa Nusantara Group - Supplier Telur Ayam Negeri Premium Jabodetabek'
         ]
       );
-      await client.query(
+      await client.runQuery(
         `UPDATE site_settings
          SET content = jsonb_set(content, '{seo,openGraphDescription}', to_jsonb($1::text))
          WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
@@ -699,7 +749,7 @@ const schemaMigrations = [
       );
       for (const contentPath of legacyCorruptedContentPaths) {
         const pathParts = contentPath.split('.');
-        await client.query(
+        await client.runQuery(
           `UPDATE site_settings
            SET content = jsonb_set(content, $1::text[], to_jsonb($2::text), true)
            WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
@@ -713,7 +763,7 @@ const schemaMigrations = [
     version: 4,
     name: 'add-postgres-site-media',
     up: async (client) => {
-      await client.query(`
+      await client.runQuery(`
         CREATE TABLE IF NOT EXISTS site_media (
         media_key TEXT PRIMARY KEY CHECK (media_key IN ('home-hero', 'product-main', 'about-profile')),
         mime_type TEXT NOT NULL CHECK (mime_type IN ('image/jpeg', 'image/png', 'image/webp')),
@@ -721,9 +771,9 @@ const schemaMigrations = [
         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `);
-      const current = await client.query('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
+      const current = await client.runQuery('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
       if (current.rows.length) {
-        await client.query('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
+        await client.runQuery('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
           JSON.stringify(migrateContent(current.rows[0].content)),
           current.rows[0].id
         ]);
@@ -734,9 +784,9 @@ const schemaMigrations = [
     version: 5,
     name: 'refresh-default-site-copy',
     up: async (client) => {
-      const current = await client.query('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
+      const current = await client.runQuery('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
       if (current.rows.length) {
-        await client.query('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
+        await client.runQuery('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
           JSON.stringify(migrateContent(current.rows[0].content)),
           current.rows[0].id
         ]);
@@ -749,16 +799,16 @@ async function initializeDatabase() {
   const client = await pool.connect();
   let transactionStarted = false;
   try {
-    await client.query('BEGIN');
+    await client.runQuery('BEGIN');
     transactionStarted = true;
-    await client.query(`
+    await client.runQuery(`
       CREATE TABLE IF NOT EXISTS schema_migrations (
         version INTEGER PRIMARY KEY,
         name TEXT NOT NULL,
         applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )
     `);
-    const appliedResult = await client.query('SELECT version FROM schema_migrations');
+    const appliedResult = await client.runQuery('SELECT version FROM schema_migrations');
     const appliedVersions = new Set(appliedResult.rows.map((row) => Number(row.version)));
     const knownVersions = new Set(schemaMigrations.map((migration) => migration.version));
     const unknownVersion = [...appliedVersions].find((version) => !knownVersions.has(version));
@@ -769,25 +819,35 @@ async function initializeDatabase() {
     for (const migration of schemaMigrations) {
       if (appliedVersions.has(migration.version)) continue;
       await migration.up(client);
-      await client.query(
+      await client.runQuery(
         'INSERT INTO schema_migrations (version, name) VALUES ($1, $2)',
         [migration.version, migration.name]
       );
     }
 
-    const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
-    await client.query(
+    // Saved copy is refreshed on every start so released wording always reaches the live site.
+    const storedSettings = await client.runQuery('SELECT id, content FROM site_settings ORDER BY id DESC');
+    for (const row of storedSettings.rows) {
+      const migratedContent = migrateContent(row.content);
+      if (JSON.stringify(migratedContent) === JSON.stringify(row.content)) continue;
+      await client.runQuery('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
+        JSON.stringify(migratedContent),
+        row.id
+      ]);
+    }
+
+    const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);    await client.runQuery(
       `INSERT INTO admin_users (username, password_hash)
        VALUES ($1, $2)
        ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash`,
       [ADMIN_USERNAME, adminPasswordHash]
     );
-    await client.query('COMMIT');
+    await client.runQuery('COMMIT');
     transactionStarted = false;
   } catch (error) {
     if (transactionStarted) {
       try {
-        await client.query('ROLLBACK');
+        await client.runQuery('ROLLBACK');
       } catch {
         // Keep the original migration error if the connection cannot roll back.
       }

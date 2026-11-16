@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="product.css" />
   <link rel="stylesheet" href="editorial.css" />
+  <link rel="stylesheet" href="motion.css" />
 </head>
 <body class="product-page">
   <a class="product-skip-link" href="#main-content">Lewati ke isi</a>
@@ -36,8 +37,8 @@
       <nav class="primary-navigation" id="primary-navigation" aria-label="Navigasi utama">
         <a href="/#capabilities"><span data-content="navigation.capabilities">Layanan</span></a>
         <a href="/produk" aria-current="page">Produk</a>
-        <a href="/#sectors"><span data-content="navigation.sectors">Industri</span></a>
-        <a href="/#delivery"><span data-content="navigation.delivery">Distribusi</span></a>
+        <a href="/#sectors"><span data-content="navigation.sectors">Jenis usaha</span></a>
+        <a href="/#delivery"><span data-content="navigation.delivery">Pengiriman</span></a>
         <a href="/tentang-kami"><span data-content="navigation.about">Tentang kami</span></a>
         <a href="/#contact" class="button button-small"><span data-content="contact.headerButton">Hubungi sales</span><span aria-hidden="true">↗</span></a>
       </nav>
@@ -50,32 +51,32 @@
         <nav class="product-breadcrumb" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Produk</span></nav>
         <div class="product-intro">
           <div>
-            <p class="eyebrow"><span class="eyebrow-mark"></span> <span data-content="products.eyebrow">PRODUK UNTUK KEBUTUHAN USAHA</span></p>
+            <p class="eyebrow"><span class="eyebrow-mark"></span> <span data-content="products.eyebrow">PRODUK</span></p>
             <h1><span class="product-name" data-content="products.title">Telur Ayam Negeri</span>&nbsp;<span class="product-grade" data-content="products.grade">Grade A</span></h1>
-            <p class="product-lead" data-content="products.lead">Pasokan telur untuk bakery, toko kue, grosir, dan usaha pangan yang membutuhkan komunikasi harga dan jadwal secara langsung.</p>
+            <p class="product-lead" data-content="products.lead">Telur ayam negeri Grade A untuk bakery, toko kue, grosir, dan agen. Tanyakan harga serta ketersediaan sesuai jumlah dan lokasi usaha Anda.</p>
           </div>
           <a class="product-intro-link" href="#permintaan">Tanya harga dan stok <span aria-hidden="true">↓</span></a>
         </div>
 
         <div class="product-overview">
           <figure class="product-photo">
-            <img id="product-main-image" src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Telur ayam negeri Grade A untuk kebutuhan usaha" fetchpriority="high" data-content="products.photoAlt" data-content-attribute="alt" />
-            <figcaption><span data-content="products.photoCaption">FOTO ILUSTRASI</span><span data-content="products.title">Telur ayam negeri</span></figcaption>
+            <img id="product-main-image" src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" width="1400" height="933" alt="Foto ilustrasi telur ayam negeri Grade A" fetchpriority="high" data-content="products.photoAlt" data-content-attribute="alt" />
+            <figcaption><span data-content="products.photoCaption">FOTO ILUSTRASI</span><span data-content="products.title">Telur Ayam Negeri</span></figcaption>
           </figure>
           <aside class="product-facts" aria-label="Informasi produk">
-            <div class="product-facts-heading"><span class="mini-label" data-content="products.infoLabel">INFORMASI PASOKAN</span><span class="product-index">01 / 01</span></div>
+            <div class="product-facts-heading"><span class="mini-label" data-content="products.infoLabel">HARGA &amp; KETERSEDIAAN</span><span class="product-index">01 / 01</span></div>
             <div class="product-stock-line"><i id="product-stock-dot" aria-hidden="true"></i><span id="product-stock-label" role="status" aria-live="polite">Memuat ketersediaan</span></div>
             <div class="product-price-block">
-              <span class="detail-label">Harga referensi per kilogram</span>
+              <span class="detail-label">Harga terbaru per kilogram</span>
               <strong id="product-price-kg">Memuat harga</strong>
-              <span id="product-price-crate">Harga peti 15 kg dikonfirmasi sales</span>
+              <span id="product-price-crate">Harga peti 15 kg dikonfirmasi tim sales</span>
             </div>
             <dl class="product-fact-list">
               <div><dt data-content="products.gradeLabel">Grade</dt><dd data-content="products.grade">Grade A</dd></div>
               <div><dt data-content="products.unitLabel">Satuan pasokan</dt><dd data-content="products.unitValue">Kg atau peti 15 kg</dd></div>
               <div><dt>Wilayah layanan</dt><dd id="product-region">Jabodetabek</dd></div>
             </dl>
-            <p class="product-price-note" data-content="products.priceNote">Harga dan ketersediaan mengikuti konfirmasi tim sales sebelum pesanan disepakati.</p>
+            <p class="product-price-note" data-content="products.priceNote">Hubungi tim sales untuk memastikan harga dan stok sebelum memesan.</p>
             <a class="button button-primary product-facts-cta" href="#permintaan">Ajukan permintaan <span aria-hidden="true">↓</span></a>
           </aside>
         </div>
@@ -85,15 +86,15 @@
     <section class="product-details-section" aria-labelledby="product-details-title">
       <div class="container product-details-layout">
         <div class="product-details-heading">
-          <p class="eyebrow"><span class="eyebrow-mark"></span> <span data-content="products.detailsEyebrow">RINGKASAN PRODUK</span></p>
-          <h2 id="product-details-title" data-content="products.detailsTitle">Informasi produk untuk kebutuhan usaha.</h2>
+          <p class="eyebrow"><span class="eyebrow-mark"></span> <span data-content="products.detailsEyebrow">TENTANG PRODUK</span></p>
+          <h2 id="product-details-title" data-content="products.detailsTitle">Telur Grade A untuk kebutuhan usaha.</h2>
         </div>
         <div class="product-description">
-          <p data-content="products.detailsDescription">Telur ayam negeri Grade A untuk kebutuhan produksi dan distribusi. Ketersediaan, kondisi produk, serta pengiriman dibahas bersama tim sales sebelum pesanan disepakati.</p>
+          <p data-content="products.detailsDescription">Produk ini ditujukan untuk kebutuhan produksi maupun penjualan kembali. Tanyakan kondisi dan ketersediaan sebelum menentukan jumlah pesanan.</p>
           <ul class="product-spec-list">
-            <li><span>01</span><div><strong data-content="products.specOneTitle">Pemeriksaan sebelum pasokan</strong><p data-content="products.specOneDescription">Kondisi produk diperiksa sebelum pasokan disiapkan.</p></div></li>
-            <li><span>02</span><div><strong data-content="products.specTwoTitle">Pilihan satuan</strong><p data-content="products.specTwoDescription">Ajukan kebutuhan dalam kilogram atau peti 15 kg.</p></div></li>
-            <li><span>03</span><div><strong data-content="products.specThreeTitle">Pengiriman terkoordinasi</strong><p data-content="products.specThreeDescription">Jadwal dan cakupan dikonfirmasi berdasarkan lokasi serta volume.</p></div></li>
+            <li><span>01</span><div><strong data-content="products.specOneTitle">Pemeriksaan produk</strong><p data-content="products.specOneDescription">Tim kami memeriksa kondisi telur sebelum menyiapkan pasokan.</p></div></li>
+            <li><span>02</span><div><strong data-content="products.specTwoTitle">Dijual per kilogram atau peti</strong><p data-content="products.specTwoDescription">Sampaikan kebutuhan dalam kilogram atau peti berisi 15 kg.</p></div></li>
+            <li><span>03</span><div><strong data-content="products.specThreeTitle">Jadwal sesuai alamat tujuan</strong><p data-content="products.specThreeDescription">Tim sales mengecek cakupan dan waktu pengiriman berdasarkan lokasi Anda.</p></div></li>
           </ul>
         </div>
       </div>
@@ -102,9 +103,9 @@
     <section class="request-section" id="permintaan" aria-labelledby="request-title">
       <div class="container request-layout">
         <div class="request-intro">
-          <p class="eyebrow"><span class="eyebrow-mark"></span> <span data-content="products.requestEyebrow">PERMINTAAN PASOKAN</span></p>
-          <h2 id="request-title" data-content="products.requestTitle">Ceritakan kebutuhan pasokan Anda.</h2>
-          <p data-content="products.requestDescription">Isi ringkasan berikut. Pesan permintaan akan dibuka di WhatsApp untuk dikirim ke tim sales.</p>
+          <p class="eyebrow"><span class="eyebrow-mark"></span> <span data-content="products.requestEyebrow">TANYAKAN PASOKAN</span></p>
+          <h2 id="request-title" data-content="products.requestTitle">Kirim rincian kebutuhan Anda.</h2>
+          <p data-content="products.requestDescription">Isi formulir ini. Website akan menyusun pesan WhatsApp agar dapat Anda kirim ke tim sales.</p>
           <div class="request-process"><span>01</span><p><strong>Formulir ini belum menjadi pesanan.</strong><br />Pesanan disepakati setelah tim sales mengonfirmasi harga, stok, dan pengiriman.</p></div>
         </div>
 
@@ -112,7 +113,7 @@
           <div class="request-form-heading"><div><span class="mini-label">FORMULIR PEMBELI</span><h3>Rincian permintaan</h3></div><span class="request-form-step">01 — 04</span></div>
           <div class="request-summary">
             <div><span>Produk</span><strong>Telur Ayam Negeri Grade A</strong></div>
-            <div><span>Harga</span><strong id="request-price-summary">Dikonfirmasi sales</strong></div>
+              <div><span>Harga</span><strong id="request-price-summary">Dikonfirmasi tim sales</strong></div>
             <div><span>Jumlah kebutuhan</span><strong id="request-quantity-summary">Belum diisi</strong></div>
           </div>
           <div class="request-completion">
@@ -145,7 +146,7 @@
               <textarea id="request-notes" name="notes" rows="3" maxlength="400" placeholder="Contoh: kebutuhan untuk produksi mingguan"></textarea>
             </div>
           </div>
-          <p class="request-privacy-note" data-content="products.requestPrivacy">Isian ini hanya disusun menjadi pesan WhatsApp. Website tidak menyimpan permintaan ini.</p>
+          <p class="request-privacy-note" data-content="products.requestPrivacy">Website tidak menyimpan data formulir. Rincian hanya digunakan untuk menyiapkan pesan WhatsApp.</p>
           <p class="request-message" id="request-message" role="status" aria-live="polite"></p>
           <button class="button button-primary request-submit" id="request-submit" type="submit" disabled>Kirim permintaan via WhatsApp <span aria-hidden="true">↗</span></button>
         </form>
@@ -156,10 +157,10 @@
   <footer class="site-footer">
     <div class="container footer-main">
       <a href="/" class="footer-brand-link"><img src="arkarsa_nusantara_group_logo.jpeg" alt="" /><span><strong data-content="footer.brand">ARKARSA NUSANTARA GROUP</strong><small data-content="footer.descriptor">SUPPLY &amp; DISTRIBUTION</small></span></a>
-      <p data-content="footer.text">© 2026 Arkarsa Nusantara Group. Mitra pasokan pangan untuk bisnis Indonesia.</p>
+      <p data-content="footer.text">© 2026 Arkarsa Nusantara Group. Pemasok telur ayam negeri untuk usaha di Jabodetabek.</p>
       <a href="#main-content" class="back-top">KEMBALI KE ATAS ↑</a>
     </div>
-    <div class="container footer-bottom"><span data-content="footer.region">BEKASI - JAWA BARAT - INDONESIA</span><span data-content="footer.tagline">MITRA PASOKAN PANGAN B2B</span></div>
+    <div class="container footer-bottom"><span data-content="footer.region">BEKASI - JAWA BARAT - INDONESIA</span><span data-content="footer.tagline">PASOKAN TELUR UNTUK USAHA</span></div>
   </footer>
 
   <script src="/reveal.js" defer></script>

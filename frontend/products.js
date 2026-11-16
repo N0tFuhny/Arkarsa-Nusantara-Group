@@ -115,7 +115,7 @@ async function loadProductSettings() {
   const stockLine = stockLabel.parentElement;
   stockLabel.textContent = productState.stockReady
     ? 'Tersedia untuk dijadwalkan'
-    : 'Tanyakan ketersediaan ke sales';
+    : 'Tanyakan ketersediaan ke tim sales';
   stockLine.classList.toggle('is-ready', productState.stockReady);
   stockLine.classList.toggle('is-check', !productState.stockReady);
   requestButton.disabled = false;
@@ -166,10 +166,10 @@ productForm.addEventListener('submit', (event) => {
 });
 
 loadProductSettings().catch((error) => {
-  document.getElementById('product-price-kg').textContent = 'Tanyakan ke sales';
+  document.getElementById('product-price-kg').textContent = 'Tanyakan ke tim sales';
   document.getElementById('product-price-crate').textContent = 'Harga dan stok akan dikonfirmasi oleh tim sales';
   document.getElementById('request-price-summary').textContent = 'Mohon konfirmasi harga terbaru';
-  document.getElementById('product-stock-label').textContent = 'Tanyakan ketersediaan ke sales';
+  document.getElementById('product-stock-label').textContent = 'Tanyakan ketersediaan ke tim sales';
   document.getElementById('product-stock-label').parentElement.classList.add('is-check');
   showRequestError('Data kontak sales belum termuat, sehingga formulir belum dapat membuka WhatsApp. Coba muat ulang halaman.');
   console.warn('Gagal memuat informasi produk dari API:', error);

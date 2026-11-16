@@ -1,0 +1,514 @@
+[
+  {
+    "seo": {
+      "pageTitle": "Arkarsa Nusantara Group | Pasokan Pangan B2B Jabodetabek",
+      "metaDescription": "Pemasok telur ayam negeri untuk bakery, toko kue, grosir dan agen di Jabodetabek. Pasokan terjadwal, penawaran transparan, dan layanan B2B.",
+      "openGraphTitle": "Arkarsa Nusantara Group | Pasokan Pangan B2B",
+      "openGraphDescription": "Pasokan telur untuk kebutuhan bisnis Anda. Diskusikan volume, harga, ketersediaan, dan jadwal pengiriman dengan tim sales.",
+      "businessDescription": "Distributor dan pemasok telur ayam negeri untuk bakery, toko kue, grosir dan agen di area Jabodetabek.",
+      "areaServed": "Jabodetabek",
+      "addressLocality": "Bekasi",
+      "addressRegion": "Jawa Barat",
+      "addressCountry": "ID"
+    },
+    "brand": {
+      "name": "ARKARSA NUSANTARA",
+      "sub": "GROUP",
+      "descriptor": "SUPPLY & DISTRIBUTION"
+    },
+    "navigation": {
+      "capabilities": "Layanan",
+      "sectors": "Industri",
+      "delivery": "Distribusi",
+      "about": "Tentang kami",
+      "routinePrompt": "Kebutuhan pasokan rutin?",
+      "routineLink": "Bicara dengan tim kami",
+      "secondaryAction": "Lihat cara kami bekerja",
+      "utilityStockReady": "Melayani pesanan bisnis di Jabodetabek",
+      "utilityStockCheck": "Ketersediaan stok dikonfirmasi oleh tim sales",
+      "partnerLabel": "MITRA PASOKAN ANDA",
+      "regionLabel": "JABODETABEK - INDONESIA"
+    },
+    "contact": {
+      "whatsappNumber": "6281278060632",
+      "headerButton": "Hubungi sales",
+      "heroButton": "Jadwalkan kebutuhan pasokan",
+      "quoteButton": "Minta penawaran pasokan",
+      "mobileButton": "Hubungi sales via WhatsApp",
+      "whatsappMessages": {
+        "header": "Halo Tim Arkarsa Nusantara Group, saya ingin mendiskusikan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan pilihan jadwal pengiriman. Terima kasih.",
+        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
+        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
+        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
+      }
+    },
+    "stock": {
+      "readyLabel": "STOK SIAP DIJADWALKAN",
+      "unavailableLabel": "KETERSEDIAAN DIKONFIRMASI SALES"
+    },
+    "hero": {
+      "badge": "MITRA PASOKAN PANGAN B2B · JABODETABEK",
+      "titleStart": "Pasokan yang terjaga.",
+      "titleHighlight": "Operasional yang lancar.",
+      "descriptionStart": "Telur ayam negeri pilihan untuk kebutuhan rutin ",
+      "bakeryAudience": "bakery dan toko kue",
+      "descriptionMiddle": " maupun ",
+      "groceryAudience": "grosir dan agen",
+      "descriptionEnd": ". Kami membantu bisnis Anda mendapatkan kualitas konsisten dengan pengiriman yang dapat direncanakan.",
+      "operationsLabel": "STATUS OPERASIONAL",
+      "operationsUpdateLabel": "SUPPLY UPDATE",
+      "priceLabel": "HARGA REFERENSI",
+      "priceUnit": "/ kg",
+      "crateUnit": "Peti 15 kg",
+      "priceDisclaimer": "Harga mengikuti kondisi pasar. Konfirmasi harga dan ketersediaan sebelum pemesanan.",
+      "trustFeatures": [
+        "Sortir Harian",
+        "Pasokan terjadwal",
+        "Pengiriman terkoordinasi"
+      ]
+    },
+    "proof": {
+      "eyebrow": "DIBANGUN UNTUK KEBUTUHAN USAHA",
+      "title": "Pasokan bahan baku yang bisa Anda andalkan setiap hari.",
+      "items": [
+        {
+          "code": "A1",
+          "title": "Standar mutu terjaga",
+          "description": "Sortir dan pengecekan rutin"
+        },
+        {
+          "code": "B2B",
+          "title": "Skema sesuai volume",
+          "description": "Untuk usaha dan distributor"
+        },
+        {
+          "code": "JKT",
+          "title": "Pengiriman regional",
+          "description": "Jabodetabek dan sekitarnya"
+        }
+      ]
+    },
+    "advantages": {
+      "title": "Pasokan dirancang untuk usaha yang terus bergerak.",
+      "eyebrow": "KEMAMPUAN OPERASIONAL",
+      "lead": "Dari konsistensi produk hingga koordinasi pengiriman, kami menyederhanakan kebutuhan pasokan harian agar tim Anda bisa fokus melayani pelanggan.",
+      "items": [
+        {
+          "label": "01 / MUTU",
+          "title": "Mutu pilihan, sortir harian",
+          "description": "Telur segar disortir untuk mendapatkan cangkang bersih dan ukuran yang seragam."
+        },
+        {
+          "label": "02 / KEAMANAN",
+          "title": "Penanganan dan garansi",
+          "description": "Kami membantu menangani laporan produk rusak saat penerimaan sesuai ketentuan yang disepakati."
+        },
+        {
+          "label": "03 / JANGKAUAN",
+          "title": "Jangkauan distribusi",
+          "descriptionStart": "Pengiriman ke lokasi usaha secara terkoordinasi. ",
+          "descriptionHighlight": "Pilihan ongkir tersedia",
+          "descriptionEnd": " sesuai volume pesanan dan area layanan."
+        },
+        {
+          "label": "04 / NILAI",
+          "title": "Harga yang mudah direncanakan",
+          "descriptionStart": "Harga mengikuti pasar harian. ",
+          "descriptionEnd": " untuk membantu menyusun kebutuhan usaha."
+        }
+      ]
+    },
+    "solutions": {
+      "title": "Solusi untuk setiap alur bisnis.",
+      "eyebrow": "KAMI MEMAHAMI PROSES ANDA",
+      "lead": "Rencana suplai yang menyesuaikan karakter produksi, penyimpanan, dan distribusi setiap mitra.",
+      "cards": [
+        {
+          "badge": "PRODUKSI PANGAN",
+          "title": "Bakery, Pastry & Toko Kue",
+          "summary": "Pasokan terukur agar standar resep dan ritme produksi Anda tetap terjaga.",
+          "points": [
+            {
+              "lead": "Kualitas konsisten:",
+              "text": " mendukung hasil adonan di setiap batch."
+            },
+            {
+              "lead": "Pengiriman terencana:",
+              "text": " membantu menjaga ketersediaan bahan baku."
+            },
+            {
+              "lead": "Pasokan berulang:",
+              "text": " disesuaikan dengan jadwal produksi Anda."
+            }
+          ]
+        },
+        {
+          "badge": "DISTRIBUSI & RETAIL",
+          "title": "Grosir Sembako & Agen Telur",
+          "summary": "Penanganan dan koordinasi pengiriman untuk menjaga perputaran stok.",
+          "points": [
+            {
+              "lead": "Kemasan siap salur:",
+              "text": " mudah ditata saat penerimaan."
+            },
+            {
+              "lead": "Volume fleksibel:",
+              "text": " bicarakan kebutuhan rutin maupun musiman."
+            },
+            {
+              "lead": "Dukungan penawaran:",
+              "text": " konfirmasi harga berdasarkan kebutuhan Anda."
+            }
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "eyebrow": "DISTRIBUSI & PENGIRIMAN",
+      "title": "Jadwal jelas. Penerimaan lebih siap.",
+      "description": "Tim kami membantu mencocokkan volume pesanan dan cakupan layanan sebelum jadwal pengiriman disepakati.",
+      "minimumLabel": "Minimum pemesanan",
+      "minimumValue": "Diskusikan volume dengan sales",
+      "freeShippingLabel": "Cakupan layanan",
+      "freeShippingValue": "Jabodetabek dan area sekitar, berdasarkan alamat tujuan.",
+      "noteTitle": "CATATAN PENGIRIMAN",
+      "noteDescription": "Biaya dan estimasi waktu dikonfirmasi berdasarkan jumlah, alamat, serta jadwal pemesanan."
+    },
+    "about": {
+      "eyebrow": "TENTANG ARKARSA",
+      "title": "Rantai pasok yang dibangun dari hubungan jangka panjang.",
+      "description": "Kami bekerja bersama pelaku usaha pangan untuk menjaga ketersediaan bahan baku dengan komunikasi yang jelas dan layanan yang dapat diandalkan.",
+      "link": "Kenali layanan kami",
+      "pointOne": "Komunikasi langsung dengan tim sales.",
+      "pointTwo": "Penawaran mengikuti kebutuhan usaha Anda."
+    },
+    "contactSection": {
+      "eyebrow": "MULAI DARI KEBUTUHAN ANDA",
+      "title": "Mari rencanakan pasokan berikutnya.",
+      "description": "Sampaikan jenis usaha, volume, dan lokasi Anda. Tim sales kami akan membantu menyiapkan informasi yang sesuai.",
+      "supportNote": "Tim sales siap membantu kebutuhan B2B Anda"
+    },
+    "footer": {
+      "brand": "ARKARSA NUSANTARA GROUP",
+      "descriptor": "SUPPLY & DISTRIBUTION",
+      "backToTop": "KEMBALI KE ATAS",
+      "region": "BEKASI - JAWA BARAT - INDONESIA",
+      "tagline": "MITRA PASOKAN PANGAN B2B",
+      "text": "© 2026 Arkarsa Nusantara Group. Mitra pasokan pangan untuk bisnis Indonesia."
+    },
+    "products": {
+      "eyebrow": "PRODUK UNTUK KEBUTUHAN USAHA",
+      "title": "Telur Ayam Negeri",
+      "grade": "Grade A",
+      "lead": "Pasokan telur untuk bakery, toko kue, grosir, dan usaha pangan yang membutuhkan komunikasi harga dan jadwal secara langsung.",
+      "photoAlt": "Foto ilustrasi telur ayam negeri Grade A",
+      "photoCaption": "FOTO ILUSTRASI",
+      "infoLabel": "INFORMASI PASOKAN",
+      "gradeLabel": "Grade",
+      "unitLabel": "Satuan pasokan",
+      "unitValue": "Kg atau peti 15 kg",
+      "priceNote": "Harga dan ketersediaan mengikuti konfirmasi tim sales sebelum pesanan disepakati.",
+      "detailsEyebrow": "RINGKASAN PRODUK",
+      "detailsTitle": "Informasi produk untuk kebutuhan usaha.",
+      "detailsDescription": "Telur ayam negeri Grade A untuk kebutuhan produksi dan distribusi. Ketersediaan, kondisi produk, serta pengiriman dibahas bersama tim sales sebelum pesanan disepakati.",
+      "specOneTitle": "Pemeriksaan sebelum pasokan",
+      "specOneDescription": "Kondisi produk diperiksa sebelum pasokan disiapkan.",
+      "specTwoTitle": "Pilihan satuan",
+      "specTwoDescription": "Ajukan kebutuhan dalam kilogram atau peti 15 kg.",
+      "specThreeTitle": "Pengiriman terkoordinasi",
+      "specThreeDescription": "Jadwal dan cakupan dikonfirmasi berdasarkan lokasi serta volume.",
+      "requestEyebrow": "PERMINTAAN PASOKAN",
+      "requestTitle": "Ceritakan kebutuhan pasokan Anda.",
+      "requestDescription": "Isi ringkasan berikut. Pesan permintaan akan dibuka di WhatsApp untuk dikirim ke tim sales.",
+      "requestPrivacy": "Isian ini hanya disusun menjadi pesan WhatsApp. Website tidak menyimpan permintaan ini."
+    },
+    "aboutPage": {
+      "eyebrow": "TENTANG ARKARSA NUSANTARA GROUP",
+      "title": "Rantai pasok yang dibangun dari",
+      "titleHighlight": "hubungan jangka panjang.",
+      "coverDescription": "Kami membantu bisnis pangan merencanakan pasokan telur dengan komunikasi yang jelas, kebutuhan yang terukur, dan pengiriman yang dikoordinasikan.",
+      "storyEyebrow": "MITRA PASOKAN USAHA",
+      "storyTitle": "Pasokan harian perlu komunikasi yang bisa diandalkan.",
+      "storyParagraphOne": "Arkarsa Nusantara Group melayani kebutuhan telur ayam negeri untuk pelaku usaha pangan. Kami memahami jenis usaha dan volume yang dibutuhkan, kemudian membantu mengonfirmasi harga, ketersediaan, serta pilihan pengiriman.",
+      "storyParagraphTwo": "Melalui komunikasi langsung dengan tim sales, mitra dapat membahas kebutuhan pasokan berdasarkan ritme operasional mereka.",
+      "methodEyebrow": "ALUR KERJA",
+      "methodTitle": "Dari kebutuhan hingga jadwal pasokan.",
+      "methodDescription": "Setiap permintaan dibahas berdasarkan volume, lokasi, dan waktu yang dibutuhkan usaha Anda.",
+      "stepOneTitle": "Pahami kebutuhan",
+      "stepOneDescription": "Ceritakan jenis usaha, jumlah telur, satuan, dan lokasi pengiriman.",
+      "stepTwoTitle": "Konfirmasi penawaran",
+      "stepTwoDescription": "Tim sales membantu memeriksa harga terbaru, ketersediaan, dan minimum pemesanan.",
+      "stepThreeTitle": "Koordinasikan pengiriman",
+      "stepThreeDescription": "Lokasi dan jadwal dibicarakan sebelum pasokan disepakati.",
+      "principlesEyebrow": "PRINSIP KERJA SAMA",
+      "principlesTitle": "Kerja sama yang jelas di setiap tahap.",
+      "principleOneTitle": "Komunikasi langsung",
+      "principleOneDescription": "Diskusikan kebutuhan dan pertanyaan pasokan bersama tim sales.",
+      "principleTwoTitle": "Informasi terkonfirmasi",
+      "principleTwoDescription": "Harga dan stok dikonfirmasi sebelum pesanan disepakati.",
+      "principleThreeTitle": "Perencanaan bersama",
+      "principleThreeDescription": "Volume dan pengiriman dikoordinasikan sesuai kebutuhan serta area layanan.",
+      "contactEyebrow": "MULAI BERDISKUSI",
+      "contactTitle": "Butuh mitra pasokan untuk usaha Anda?",
+      "contactDescription": "Sampaikan kebutuhan awal Anda. Tim sales akan membantu membahas harga, stok, dan cakupan pengiriman.",
+      "photoCaption": "FOTO ILUSTRASI PASOKAN TELUR",
+      "photoAlt": "Foto ilustrasi pasokan telur Arkarsa Nusantara Group"
+    }
+  },
+  {
+    "seo": {
+      "pageTitle": "Arkarsa Nusantara Group | Pasokan Pangan B2B Jabodetabek",
+      "metaDescription": "Pasokan telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek. Tanyakan harga, ketersediaan, dan jadwal pengiriman kepada tim Arkarsa.",
+      "openGraphTitle": "Arkarsa Nusantara Group | Pasokan Pangan B2B",
+      "openGraphDescription": "Sampaikan jumlah dan lokasi usaha Anda. Tim Arkarsa membantu mengecek harga, ketersediaan, dan jadwal pengiriman telur.",
+      "businessDescription": "Pemasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek.",
+      "areaServed": "Jabodetabek",
+      "addressLocality": "Bekasi",
+      "addressRegion": "Jawa Barat",
+      "addressCountry": "ID"
+    },
+    "brand": {
+      "name": "ARKARSA NUSANTARA",
+      "sub": "GROUP",
+      "descriptor": "SUPPLY & DISTRIBUTION"
+    },
+    "navigation": {
+      "capabilities": "Layanan",
+      "sectors": "Industri",
+      "delivery": "Distribusi",
+      "about": "Tentang kami",
+      "routinePrompt": "Mencari pasokan rutin?",
+      "routineLink": "Hubungi tim sales",
+      "secondaryAction": "Kenali layanan kami",
+      "utilityStockReady": "Pasokan telur untuk usaha di Jabodetabek",
+      "utilityStockCheck": "Tanyakan ketersediaan kepada tim sales",
+      "partnerLabel": "LAYANAN PASOKAN TELUR",
+      "regionLabel": "JABODETABEK - INDONESIA"
+    },
+    "contact": {
+      "whatsappNumber": "6281278060632",
+      "headerButton": "Hubungi sales",
+      "heroButton": "Tanyakan pasokan untuk usaha Anda",
+      "quoteButton": "Minta penawaran harga",
+      "mobileButton": "Tanya pasokan via WhatsApp",
+      "whatsappMessages": {
+        "header": "Halo Tim Arkarsa Nusantara Group, saya ingin mendiskusikan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan pilihan jadwal pengiriman. Terima kasih.",
+        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
+        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
+        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
+      }
+    },
+    "stock": {
+      "readyLabel": "STOK SIAP DIJADWALKAN",
+      "unavailableLabel": "KETERSEDIAAN DIKONFIRMASI SALES"
+    },
+    "hero": {
+      "badge": "PASOKAN TELUR UNTUK USAHA · JABODETABEK",
+      "titleStart": "Pasokan telur",
+      "titleHighlight": "untuk usaha Anda.",
+      "descriptionStart": "Kami memasok telur ayam negeri untuk kebutuhan ",
+      "bakeryAudience": "bakery dan toko kue",
+      "descriptionMiddle": ", serta ",
+      "groceryAudience": "grosir dan agen",
+      "descriptionEnd": ". Sampaikan jumlah dan lokasi usaha Anda. Tim kami akan membantu mengecek harga, ketersediaan, dan jadwal pengiriman.",
+      "operationsLabel": "INFORMASI PASOKAN",
+      "operationsUpdateLabel": "PEMBARUAN PASOKAN",
+      "priceLabel": "HARGA TERKINI",
+      "priceUnit": "/ kg",
+      "crateUnit": "Peti 15 kg",
+      "priceDisclaimer": "Harga dan ketersediaan dapat berubah. Hubungi tim sales sebelum membuat pesanan.",
+      "trustFeatures": [
+        "Pemeriksaan produk",
+        "Jadwal dibicarakan",
+        "Pengiriman dikoordinasikan"
+      ]
+    },
+    "proof": {
+      "eyebrow": "LAYANAN UNTUK USAHA",
+      "title": "Atur kebutuhan telur bersama tim kami.",
+      "items": [
+        {
+          "code": "A1",
+          "title": "Produk diperiksa",
+          "description": "Pemeriksaan sebelum pasokan disiapkan"
+        },
+        {
+          "code": "B2B",
+          "title": "Jumlah sesuai kebutuhan",
+          "description": "Sampaikan volume kepada tim sales"
+        },
+        {
+          "code": "JKT",
+          "title": "Melayani Jabodetabek",
+          "description": "Cakupan dicek berdasarkan alamat tujuan"
+        }
+      ]
+    },
+    "advantages": {
+      "title": "Pasokan yang sesuai dengan cara usaha Anda berjalan.",
+      "eyebrow": "CARA KAMI MEMBANTU",
+      "lead": "Sampaikan jumlah dan lokasi usaha. Tim kami membantu mengecek produk, harga, serta pilihan pengiriman.",
+      "items": [
+        {
+          "label": "01 / PRODUK",
+          "title": "Telur diperiksa sebelum dikirim",
+          "description": "Kami memeriksa kondisi telur sebelum menyiapkan pasokan."
+        },
+        {
+          "label": "02 / PENANGANAN",
+          "title": "Ada masalah saat penerimaan?",
+          "description": "Laporkan produk yang rusak saat diterima. Tim kami akan menindaklanjuti sesuai kesepakatan."
+        },
+        {
+          "label": "03 / PENGIRIMAN",
+          "title": "Pengiriman ke lokasi usaha",
+          "descriptionStart": "Kami membahas biaya pengiriman ",
+          "descriptionHighlight": "berdasarkan jumlah pesanan",
+          "descriptionEnd": " dan alamat tujuan."
+        },
+        {
+          "label": "04 / HARGA",
+          "title": "Tanyakan harga terbaru",
+          "descriptionStart": "Harga dapat berubah mengikuti pasar. Hubungi tim sales",
+          "descriptionEnd": " untuk mengecek harga sebelum memesan."
+        }
+      ]
+    },
+    "solutions": {
+      "title": "Untuk produksi maupun penjualan kembali.",
+      "eyebrow": "SIAPA YANG KAMI LAYANI",
+      "lead": "Kebutuhan bakery dan grosir berbeda. Ceritakan volume serta jadwal yang Anda perlukan kepada tim kami.",
+      "cards": [
+        {
+          "badge": "PRODUKSI PANGAN",
+          "title": "Bakery, Pastry & Toko Kue",
+          "summary": "Pasokan telur untuk mendukung kebutuhan produksi bakery dan toko kue.",
+          "points": [
+            {
+              "lead": "Kebutuhan produksi:",
+              "text": " sampaikan jumlah yang diperlukan untuk kegiatan usaha Anda."
+            },
+            {
+              "lead": "Jadwal pengiriman:",
+              "text": " bicarakan waktu penerimaan bersama tim sales."
+            },
+            {
+              "lead": "Pesanan rutin:",
+              "text": " sampaikan perkiraan kebutuhan dan frekuensi pasokan."
+            }
+          ]
+        },
+        {
+          "badge": "DISTRIBUSI & RETAIL",
+          "title": "Grosir Sembako & Agen Telur",
+          "summary": "Pasokan untuk grosir dan agen yang menjual telur kembali.",
+          "points": [
+            {
+              "lead": "Jumlah pesanan:",
+              "text": " diskusikan volume yang sesuai dengan usaha Anda."
+            },
+            {
+              "lead": "Pasokan rutin:",
+              "text": " sampaikan jadwal pengadaan yang biasa digunakan."
+            },
+            {
+              "lead": "Harga terbaru:",
+              "text": " minta penawaran sesuai jumlah dan lokasi pengiriman."
+            }
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "eyebrow": "DISTRIBUSI & PENGIRIMAN",
+      "title": "Tentukan jadwal kirim bersama tim kami.",
+      "description": "Sampaikan jumlah pesanan dan alamat tujuan. Tim sales akan mengecek cakupan layanan, biaya, dan waktu pengiriman.",
+      "minimumLabel": "Minimum pemesanan",
+      "minimumValue": "Tanyakan kepada tim sales",
+      "freeShippingLabel": "Cakupan layanan",
+      "freeShippingValue": "Jabodetabek. Cakupan dikonfirmasi berdasarkan alamat tujuan.",
+      "noteTitle": "CATATAN PENGIRIMAN",
+      "noteDescription": "Tim sales mengonfirmasi biaya dan waktu kirim setelah menerima jumlah pesanan serta alamat tujuan."
+    },
+    "about": {
+      "eyebrow": "TENTANG ARKARSA",
+      "title": "Pasokan telur untuk kebutuhan usaha.",
+      "description": "Arkarsa memasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek. Hubungi tim sales untuk mengecek harga dan ketersediaan.",
+      "link": "Tentang Arkarsa",
+      "pointOne": "Sampaikan jumlah dan lokasi pengiriman.",
+      "pointTwo": "Tim sales membantu mengecek harga dan stok."
+    },
+    "contactSection": {
+      "eyebrow": "HUBUNGI TIM SALES",
+      "title": "Tanyakan pasokan untuk usaha Anda.",
+      "description": "Kirim jumlah kebutuhan dan alamat pengiriman. Tim sales akan membantu mengecek harga, stok, dan jadwal yang tersedia.",
+      "supportNote": "Harga dan ketersediaan dikonfirmasi oleh tim sales"
+    },
+    "footer": {
+      "brand": "ARKARSA NUSANTARA GROUP",
+      "descriptor": "SUPPLY & DISTRIBUTION",
+      "backToTop": "KEMBALI KE ATAS",
+      "region": "BEKASI - JAWA BARAT - INDONESIA",
+      "tagline": "PASOKAN TELUR UNTUK USAHA",
+      "text": "© 2026 Arkarsa Nusantara Group. Pemasok telur ayam negeri untuk usaha di Jabodetabek."
+    },
+    "products": {
+      "eyebrow": "PRODUK",
+      "title": "Telur Ayam Negeri",
+      "grade": "Grade A",
+      "lead": "Telur ayam negeri Grade A untuk bakery, toko kue, grosir, dan agen. Tanyakan harga serta ketersediaan sesuai jumlah dan lokasi usaha Anda.",
+      "photoAlt": "Foto ilustrasi telur ayam negeri Grade A",
+      "photoCaption": "FOTO ILUSTRASI",
+      "infoLabel": "HARGA & KETERSEDIAAN",
+      "gradeLabel": "Grade",
+      "unitLabel": "Satuan pasokan",
+      "unitValue": "Kg atau peti 15 kg",
+      "priceNote": "Hubungi tim sales untuk memastikan harga dan stok sebelum memesan.",
+      "detailsEyebrow": "TENTANG PRODUK",
+      "detailsTitle": "Telur Grade A untuk kebutuhan usaha.",
+      "detailsDescription": "Produk ini ditujukan untuk kebutuhan produksi maupun penjualan kembali. Tanyakan kondisi dan ketersediaan sebelum menentukan jumlah pesanan.",
+      "specOneTitle": "Pemeriksaan produk",
+      "specOneDescription": "Tim kami memeriksa kondisi telur sebelum menyiapkan pasokan.",
+      "specTwoTitle": "Dijual per kilogram atau peti",
+      "specTwoDescription": "Sampaikan kebutuhan dalam kilogram atau peti berisi 15 kg.",
+      "specThreeTitle": "Jadwal sesuai alamat tujuan",
+      "specThreeDescription": "Tim sales mengecek cakupan dan waktu pengiriman berdasarkan lokasi Anda.",
+      "requestEyebrow": "TANYAKAN PASOKAN",
+      "requestTitle": "Kirim rincian kebutuhan Anda.",
+      "requestDescription": "Isi formulir ini. Website akan menyusun pesan WhatsApp agar dapat Anda kirim ke tim sales.",
+      "requestPrivacy": "Website tidak menyimpan data formulir. Rincian hanya digunakan untuk menyiapkan pesan WhatsApp."
+    },
+    "aboutPage": {
+      "eyebrow": "TENTANG ARKARSA NUSANTARA GROUP",
+      "title": "Pemasok telur untuk",
+      "titleHighlight": "usaha di Jabodetabek.",
+      "coverDescription": "Arkarsa memasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen. Tim sales membantu mengecek harga, ketersediaan, dan pengiriman.",
+      "storyEyebrow": "PROFIL PERUSAHAAN",
+      "storyTitle": "Kami melayani pasokan telur untuk pelaku usaha.",
+      "storyParagraphOne": "Arkarsa Nusantara Group berbasis di Bekasi dan melayani kebutuhan telur ayam negeri di Jabodetabek. Mitra kami mencakup bakery, toko kue, grosir, dan agen.",
+      "storyParagraphTwo": "Untuk setiap permintaan, tim sales membantu mengecek harga, stok, jumlah, dan alamat pengiriman.",
+      "methodEyebrow": "CARA MEMESAN",
+      "methodTitle": "Tiga langkah untuk meminta penawaran.",
+      "methodDescription": "Siapkan jumlah kebutuhan dan alamat tujuan. Tim sales akan membantu memeriksa harga serta pilihan pengiriman.",
+      "stepOneTitle": "Sampaikan kebutuhan",
+      "stepOneDescription": "Sebutkan jenis usaha, jumlah telur, satuan, dan alamat pengiriman.",
+      "stepTwoTitle": "Periksa penawaran",
+      "stepTwoDescription": "Tim sales mengecek harga dan ketersediaan untuk jumlah yang Anda minta.",
+      "stepThreeTitle": "Tentukan pengiriman",
+      "stepThreeDescription": "Pastikan biaya dan jadwal sebelum menyepakati pesanan.",
+      "principlesEyebrow": "SEBELUM PESANAN DISEPAKATI",
+      "principlesTitle": "Pastikan tiga hal ini lebih dulu.",
+      "principleOneTitle": "Harga dan stok",
+      "principleOneDescription": "Minta konfirmasi harga serta ketersediaan terbaru dari tim sales.",
+      "principleTwoTitle": "Alamat tujuan",
+      "principleTwoDescription": "Cakupan layanan dan biaya kirim bergantung pada lokasi penerimaan.",
+      "principleThreeTitle": "Jadwal penerimaan",
+      "principleThreeDescription": "Pesanan disepakati setelah waktu pengiriman dikonfirmasi bersama.",
+      "contactEyebrow": "HUBUNGI TIM SALES",
+      "contactTitle": "Sedang mencari pasokan telur untuk usaha?",
+      "contactDescription": "Kirim jumlah kebutuhan dan alamat tujuan. Tim sales akan membantu mengecek harga, stok, dan jadwal pengiriman.",
+      "photoCaption": "FOTO ILUSTRASI PASOKAN TELUR",
+      "photoAlt": "Foto ilustrasi pasokan telur Arkarsa Nusantara Group"
+    }
+  }
+]
