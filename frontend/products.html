@@ -109,9 +109,14 @@
 
         <form class="request-form" id="supply-request-form">
           <div class="request-form-heading"><div><span class="mini-label">FORMULIR PEMBELI</span><h3>Rincian permintaan</h3></div><span class="request-form-step">01 — 04</span></div>
-          <div class="request-summary" aria-live="polite">
+          <div class="request-summary">
             <div><span>Produk</span><strong>Telur Ayam Negeri Grade A</strong></div>
             <div><span>Harga referensi</span><strong id="request-price-summary">Dikonfirmasi sales</strong></div>
+            <div><span>Jumlah kebutuhan</span><strong id="request-quantity-summary">Belum diisi</strong></div>
+          </div>
+          <div class="request-completion">
+            <div><span>Informasi wajib</span><span id="request-completion-label">0 dari 4 terisi</span></div>
+            <div class="request-completion-track" id="request-completion-progress" role="progressbar" aria-label="Kelengkapan informasi wajib" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span></span></div>
           </div>
           <div class="request-fields">
             <div class="request-field">

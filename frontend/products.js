@@ -7,6 +7,8 @@ const priceFormatter = new Intl.NumberFormat('id-ID', {
 const productForm = document.getElementById('supply-request-form');
 const requestButton = document.getElementById('request-submit');
 const requestMessage = document.getElementById('request-message');
+const quantityInput = document.getElementById('order-quantity');
+const unitInput = document.getElementById('order-unit');
 const productState = {
   whatsappNumber: '',
   pricePerKg: 0,
@@ -14,6 +16,31 @@ const productState = {
   stockReady: false,
   areaServed: 'Jabodetabek'
 };
+
+function updateRequestPreview() {
+  const quantity = Number(quantityInput.value);
+  const quantitySummary = document.getElementById('request-quantity-summary');
+  quantitySummary.textContent = Number.isSafeInteger(quantity) && quantity > 0
+    ? `${quantity.toLocaleString('id-ID')} ${unitInput.value === 'peti' ? 'peti (15 kg)' : 'kg'}`
+    : 'Belum diisi';
+  const unitPrice = unitInput.value === 'peti' ? productState.pricePerCrate : productState.pricePerKg;
+  document.getElementById('request-price-summary').textContent = unitPrice > 0
+    ? `${priceFormatter.format(unitPrice)} / ${unitInput.value === 'peti' ? 'peti 15 kg' : 'kg'}`
+    : 'Mohon konfirmasi harga terbaru';
+
+  const requiredFields = [...productForm.querySelectorAll('[required]')];
+  const completed = requiredFields.filter((field) => field.value.trim() && field.checkValidity()).length;
+  const progress = document.getElementById('request-completion-progress');
+  progress.setAttribute('aria-valuenow', String(completed));
+  progress.setAttribute('aria-valuetext', `${completed} dari ${requiredFields.length} informasi wajib terisi`);
+  progress.style.setProperty('--completion', `${(completed / requiredFields.length) * 100}%`);
+  document.getElementById('request-completion-label').textContent =
+    `${completed} dari ${requiredFields.length} terisi`;
+}
+
+productForm.addEventListener('input', updateRequestPreview);
+productForm.addEventListener('change', updateRequestPreview);
+updateRequestPreview();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.getElementById('primary-navigation');
@@ -94,6 +121,7 @@ async function loadProductSettings() {
   requestButton.disabled = false;
   requestMessage.textContent = '';
   requestMessage.classList.remove('is-error');
+  updateRequestPreview();
 }
 
 productForm.addEventListener('submit', (event) => {

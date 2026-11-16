@@ -30,6 +30,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
       ['/', 'ARKARSA NUSANTARA'],
       ['/produk', 'Telur Ayam Negeri'],
       ['/produk', 'data-content="products.detailsDescription"'],
+      ['/produk', 'request-completion-progress'],
       ['/tentang-kami', 'TENTANG ARKARSA NUSANTARA GROUP'],
       ['/tentang-kami', 'data-content="aboutPage.storyTitle"'],
       ['/about.css', '.about-cover'],
