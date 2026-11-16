@@ -23,13 +23,26 @@ jobs:
           node --check backend/server.js
           node --check backend/db.js
           node --check backend/prepare-db.js
+          node --check backend/create-admin.js
           node --check scripts/prepare-vercel-assets.js
+          node --check frontend/admin.js
+          node --check frontend/landing.js
+          node --check frontend/products.js
+          node --check frontend/about.js
+          node --check scripts/check-csp-hash.js
+          node --check scripts/smoke-test-pages.js
+          node scripts/check-csp-hash.js
       - name: Build Vercel assets
         run: npm run build:vercel
       - name: Keep admin page out of public assets
-        run: test ! -e public/admin.html
-      - name: Load Express function entry
-        run: node -e "const app = require('./server'); if (typeof app !== 'function') process.exit(1); app.closeDatabase()"
+        run: |
+          test ! -e public/admin.html
+          test -e public/products.html
+          test -e public/about.html
+          test -e public/about.css
+          test -e public/about.js
+      - name: Smoke test page routes and security headers
+        run: node scripts/smoke-test-pages.js
         env:
           NODE_ENV: production
           DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci

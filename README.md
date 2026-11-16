@@ -7,6 +7,7 @@ Proyek ini berisi homepage publik, portal admin, API, dan penyimpanan PostgreSQL
 ## Fitur utama
 
 - Homepage berisi profil layanan pasokan B2B, informasi harga, ketersediaan stok, dan kanal kontak sales.
+- Halaman Tentang Kami terpisah dengan profil perusahaan, wilayah layanan, dan alur kerja pasokan.
 - Halaman produk Telur Ayam Negeri Grade A dengan ringkasan spesifikasi dan formulir permintaan pasokan.
 - Formulir produk menyusun permintaan ke WhatsApp; pesanan belum tersimpan atau terkonfirmasi sampai sales menindaklanjuti.
 - Pesan WhatsApp disusun dari informasi yang tampil pada website.
@@ -42,14 +43,14 @@ Express menyajikan file pada `frontend/` dan API di `/api`. Homepage membaca har
 
 ```text
 Arkarsa-Nusantara-Group/
-|-- frontend/             # Homepage, halaman produk, portal admin, aset, dan konfigurasi konten
+|-- frontend/             # Homepage, halaman produk, Tentang Kami, portal admin, dan aset
 |-- backend/              # Express API, koneksi database, dan Dockerfile
 |-- package.json          # Dependency dan perintah proyek untuk lokal, Docker, dan Vercel
 |-- package-lock.json     # Lockfile dependency proyek
 |-- docs/SETUP.md         # Panduan konfigurasi lokal, Docker, Render, dan Vercel
 |-- compose.yaml          # Service backend pada jaringan Docker privat
 |-- render.yaml           # Konfigurasi Render Web Service
-|-- vercel.json           # Konfigurasi fungsi dan bundling halaman admin
+|-- vercel.json           # Konfigurasi fungsi, bundling halaman, dan header keamanan
 |-- server.js             # Entry point Express untuk Vercel
 |-- scripts/              # Persiapan aset statis saat build Vercel
 |-- .gitignore            # Mengecualikan secret dan file hasil build
@@ -72,6 +73,6 @@ Homepage lokal tersedia di `http://localhost:5001/`. Rincian prasyarat database 
 
 ## Status deploy
 
-Konfigurasi build untuk pengembangan lokal, Docker, Render, dan Vercel Functions tersedia. GitHub Actions memeriksa syntax JavaScript, memuat entry point Express, dan memastikan halaman admin tidak tersalin ke aset publik. Vercel menyajikan aset frontend dari `public/` hasil build dan menyertakan halaman yang dilayani Express ke bundle function. Untuk go-live produksi tetap diperlukan PostgreSQL hosted yang persisten, secret production khusus, backup yang sudah diuji, serta pengaturan akses dan monitoring. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
+Konfigurasi build untuk pengembangan lokal, Docker, Render, dan Vercel Functions tersedia. GitHub Actions memeriksa syntax JavaScript frontend/backend, membangun aset Vercel, dan memastikan halaman admin tidak tersalin ke aset publik. Vercel menyajikan aset frontend dari `public/` hasil build dan menyertakan halaman yang dilayani Express ke bundle function. Untuk go-live produksi tetap diperlukan PostgreSQL hosted yang persisten, secret production khusus, backup yang sudah diuji, serta pengaturan akses dan monitoring. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
 
 Jangan commit `backend/.env`, password, token, atau connection string database. Gunakan `backend/.env.example` sebagai contoh konfigurasi.

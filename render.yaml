@@ -3,8 +3,8 @@
     name: arkarsa-nusantara-group-demo
     runtime: node
     plan: free
-    buildCommand: npm ci --prefix backend
-    startCommand: npm start --prefix backend
+    buildCommand: npm ci
+    startCommand: npm start
     envVars:
       - key: NODE_ENV
         value: production

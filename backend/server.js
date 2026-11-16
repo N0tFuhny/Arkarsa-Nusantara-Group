@@ -181,8 +181,12 @@ app.use((req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-OkPuUHURnbM6bNxF/ayl10G/uLrpC0TZ8CPvPZ3H/4k='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; upgrade-insecure-requests"
   });
+  if (IS_PRODUCTION && req.secure) {
+    res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   next();
 });
 app.use('/api/admin', (req, res, next) => {
@@ -383,13 +387,17 @@ const publicFiles = {
   '/index.html': 'index.html',
   '/produk': 'products.html',
   '/produk.html': 'products.html',
+  '/tentang-kami': 'about.html',
+  '/tentang-kami.html': 'about.html',
   [ADMIN_PATH]: 'admin.html',
   '/admin.css': 'admin.css',
   '/styles.css': 'styles.css',
   '/product.css': 'product.css',
+  '/about.css': 'about.css',
   '/admin.js': 'admin.js',
   '/landing.js': 'landing.js',
   '/products.js': 'products.js',
+  '/about.js': 'about.js',
   '/site-content.json': 'site-content.json',
   '/arkarsa_nusantara_group_logo.jpeg': 'arkarsa_nusantara_group_logo.jpeg'
 };
@@ -407,94 +415,159 @@ app.get(Object.keys(publicFiles), (req, res, next) => {
 });
 
 // Start Server
-async function initializeDatabase() {
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS admin_users (
-      id BIGSERIAL PRIMARY KEY,
-      username TEXT NOT NULL UNIQUE,
-      password_hash TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS site_settings (
-      id BIGSERIAL PRIMARY KEY,
-      price_per_kg BIGINT NOT NULL DEFAULT 0,
-      price_per_crate BIGINT NOT NULL DEFAULT 0,
-      is_stock_ready BOOLEAN NOT NULL DEFAULT FALSE,
-      content JSONB NOT NULL DEFAULT '{}'::jsonb,
-      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    );
-    CREATE TABLE IF NOT EXISTS admin_login_attempts (
-      ip_hash CHAR(64) PRIMARY KEY,
-      attempts SMALLINT NOT NULL DEFAULT 0,
-      reset_at TIMESTAMPTZ NOT NULL
-    );
-  `);
-  await pool.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS content JSONB');
-  await pool.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()');
-  const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
-  await pool.query(
-    `INSERT INTO admin_users (username, password_hash)
-     VALUES ($1, $2)
-     ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash`,
-    [ADMIN_USERNAME, adminPasswordHash]
-  );
-  await pool.query(
-    `INSERT INTO site_settings (price_per_kg, price_per_crate, is_stock_ready, content)
-     SELECT 0, 0, FALSE, $1::jsonb
-     WHERE NOT EXISTS (SELECT 1 FROM site_settings)`,
-    [JSON.stringify(contentConfig.defaults)]
-  );
-  const currentSettings = await pool.query(
-    'SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1'
-  );
-  if (currentSettings.rows.length > 0) {
-    const { id, content } = currentSettings.rows[0];
-    const migratedContent = migrateContent(content);
-    await pool.query(
-      'UPDATE site_settings SET content = $1::jsonb WHERE id = $2',
-      [JSON.stringify(migratedContent), id]
-    );
-  }
-  await pool.query(
-    `UPDATE site_settings
-     SET content = jsonb_set(content, '{seo,metaDescription}', to_jsonb($1::text))
-     WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
-       AND content->'seo'->>'metaDescription' = $2`,
-    [
-      contentConfig.defaults.seo.metaDescription,
-      'Pemasok Telur Ayam Negeri Premium B2B untuk Bakery, Toko Kue & Grosir Sembako Jabodetabek. Garansi retur 100%, stok stabil & harga tangan pertama Rp 22.500/kg.'
-    ]
-  );
-  await pool.query(
-    `UPDATE site_settings
-     SET content = jsonb_set(content, '{seo,pageTitle}', to_jsonb($1::text))
-     WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
-       AND content->'seo'->>'pageTitle' = $2`,
-    [
-      contentConfig.defaults.seo.pageTitle,
-      'Arkarsa Nusantara Group - Supplier Telur Ayam Negeri Premium Jabodetabek'
-    ]
-  );
-  await pool.query(
-    `UPDATE site_settings
-     SET content = jsonb_set(content, '{seo,openGraphDescription}', to_jsonb($1::text))
-     WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
-       AND content->'seo'->>'openGraphDescription' = $2`,
-    [
-      contentConfig.defaults.seo.openGraphDescription,
-      'Suplai telur segar Grade A langsung dari kandang. Harga penetrasi Rp 22.500/kg. Garansi retur 100% & Bebas Ongkir radius 5 km.'
-    ]
-  );
-  for (const contentPath of legacyCorruptedContentPaths) {
-    const pathParts = contentPath.split('.');
-    await pool.query(
-      `UPDATE site_settings
-       SET content = jsonb_set(content, $1::text[], to_jsonb($2::text), true)
-       WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
-         AND content #>> $1::text[] LIKE '?%'`,
-       [pathParts, pathParts.reduce((value, key) => value[key], contentConfig.defaults)]
-    );
-  }
+const schemaMigrations = [
+  {
+    version: 1,
+    name: 'create-core-tables',
+    up: (client) => client.query(`
+      CREATE TABLE IF NOT EXISTS admin_users (
+        id BIGSERIAL PRIMARY KEY,
+        username TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS site_settings (
+        id BIGSERIAL PRIMARY KEY,
+        price_per_kg BIGINT NOT NULL DEFAULT 0,
+        price_per_crate BIGINT NOT NULL DEFAULT 0,
+        is_stock_ready BOOLEAN NOT NULL DEFAULT FALSE,
+        content JSONB NOT NULL DEFAULT '{}'::jsonb,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `)
+  },
+  {
+    version: 2,
+    name: 'add-content-and-login-protection',
+    up: async (client) => {
+      await client.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS content JSONB NOT NULL DEFAULT \'{}\'::jsonb');
+      await client.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()');
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS admin_login_attempts (
+          ip_hash CHAR(64) PRIMARY KEY,
+          attempts SMALLINT NOT NULL DEFAULT 0,
+          reset_at TIMESTAMPTZ NOT NULL
+        )
+      `);
+    }
+  },
+  {
+    version: 3,
+    name: 'normalize-and-seed-site-content',
+    up: async (client) => {
+      await client.query(
+        `INSERT INTO site_settings (price_per_kg, price_per_crate, is_stock_ready, content)
+         SELECT 0, 0, FALSE, $1::jsonb
+         WHERE NOT EXISTS (SELECT 1 FROM site_settings)`,
+        [JSON.stringify(contentConfig.defaults)]
+      );
 
+      const currentSettings = await client.query(
+        'SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1'
+      );
+      if (currentSettings.rows.length > 0) {
+        const { id, content } = currentSettings.rows[0];
+        const migratedContent = migrateContent(content);
+        await client.query(
+          'UPDATE site_settings SET content = $1::jsonb WHERE id = $2',
+          [JSON.stringify(migratedContent), id]
+        );
+      }
+
+      await client.query(
+        `UPDATE site_settings
+         SET content = jsonb_set(content, '{seo,metaDescription}', to_jsonb($1::text))
+         WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+           AND content->'seo'->>'metaDescription' = $2`,
+        [
+          contentConfig.defaults.seo.metaDescription,
+          'Pemasok Telur Ayam Negeri Premium B2B untuk Bakery, Toko Kue & Grosir Sembako Jabodetabek. Garansi retur 100%, stok stabil & harga tangan pertama Rp 22.500/kg.'
+        ]
+      );
+      await client.query(
+        `UPDATE site_settings
+         SET content = jsonb_set(content, '{seo,pageTitle}', to_jsonb($1::text))
+         WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+           AND content->'seo'->>'pageTitle' = $2`,
+        [
+          contentConfig.defaults.seo.pageTitle,
+          'Arkarsa Nusantara Group - Supplier Telur Ayam Negeri Premium Jabodetabek'
+        ]
+      );
+      await client.query(
+        `UPDATE site_settings
+         SET content = jsonb_set(content, '{seo,openGraphDescription}', to_jsonb($1::text))
+         WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+           AND content->'seo'->>'openGraphDescription' = $2`,
+        [
+          contentConfig.defaults.seo.openGraphDescription,
+          'Suplai telur segar Grade A langsung dari kandang. Harga penetrasi Rp 22.500/kg. Garansi retur 100% & Bebas Ongkir radius 5 km.'
+        ]
+      );
+      for (const contentPath of legacyCorruptedContentPaths) {
+        const pathParts = contentPath.split('.');
+        await client.query(
+          `UPDATE site_settings
+           SET content = jsonb_set(content, $1::text[], to_jsonb($2::text), true)
+           WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
+             AND content #>> $1::text[] LIKE '?%'`,
+          [pathParts, pathParts.reduce((value, key) => value[key], contentConfig.defaults)]
+        );
+      }
+    }
+  }
+];
+
+async function initializeDatabase() {
+  const client = await pool.connect();
+  let transactionStarted = false;
+  try {
+    await client.query('BEGIN');
+    transactionStarted = true;
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS schema_migrations (
+        version INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+    const appliedResult = await client.query('SELECT version FROM schema_migrations');
+    const appliedVersions = new Set(appliedResult.rows.map((row) => Number(row.version)));
+    const knownVersions = new Set(schemaMigrations.map((migration) => migration.version));
+    const unknownVersion = [...appliedVersions].find((version) => !knownVersions.has(version));
+    if (unknownVersion !== undefined) {
+      throw new Error(`Database menggunakan versi skema yang belum didukung: ${unknownVersion}`);
+    }
+
+    for (const migration of schemaMigrations) {
+      if (appliedVersions.has(migration.version)) continue;
+      await migration.up(client);
+      await client.query(
+        'INSERT INTO schema_migrations (version, name) VALUES ($1, $2)',
+        [migration.version, migration.name]
+      );
+    }
+
+    const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+    await client.query(
+      `INSERT INTO admin_users (username, password_hash)
+       VALUES ($1, $2)
+       ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash`,
+      [ADMIN_USERNAME, adminPasswordHash]
+    );
+    await client.query('COMMIT');
+    transactionStarted = false;
+  } catch (error) {
+    if (transactionStarted) {
+      try {
+        await client.query('ROLLBACK');
+      } catch {
+        // Keep the original migration error if the connection cannot roll back.
+      }
+    }
+    throw error;
+  } finally {
+    client.release();
+  }
 }
 
 async function startServer() {
