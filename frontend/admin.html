@@ -26,15 +26,15 @@
     <section id="login-view" class="login-layout" aria-labelledby="login-title">
       <div class="login-intro">
         <p class="eyebrow"><span class="eyebrow-mark"></span> AKSES TIM</p>
-        <h1 id="login-title">Kelola informasi pasokan Anda.</h1>
-        <p>Masuk untuk memperbarui harga referensi, ketersediaan stok, dan konten yang ditampilkan kepada mitra.</p>
-        <div class="login-note"><span class="note-index">01</span><span>Perubahan dipublikasikan ke situs setelah disimpan.</span></div>
+        <h1 id="login-title">Perbarui informasi yang tampil di situs.</h1>
+        <p>Masuk untuk mengubah harga, ketersediaan, foto, dan isi halaman.</p>
+        <div class="login-note"><span class="note-index">01</span><span>Perubahan tampil di situs setelah Anda menyimpannya.</span></div>
       </div>
       <div class="login-panel">
         <div class="panel-heading">
           <span class="panel-kicker">PORTAL MANAJEMEN</span>
           <h2>Masuk ke dashboard</h2>
-          <p>Gunakan akun admin perusahaan Anda.</p>
+          <p>Masuk dengan akun admin Arkarsa.</p>
         </div>
         <form id="form-login" class="login-form">
           <div class="form-field">
@@ -57,7 +57,7 @@
         <div class="dashboard-heading">
           <p class="eyebrow"><span class="eyebrow-mark"></span> PENGELOLAAN SITUS</p>
           <h1 id="dashboard-title">Informasi operasional</h1>
-          <p>Perbarui detail yang dilihat calon mitra sebelum menghubungi sales.</p>
+          <p>Atur informasi produk dan perusahaan yang dilihat calon mitra.</p>
         </div>
         <div class="toolbar-actions">
           <span class="connection-status"><i aria-hidden="true"></i> Server terhubung</span>
@@ -70,13 +70,13 @@
         <section class="settings-section pricing-section" aria-labelledby="pricing-title">
           <div class="section-heading">
             <div><p class="eyebrow"><span class="eyebrow-mark"></span> INFORMASI PASOKAN</p><h2 id="pricing-title">Harga &amp; ketersediaan</h2></div>
-            <p>Nilai ini ditampilkan pada beranda dan digunakan untuk mengisi pesan WhatsApp.</p>
+            <p>Harga dan stok ini tampil di beranda serta formulir permintaan.</p>
           </div>
           <div class="field-grid">
             <div class="form-field price-field">
               <label for="input-price-kg">Harga referensi per kilogram</label>
               <div class="input-prefix"><span>Rp</span><input type="number" id="input-price-kg" min="1" step="1" placeholder="Masukkan harga" required /></div>
-              <span class="field-help">Konfirmasi harga akhir dengan tim sales sebelum pemesanan.</span>
+              <span class="field-help">Pembeli tetap perlu mengonfirmasi harga sebelum memesan.</span>
             </div>
             <div class="form-field">
               <label for="input-price-crate">Harga referensi per peti 15 kg</label>
@@ -97,13 +97,13 @@
         <section class="settings-section media-section" aria-labelledby="media-title">
           <div class="section-heading">
             <div><p class="eyebrow"><span class="eyebrow-mark"></span> GAMBAR SITUS</p><h2 id="media-title">Foto utama</h2></div>
-            <p>Pilih foto dari perangkat. File disimpan di database proyek, maksimal 3 MB per foto.</p>
+            <p>Pilih foto dari perangkat. Setiap foto berukuran maksimal 3 MB dan disimpan di database.</p>
           </div>
           <div class="media-grid">
             <article class="media-card" data-media-card="home-hero">
               <img class="media-preview" alt="Pratinjau foto beranda" hidden />
               <div class="media-placeholder" aria-hidden="true">BERANDA</div>
-              <div class="media-card-copy"><h3>Beranda</h3><p>Foto kartu informasi pasokan.</p></div>
+              <div class="media-card-copy"><h3>Beranda</h3><p>Foto pada panel harga dan ketersediaan.</p></div>
               <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="home-hero" /></label>
               <button class="button button-secondary media-remove" type="button" data-media-remove="home-hero" hidden>Hapus foto</button>
               <p class="media-message" data-media-message="home-hero" role="status" aria-live="polite"></p>
@@ -111,7 +111,7 @@
             <article class="media-card" data-media-card="product-main">
               <img class="media-preview" alt="Pratinjau foto produk" hidden />
               <div class="media-placeholder" aria-hidden="true">PRODUK</div>
-              <div class="media-card-copy"><h3>Produk</h3><p>Foto Telur Ayam Negeri Grade A.</p></div>
+              <div class="media-card-copy"><h3>Produk</h3><p>Foto pada halaman Telur Ayam Negeri Grade A.</p></div>
               <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="product-main" /></label>
               <button class="button button-secondary media-remove" type="button" data-media-remove="product-main" hidden>Hapus foto</button>
               <p class="media-message" data-media-message="product-main" role="status" aria-live="polite"></p>
@@ -119,16 +119,16 @@
             <article class="media-card" data-media-card="about-profile">
               <img class="media-preview" alt="Pratinjau foto Tentang Kami" hidden />
               <div class="media-placeholder" aria-hidden="true">PROFIL</div>
-              <div class="media-card-copy"><h3>Tentang Kami</h3><p>Foto pendamping profil perusahaan.</p></div>
+              <div class="media-card-copy"><h3>Tentang Kami</h3><p>Foto pada profil Arkarsa Nusantara Group.</p></div>
               <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="about-profile" /></label>
               <button class="button button-secondary media-remove" type="button" data-media-remove="about-profile" hidden>Hapus foto</button>
               <p class="media-message" data-media-message="about-profile" role="status" aria-live="polite"></p>
             </article>
           </div>
-          <p class="media-storage-note">Foto tetap tersedia setelah deploy karena tersimpan di PostgreSQL. Ukuran database dan backup akan bertambah mengikuti foto yang disimpan.</p>
+          <p class="media-storage-note">Foto tersimpan di PostgreSQL dan tetap tersedia setelah deploy. Foto menambah ukuran database serta backup.</p>
         </section>
 
-        <div class="content-editor-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> KONTEN SITUS</p><h2>Pesan untuk calon mitra</h2></div><p>Pilih bagian yang ingin Anda perbarui.</p></div>
+        <div class="content-editor-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> ISI HALAMAN</p><h2>Teks untuk calon mitra</h2></div><p>Pilih halaman dan bagian yang ingin Anda ubah.</p></div>
         <div class="content-editor-layout">
           <aside class="editor-sidebar" aria-label="Navigasi konten situs">
             <p class="editor-sidebar-label">BAGIAN HALAMAN</p>

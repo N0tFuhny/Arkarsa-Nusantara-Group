@@ -51,6 +51,105 @@ const legacyHomepageCopy = [
   { path: 'delivery.title', value: 'Pengiriman & Gratis Ongkir' },
   { path: 'delivery.minimumValue', value: '750 kg (50 ikat)' }
 ];
+const legacyDefaultCopy = [
+  ['seo.metaDescription', 'Pemasok telur ayam negeri untuk bakery, toko kue, grosir dan agen di Jabodetabek. Pasokan terjadwal, penawaran transparan, dan layanan B2B.'],
+  ['seo.openGraphDescription', 'Pasokan telur untuk kebutuhan bisnis Anda. Diskusikan volume, harga, ketersediaan, dan jadwal pengiriman dengan tim sales.'],
+  ['seo.businessDescription', 'Distributor dan pemasok telur ayam negeri untuk bakery, toko kue, grosir dan agen di area Jabodetabek.'],
+  ['navigation.routinePrompt', 'Kebutuhan pasokan rutin?'],
+  ['navigation.routineLink', 'Bicara dengan tim kami'],
+  ['navigation.secondaryAction', 'Lihat cara kami bekerja'],
+  ['navigation.utilityStockReady', 'Melayani pesanan bisnis di Jabodetabek'],
+  ['navigation.partnerLabel', 'MITRA PASOKAN ANDA'],
+  ['contact.heroButton', 'Jadwalkan kebutuhan pasokan'],
+  ['contact.quoteButton', 'Minta penawaran pasokan'],
+  ['contact.mobileButton', 'Hubungi sales via WhatsApp'],
+  ['hero.badge', 'MITRA PASOKAN PANGAN B2B · JABODETABEK'],
+  ['hero.titleStart', 'Pasokan yang terjaga.'],
+  ['hero.titleHighlight', 'Operasional yang lancar.'],
+  ['hero.descriptionStart', 'Telur ayam negeri pilihan untuk kebutuhan rutin '],
+  ['hero.descriptionMiddle', ' maupun '],
+  ['hero.descriptionEnd', '. Kami membantu bisnis Anda mendapatkan kualitas konsisten dengan pengiriman yang dapat direncanakan.'],
+  ['hero.operationsLabel', 'STATUS OPERASIONAL'],
+  ['hero.operationsUpdateLabel', 'SUPPLY UPDATE'],
+  ['hero.priceLabel', 'HARGA REFERENSI'],
+  ['hero.priceDisclaimer', 'Harga mengikuti kondisi pasar. Konfirmasi harga dan ketersediaan sebelum pemesanan.'],
+  ['proof.eyebrow', 'DIBANGUN UNTUK KEBUTUHAN USAHA'],
+  ['proof.title', 'Pasokan bahan baku yang bisa Anda andalkan setiap hari.'],
+  ['proof.items.0.title', 'Standar mutu terjaga'],
+  ['proof.items.0.description', 'Sortir dan pengecekan rutin'],
+  ['proof.items.1.title', 'Skema sesuai volume'],
+  ['proof.items.1.description', 'Untuk usaha dan distributor'],
+  ['proof.items.2.title', 'Pengiriman regional'],
+  ['proof.items.2.description', 'Jabodetabek dan sekitarnya'],
+  ['advantages.title', 'Pasokan dirancang untuk usaha yang terus bergerak.'],
+  ['advantages.eyebrow', 'KEMAMPUAN OPERASIONAL'],
+  ['advantages.lead', 'Dari konsistensi produk hingga koordinasi pengiriman, kami menyederhanakan kebutuhan pasokan harian agar tim Anda bisa fokus melayani pelanggan.'],
+  ['advantages.items.0.label', '01 / MUTU'],
+  ['advantages.items.0.title', 'Mutu pilihan, sortir harian'],
+  ['advantages.items.0.description', 'Telur segar disortir untuk mendapatkan cangkang bersih dan ukuran yang seragam.'],
+  ['advantages.items.1.label', '02 / KEAMANAN'],
+  ['advantages.items.1.title', 'Penanganan dan garansi'],
+  ['advantages.items.1.description', 'Kami membantu menangani laporan produk rusak saat penerimaan sesuai ketentuan yang disepakati.'],
+  ['advantages.items.2.label', '03 / JANGKAUAN'],
+  ['advantages.items.2.title', 'Jangkauan distribusi'],
+  ['advantages.items.2.descriptionStart', 'Pengiriman ke lokasi usaha secara terkoordinasi. '],
+  ['advantages.items.2.descriptionHighlight', 'Pilihan ongkir tersedia'],
+  ['advantages.items.2.descriptionEnd', ' sesuai volume pesanan dan area layanan.'],
+  ['advantages.items.3.label', '04 / NILAI'],
+  ['advantages.items.3.title', 'Harga yang mudah direncanakan'],
+  ['advantages.items.3.descriptionStart', 'Harga mengikuti pasar harian. '],
+  ['advantages.items.3.descriptionEnd', ' untuk membantu menyusun kebutuhan usaha.'],
+  ['solutions.title', 'Solusi untuk setiap alur bisnis.'],
+  ['solutions.eyebrow', 'KAMI MEMAHAMI PROSES ANDA'],
+  ['solutions.lead', 'Rencana suplai yang menyesuaikan karakter produksi, penyimpanan, dan distribusi setiap mitra.'],
+  ['solutions.cards.0.summary', 'Pasokan terukur agar standar resep dan ritme produksi Anda tetap terjaga.'],
+  ['solutions.cards.1.summary', 'Penanganan dan koordinasi pengiriman untuk menjaga perputaran stok.'],
+  ['delivery.title', 'Jadwal jelas. Penerimaan lebih siap.'],
+  ['delivery.description', 'Tim kami membantu mencocokkan volume pesanan dan cakupan layanan sebelum jadwal pengiriman disepakati.'],
+  ['delivery.minimumValue', 'Diskusikan volume dengan sales'],
+  ['delivery.freeShippingValue', 'Jabodetabek dan area sekitar, berdasarkan alamat tujuan.'],
+  ['delivery.noteDescription', 'Biaya dan estimasi waktu dikonfirmasi berdasarkan jumlah, alamat, serta jadwal pemesanan.'],
+  ['about.title', 'Rantai pasok yang dibangun dari hubungan jangka panjang.'],
+  ['about.description', 'Kami bekerja bersama pelaku usaha pangan untuk menjaga ketersediaan bahan baku dengan komunikasi yang jelas dan layanan yang dapat diandalkan.'],
+  ['contactSection.title', 'Mari rencanakan pasokan berikutnya.'],
+  ['contactSection.description', 'Sampaikan jenis usaha, volume, dan lokasi Anda. Tim sales kami akan membantu menyiapkan informasi yang sesuai.'],
+  ['products.lead', 'Pasokan telur untuk bakery, toko kue, grosir, dan usaha pangan yang membutuhkan komunikasi harga dan jadwal secara langsung.'],
+  ['products.priceNote', 'Harga dan ketersediaan mengikuti konfirmasi tim sales sebelum pesanan disepakati.'],
+  ['products.detailsTitle', 'Informasi produk untuk kebutuhan usaha.'],
+  ['products.detailsDescription', 'Telur ayam negeri Grade A untuk kebutuhan produksi dan distribusi. Ketersediaan, kondisi produk, serta pengiriman dibahas bersama tim sales sebelum pesanan disepakati.'],
+  ['products.specOneTitle', 'Pemeriksaan sebelum pasokan'],
+  ['products.specOneDescription', 'Kondisi produk diperiksa sebelum pasokan disiapkan.'],
+  ['products.specTwoTitle', 'Pilihan satuan'],
+  ['products.specTwoDescription', 'Ajukan kebutuhan dalam kilogram atau peti 15 kg.'],
+  ['products.specThreeTitle', 'Pengiriman terkoordinasi'],
+  ['products.specThreeDescription', 'Jadwal dan cakupan dikonfirmasi berdasarkan lokasi serta volume.'],
+  ['products.requestTitle', 'Ceritakan kebutuhan pasokan Anda.'],
+  ['products.requestDescription', 'Isi ringkasan berikut. Pesan permintaan akan dibuka di WhatsApp untuk dikirim ke tim sales.'],
+  ['products.requestPrivacy', 'Isian ini hanya disusun menjadi pesan WhatsApp. Website tidak menyimpan permintaan ini.'],
+  ['aboutPage.title', 'Rantai pasok yang dibangun dari'],
+  ['aboutPage.titleHighlight', 'hubungan jangka panjang.'],
+  ['aboutPage.coverDescription', 'Kami membantu bisnis pangan merencanakan pasokan telur dengan komunikasi yang jelas, kebutuhan yang terukur, dan pengiriman yang dikoordinasikan.'],
+  ['aboutPage.storyTitle', 'Pasokan harian perlu komunikasi yang bisa diandalkan.'],
+  ['aboutPage.storyParagraphOne', 'Arkarsa Nusantara Group melayani kebutuhan telur ayam negeri untuk pelaku usaha pangan. Kami memahami jenis usaha dan volume yang dibutuhkan, kemudian membantu mengonfirmasi harga, ketersediaan, serta pilihan pengiriman.'],
+  ['aboutPage.storyParagraphTwo', 'Melalui komunikasi langsung dengan tim sales, mitra dapat membahas kebutuhan pasokan berdasarkan ritme operasional mereka.'],
+  ['aboutPage.methodTitle', 'Dari kebutuhan hingga jadwal pasokan.'],
+  ['aboutPage.methodDescription', 'Setiap permintaan dibahas berdasarkan volume, lokasi, dan waktu yang dibutuhkan usaha Anda.'],
+  ['aboutPage.stepOneTitle', 'Pahami kebutuhan'],
+  ['aboutPage.stepOneDescription', 'Ceritakan jenis usaha, jumlah telur, satuan, dan lokasi pengiriman.'],
+  ['aboutPage.stepTwoTitle', 'Konfirmasi penawaran'],
+  ['aboutPage.stepTwoDescription', 'Tim sales membantu memeriksa harga terbaru, ketersediaan, dan minimum pemesanan.'],
+  ['aboutPage.stepThreeTitle', 'Koordinasikan pengiriman'],
+  ['aboutPage.stepThreeDescription', 'Lokasi dan jadwal dibicarakan sebelum pasokan disepakati.'],
+  ['aboutPage.principlesTitle', 'Kerja sama yang jelas di setiap tahap.'],
+  ['aboutPage.principleOneTitle', 'Komunikasi langsung'],
+  ['aboutPage.principleOneDescription', 'Diskusikan kebutuhan dan pertanyaan pasokan bersama tim sales.'],
+  ['aboutPage.principleTwoTitle', 'Informasi terkonfirmasi'],
+  ['aboutPage.principleTwoDescription', 'Harga dan stok dikonfirmasi sebelum pesanan disepakati.'],
+  ['aboutPage.principleThreeTitle', 'Perencanaan bersama'],
+  ['aboutPage.principleThreeDescription', 'Volume dan pengiriman dikoordinasikan sesuai kebutuhan serta area layanan.'],
+  ['aboutPage.contactTitle', 'Butuh mitra pasokan untuk usaha Anda?'],
+  ['aboutPage.contactDescription', 'Sampaikan kebutuhan awal Anda. Tim sales akan membantu membahas harga, stok, dan cakupan pengiriman.']
+];
 
 const app = express();
 app.disable('x-powered-by');
@@ -120,6 +219,18 @@ function migrateContent(savedContent) {
   const migrated = merge(contentConfig.defaults, savedContent);
   if (savedContent && typeof savedContent === 'object') {
     for (const { path: contentPath, value: oldValue } of legacyHomepageCopy) {
+      const pathParts = contentPath.split('.');
+      const savedValue = pathParts.reduce((current, key) => current && current[key], savedContent);
+      if (savedValue === oldValue) {
+        const parent = pathParts.slice(0, -1).reduce((current, key) => current[key], migrated);
+        parent[pathParts[pathParts.length - 1]] = pathParts.reduce(
+          (current, key) => current[key],
+          contentConfig.defaults
+        );
+      }
+    }
+
+    for (const [contentPath, oldValue] of legacyDefaultCopy) {
       const pathParts = contentPath.split('.');
       const savedValue = pathParts.reduce((current, key) => current && current[key], savedContent);
       if (savedValue === oldValue) {
@@ -610,6 +721,19 @@ const schemaMigrations = [
         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `);
+      const current = await client.query('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
+      if (current.rows.length) {
+        await client.query('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
+          JSON.stringify(migrateContent(current.rows[0].content)),
+          current.rows[0].id
+        ]);
+      }
+    }
+  },
+  {
+    version: 5,
+    name: 'refresh-default-site-copy',
+    up: async (client) => {
       const current = await client.query('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
       if (current.rows.length) {
         await client.query('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [

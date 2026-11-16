@@ -108,14 +108,14 @@ async function loadProductSettings() {
   uploadedProductImage.onload = () => { productImage.src = uploadedProductImage.src; };
   uploadedProductImage.src = `/api/media/product-main?v=${Date.now()}`;
   document.getElementById('product-utility-status').textContent = productState.stockReady
-    ? `Pasokan telur tersedia untuk dijadwalkan di ${productState.areaServed}`
-    : `Ketersediaan pasokan dikonfirmasi sales untuk ${productState.areaServed}`;
+    ? `Pasokan tersedia untuk dijadwalkan di ${productState.areaServed}`
+    : `Tanyakan ketersediaan untuk wilayah ${productState.areaServed}`;
 
   const stockLabel = document.getElementById('product-stock-label');
   const stockLine = stockLabel.parentElement;
   stockLabel.textContent = productState.stockReady
-    ? 'Pasokan siap dijadwalkan'
-    : 'Ketersediaan dikonfirmasi sales';
+    ? 'Tersedia untuk dijadwalkan'
+    : 'Tanyakan ketersediaan ke sales';
   stockLine.classList.toggle('is-ready', productState.stockReady);
   stockLine.classList.toggle('is-check', !productState.stockReady);
   requestButton.disabled = false;
@@ -166,10 +166,10 @@ productForm.addEventListener('submit', (event) => {
 });
 
 loadProductSettings().catch((error) => {
-  document.getElementById('product-price-kg').textContent = 'Konfirmasi ke sales';
+  document.getElementById('product-price-kg').textContent = 'Tanyakan ke sales';
   document.getElementById('product-price-crate').textContent = 'Harga dan stok akan dikonfirmasi oleh tim sales';
   document.getElementById('request-price-summary').textContent = 'Mohon konfirmasi harga terbaru';
-  document.getElementById('product-stock-label').textContent = 'Konfirmasi ketersediaan ke sales';
+  document.getElementById('product-stock-label').textContent = 'Tanyakan ketersediaan ke sales';
   document.getElementById('product-stock-label').parentElement.classList.add('is-check');
   showRequestError('Data kontak sales belum termuat, sehingga formulir belum dapat membuka WhatsApp. Coba muat ulang halaman.');
   console.warn('Gagal memuat informasi produk dari API:', error);
