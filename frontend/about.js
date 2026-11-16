@@ -24,6 +24,13 @@ async function loadAboutContact() {
     throw new Error('Kontak sales tidak valid');
   }
 
+  document.querySelectorAll('[data-content]').forEach((element) => {
+    const value = element.dataset.content.split('.').reduce((item, key) => item && item[key], content);
+    if (typeof value !== 'string') return;
+    if (element.dataset.contentAttribute) element.setAttribute(element.dataset.contentAttribute, value);
+    else element.textContent = value;
+  });
+
   const areaServed = content.seo?.areaServed || 'Jabodetabek';
   document.getElementById('about-service-area').textContent = areaServed;
   document.getElementById('about-utility-status').textContent = `Mitra pasokan telur untuk bisnis di ${areaServed}`;
@@ -32,6 +39,11 @@ async function loadAboutContact() {
   const link = document.getElementById('about-whatsapp-link');
   link.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   link.target = '_blank';
+
+  const profileImage = document.getElementById('about-profile-image');
+  const uploadedProfileImage = new Image();
+  uploadedProfileImage.onload = () => { profileImage.src = uploadedProfileImage.src; };
+  uploadedProfileImage.src = `/api/media/about-profile?v=${Date.now()}`;
 }
 
 loadAboutContact().catch((error) => {

@@ -85,7 +85,7 @@ Repository ini memakai Express sebagai satu Vercel Function. Build menyalin aset
    Remove-Item Env:ENV_FILE
    ```
 
-   File `.env.vercel` diabaikan Git. Jika memakai pengguna migrasi database terpisah, set `MIGRATION_DATABASE_URL` di shell sebelum perintah `npm run db:prepare`; URL ini hanya digunakan oleh perintah tersebut. Migrasi dicatat pada tabel `schema_migrations` dan dijalankan secara transaksional. Perintah ini juga menyelaraskan akun admin dan mengisi konten awal jika database masih kosong. Jalankan secara manual setelah meninjau perubahan skema; jangan jalankan dari setiap request.
+   File `.env.vercel` diabaikan Git. Jika memakai pengguna migrasi database terpisah, set `MIGRATION_DATABASE_URL` di shell sebelum perintah `npm run db:prepare`; URL ini hanya digunakan oleh perintah tersebut. Migrasi dicatat pada tabel `schema_migrations` dan dijalankan secara transaksional. Migrasi versi 4 menambahkan tabel media gambar dan menambah bidang konten halaman Produk serta Tentang Kami tanpa menghapus konten yang sudah tersimpan. Perintah ini juga menyelaraskan akun admin. Ambil snapshot database terlebih dahulu dan jalankan migrasi secara manual setelah meninjau perubahan skema; jangan jalankan dari setiap request.
 5. Deploy dari root repository. Setelah domain aktif, homepage menggunakan domain root, halaman produk tersedia pada `https://<domain>/produk`, profil perusahaan pada `https://<domain>/tentang-kami`, dan halaman admin pada `https://<domain>/<ADMIN_PATH>`.
 
 Gunakan PostgreSQL terkelola dan URL yang dirancang untuk function/serverless. Pool koneksi runtime dibatasi kecil untuk deployment Vercel. Pastikan jaringan database mengizinkan koneksi dari deployment, atau gunakan mekanisme koneksi/pooler yang direkomendasikan penyedia database. Pilih region function dekat database. Vercel tetap membutuhkan database eksternal; konfigurasi ini memindahkan aplikasi API ke Functions, bukan memindahkan database ke Vercel.
@@ -108,5 +108,11 @@ Untuk mencoba routing Vercel di komputer lokal, jalankan `vercel dev` dari root 
 | `TRUST_PROXY` | Aktifkan pembacaan IP asli di belakang reverse proxy tepercaya |
 
 Vercel menyediakan `VERCEL=1` pada runtime; konfigurasi pool PostgreSQL menggunakan nilai ini untuk membatasi koneksi per function instance.
+
+### Foto yang dikelola melalui admin
+
+Admin dapat memilih foto Beranda, Produk, dan Tentang Kami dari perangkat. Browser mengecilkan gambar ke WebP sebelum mengirimkannya. Server menerima JPEG, PNG, atau WebP dengan batas 3 MB per gambar hasil pemrosesan dan menyimpan isi file pada tabel `site_media` di PostgreSQL. Tidak ada layanan object storage tambahan, tetapi bila PostgreSQL di-host, data gambar tetap berada di database hosted yang sama.
+
+Maksimal ada tiga slot gambar yang tetap tersimpan, sehingga kapasitas media dari fitur ini dibatasi sekitar 9 MB ditambah overhead database. Mengganti gambar akan menimpa slot lama. Sertakan tabel `site_media` dalam backup PostgreSQL dan uji pemulihannya. Migrasi versi 4 harus sudah diterapkan sebelum admin menggunakan pengelolaan gambar. Jika admin menghapus foto, halaman memakai gambar fallback yang tersedia.
 
 Jangan masukkan `.env`, URL database, password, atau token ke GitHub. `.gitignore` mengecualikan file `.env`, sedangkan `.env.example` boleh di-commit.

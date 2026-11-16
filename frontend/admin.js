@@ -35,7 +35,7 @@ function showMessage(element, message, isError = false) {
 
 async function requestJson(path, options = {}) {
   const headers = { ...options.headers };
-  if (options.body) {
+  if (options.body && !headers['Content-Type']) {
     headers['Content-Type'] = 'application/json';
   }
   if (authToken) {
@@ -266,7 +266,107 @@ async function loadSettings() {
   updateMessagePreviews();
   document.getElementById('input-stock-status').value = String(settings.is_stock_ready);
   renderContentFields(config, mergeContentDefaults(config.defaults, settings.content));
+  await loadMediaLibrary();
 }
+
+function mediaUrl(key, version = Date.now()) {
+  return `/api/media/${encodeURIComponent(key)}?v=${version}`;
+}
+
+function renderMediaCard(key, version) {
+  const card = document.querySelector(`[data-media-card="${key}"]`);
+  if (!card) return;
+  const preview = card.querySelector('.media-preview');
+  const placeholder = card.querySelector('.media-placeholder');
+  const removeButton = card.querySelector('[data-media-remove]');
+  if (version) {
+    preview.src = mediaUrl(key, new Date(version).getTime());
+    preview.hidden = false;
+    placeholder.hidden = true;
+    removeButton.hidden = false;
+  } else {
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    placeholder.hidden = false;
+    removeButton.hidden = true;
+  }
+}
+
+async function loadMediaLibrary() {
+  const result = await requestJson('/admin/media');
+  const savedMedia = new Map(result.data.map((item) => [item.key, item.updatedAt]));
+  document.querySelectorAll('[data-media-card]').forEach((card) => {
+    renderMediaCard(card.dataset.mediaCard, savedMedia.get(card.dataset.mediaCard));
+  });
+}
+
+async function prepareImage(file) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    throw new Error('Pilih file JPEG, PNG, atau WebP.');
+  }
+  if (file.size > 12 * 1024 * 1024) {
+    throw new Error('File awal maksimal 12 MB sebelum diperkecil.');
+  }
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1800 / bitmap.width, 1600 / bitmap.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext('2d', { alpha: false });
+  if (!context) {
+    bitmap.close();
+    throw new Error('Browser tidak dapat menyiapkan gambar ini.');
+  }
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82));
+  if (!blob) throw new Error('Gambar gagal diproses. Coba file lain.');
+  if (blob.size > 3 * 1024 * 1024) throw new Error('Hasil gambar masih lebih dari 3 MB.');
+  return blob;
+}
+
+document.querySelectorAll('[data-media-input]').forEach((input) => {
+  input.addEventListener('change', async () => {
+    const key = input.dataset.mediaInput;
+    const message = document.querySelector(`[data-media-message="${key}"]`);
+    const file = input.files && input.files[0];
+    if (!file) return;
+    input.disabled = true;
+    message.textContent = 'Memproses dan mengunggah gambar…';
+    try {
+      const image = await prepareImage(file);
+      const result = await requestJson(`/admin/media/${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': image.type },
+        body: image
+      });
+      renderMediaCard(key, Date.now());
+      message.textContent = result.message;
+    } catch (error) {
+      message.textContent = error.message || 'Gambar gagal diunggah.';
+    } finally {
+      input.value = '';
+      input.disabled = false;
+    }
+  });
+});
+
+document.querySelectorAll('[data-media-remove]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const key = button.dataset.mediaRemove;
+    const message = document.querySelector(`[data-media-message="${key}"]`);
+    button.disabled = true;
+    try {
+      const result = await requestJson(`/admin/media/${encodeURIComponent(key)}`, { method: 'DELETE' });
+      renderMediaCard(key, null);
+      message.textContent = result.message;
+    } catch (error) {
+      message.textContent = error.message || 'Gambar gagal dihapus.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+});
 
 loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();

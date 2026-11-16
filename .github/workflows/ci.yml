@@ -30,8 +30,10 @@ jobs:
           node --check frontend/products.js
           node --check frontend/about.js
           node --check scripts/check-csp-hash.js
+          node --check scripts/check-content-schema.js
           node --check scripts/smoke-test-pages.js
           node scripts/check-csp-hash.js
+          npm run check:content
       - name: Build Vercel assets
         run: npm run build:vercel
       - name: Keep admin page out of public assets
@@ -41,6 +43,8 @@ jobs:
           test -e public/about.html
           test -e public/about.css
           test -e public/about.js
+          test -e public/product.css
+          test -e public/products.js
       - name: Smoke test page routes and security headers
         run: node scripts/smoke-test-pages.js
         env:

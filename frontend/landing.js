@@ -30,6 +30,13 @@ function applyContent(content, formattedPrice) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  const heroImage = new Image();
+  heroImage.onload = () => {
+    const photo = document.querySelector('.operations-photo');
+    photo.style.backgroundImage = `linear-gradient(0deg, rgb(20 43 36 / 15%), transparent 55%), url("${heroImage.src}")`;
+  };
+  heroImage.src = `/api/media/home-hero?v=${Date.now()}`;
+
   const menuToggle = document.querySelector('.menu-toggle');
   const navigation = document.getElementById('primary-navigation');
   menuToggle.addEventListener('click', () => {

@@ -94,10 +94,44 @@
           </div>
         </section>
 
-        <div class="content-editor-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> KONTEN BERANDA</p><h2>Pesan untuk calon mitra</h2></div><p>Pilih bagian yang ingin Anda perbarui.</p></div>
+        <section class="settings-section media-section" aria-labelledby="media-title">
+          <div class="section-heading">
+            <div><p class="eyebrow"><span class="eyebrow-mark"></span> GAMBAR SITUS</p><h2 id="media-title">Foto utama</h2></div>
+            <p>Pilih foto dari perangkat. File disimpan di database proyek, maksimal 3 MB per foto.</p>
+          </div>
+          <div class="media-grid">
+            <article class="media-card" data-media-card="home-hero">
+              <img class="media-preview" alt="Pratinjau foto beranda" hidden />
+              <div class="media-placeholder" aria-hidden="true">BERANDA</div>
+              <div class="media-card-copy"><h3>Beranda</h3><p>Foto kartu informasi pasokan.</p></div>
+              <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="home-hero" /></label>
+              <button class="button button-secondary media-remove" type="button" data-media-remove="home-hero" hidden>Hapus foto</button>
+              <p class="media-message" data-media-message="home-hero" role="status" aria-live="polite"></p>
+            </article>
+            <article class="media-card" data-media-card="product-main">
+              <img class="media-preview" alt="Pratinjau foto produk" hidden />
+              <div class="media-placeholder" aria-hidden="true">PRODUK</div>
+              <div class="media-card-copy"><h3>Produk</h3><p>Foto Telur Ayam Negeri Grade A.</p></div>
+              <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="product-main" /></label>
+              <button class="button button-secondary media-remove" type="button" data-media-remove="product-main" hidden>Hapus foto</button>
+              <p class="media-message" data-media-message="product-main" role="status" aria-live="polite"></p>
+            </article>
+            <article class="media-card" data-media-card="about-profile">
+              <img class="media-preview" alt="Pratinjau foto Tentang Kami" hidden />
+              <div class="media-placeholder" aria-hidden="true">PROFIL</div>
+              <div class="media-card-copy"><h3>Tentang Kami</h3><p>Foto pendamping profil perusahaan.</p></div>
+              <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="about-profile" /></label>
+              <button class="button button-secondary media-remove" type="button" data-media-remove="about-profile" hidden>Hapus foto</button>
+              <p class="media-message" data-media-message="about-profile" role="status" aria-live="polite"></p>
+            </article>
+          </div>
+          <p class="media-storage-note">Foto tetap tersedia setelah deploy karena tersimpan di PostgreSQL. Ukuran database dan backup akan bertambah mengikuti foto yang disimpan.</p>
+        </section>
+
+        <div class="content-editor-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> KONTEN SITUS</p><h2>Pesan untuk calon mitra</h2></div><p>Pilih bagian yang ingin Anda perbarui.</p></div>
         <div class="content-editor-layout">
-          <aside class="editor-sidebar" aria-label="Navigasi konten beranda">
-            <p class="editor-sidebar-label">BAGIAN BERANDA</p>
+          <aside class="editor-sidebar" aria-label="Navigasi konten situs">
+            <p class="editor-sidebar-label">BAGIAN HALAMAN</p>
             <nav id="content-navigation" class="content-navigation" aria-label="Bagian konten"></nav>
             <label class="mobile-section-picker" for="content-section-select">Pilih bagian konten</label>
             <select id="content-section-select" class="mobile-section-select" aria-label="Pilih bagian konten"></select>

@@ -58,6 +58,12 @@ async function loadProductSettings() {
   productState.pricePerCrate = Number(data.price_per_crate);
   productState.stockReady = data.is_stock_ready;
   productState.areaServed = data.content.seo?.areaServed || 'Jabodetabek';
+  document.querySelectorAll('[data-content]').forEach((element) => {
+    const value = element.dataset.content.split('.').reduce((item, key) => item && item[key], data.content);
+    if (typeof value !== 'string') return;
+    if (element.dataset.contentAttribute) element.setAttribute(element.dataset.contentAttribute, value);
+    else element.textContent = value;
+  });
 
   const kgPrice = productState.pricePerKg > 0
     ? priceFormatter.format(productState.pricePerKg)
@@ -70,6 +76,10 @@ async function loadProductSettings() {
     ? `${kgPrice} / kg`
     : 'Mohon konfirmasi harga terbaru';
   document.getElementById('product-region').textContent = productState.areaServed;
+  const productImage = document.getElementById('product-main-image');
+  const uploadedProductImage = new Image();
+  uploadedProductImage.onload = () => { productImage.src = uploadedProductImage.src; };
+  uploadedProductImage.src = `/api/media/product-main?v=${Date.now()}`;
   document.getElementById('product-utility-status').textContent = productState.stockReady
     ? `Pasokan telur tersedia untuk dijadwalkan di ${productState.areaServed}`
     : `Ketersediaan pasokan dikonfirmasi sales untuk ${productState.areaServed}`;

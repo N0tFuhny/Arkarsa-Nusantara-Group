@@ -11,9 +11,9 @@ Proyek ini berisi homepage publik, portal admin, API, dan penyimpanan PostgreSQL
 - Halaman produk Telur Ayam Negeri Grade A dengan ringkasan spesifikasi dan formulir permintaan pasokan.
 - Formulir produk menyusun permintaan ke WhatsApp; pesanan belum tersimpan atau terkonfirmasi sampai sales menindaklanjuti.
 - Pesan WhatsApp disusun dari informasi yang tampil pada website.
-- Portal admin untuk memperbarui harga per kilogram, harga per peti 15 kg, status stok, serta konten homepage.
+- Portal admin untuk memperbarui harga, status stok, konten Beranda, Produk, Tentang Kami, dan foto utama tiap halaman.
 - API publik untuk membaca pengaturan website dan endpoint admin yang memerlukan login serta token.
-- PostgreSQL menyimpan harga, status stok, dan konten yang dapat diubah admin.
+- PostgreSQL menyimpan harga, status stok, konten, dan maksimal tiga foto situs. Admin memilih foto dari perangkat; browser mengecilkan foto ke WebP sebelum mengirimkannya ke database.
 - Docker Compose menjalankan backend dan menghubungkannya ke PostgreSQL melalui jaringan Docker privat.
 
 ## Cara kerja
@@ -26,7 +26,7 @@ flowchart LR
   Admin[Admin login] --> Web
 ```
 
-Express menyajikan file pada `frontend/` dan API di `/api`. Homepage membaca harga, stok, dan konten dari API. Perubahan admin dikirim kembali ke API, diverifikasi, lalu disimpan di PostgreSQL.
+Express menyajikan file pada `frontend/` dan API di `/api`. Halaman publik membaca informasi dan konten yang dapat diubah admin dari API. Perubahan teks, harga, stok, dan gambar melewati endpoint admin terautentikasi lalu disimpan di PostgreSQL. Gambar tidak memakai layanan bucket terpisah; ukuran database dan backup bertambah saat foto diganti.
 
 ## Teknologi
 
@@ -73,6 +73,6 @@ Homepage lokal tersedia di `http://localhost:5001/`. Rincian prasyarat database 
 
 ## Status deploy
 
-Konfigurasi build untuk pengembangan lokal, Docker, Render, dan Vercel Functions tersedia. GitHub Actions memeriksa syntax JavaScript frontend/backend, membangun aset Vercel, dan memastikan halaman admin tidak tersalin ke aset publik. Vercel menyajikan aset frontend dari `public/` hasil build dan menyertakan halaman yang dilayani Express ke bundle function. Untuk go-live produksi tetap diperlukan PostgreSQL hosted yang persisten, secret production khusus, backup yang sudah diuji, serta pengaturan akses dan monitoring. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
+Konfigurasi build untuk pengembangan lokal, Docker, Render, dan Vercel Functions tersedia. GitHub Actions memeriksa syntax JavaScript, skema konten admin, build Vercel, rute dasar, dan header keamanan. Untuk go-live produksi tetap diperlukan PostgreSQL persisten, secret production khusus, backup dan pemulihan yang sudah diuji, serta monitoring. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
 
 Jangan commit `backend/.env`, password, token, atau connection string database. Gunakan `backend/.env.example` sebagai contoh konfigurasi.

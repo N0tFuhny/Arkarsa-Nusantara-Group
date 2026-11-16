@@ -195,6 +195,87 @@ app.use('/api/admin', (req, res, next) => {
 });
 app.use(express.json({ limit: '100kb' }));
 
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const MEDIA_KEYS = new Set(['home-hero', 'product-main', 'about-profile']);
+
+function detectImageType(buffer) {
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'image/jpeg';
+  if (buffer.length >= 8 && buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return 'image/png';
+  if (buffer.length >= 12 && buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';
+  return null;
+}
+
+app.get('/api/media/:key', async (req, res) => {
+  if (!MEDIA_KEYS.has(req.params.key)) return res.sendStatus(404);
+  try {
+    const result = await pool.query('SELECT mime_type, image_data, updated_at FROM site_media WHERE media_key = $1', [req.params.key]);
+    if (!result.rows.length) return res.sendStatus(404);
+    const media = result.rows[0];
+    res.set({
+      'Content-Type': media.mime_type,
+      'Content-Length': String(media.image_data.length),
+      'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
+      'ETag': `W/\"${media.updated_at.getTime()}-${media.image_data.length}\"`
+    });
+    if (req.headers['if-none-match'] === res.get('ETag')) return res.sendStatus(304);
+    return res.end(media.image_data);
+  } catch (error) {
+    console.error('Gagal memuat media situs:', error);
+    return res.status(503).json({ success: false, message: 'Gambar sementara tidak tersedia.' });
+  }
+});
+
+app.get('/api/admin/media', (req, res, next) => authenticateToken(req, res, next), async (req, res) => {
+  try {
+    const result = await pool.query('SELECT media_key, updated_at FROM site_media ORDER BY media_key');
+    res.json({ success: true, data: result.rows.map((row) => ({ key: row.media_key, updatedAt: row.updated_at })) });
+  } catch (error) {
+    console.error('Gagal memuat daftar media:', error);
+    res.status(503).json({ success: false, message: 'Daftar gambar tidak tersedia.' });
+  }
+});
+
+app.post('/api/admin/media/:key', (req, res, next) => authenticateToken(req, res, next), (req, res) => {
+  if (!MEDIA_KEYS.has(req.params.key)) return res.status(404).json({ success: false, message: 'Slot gambar tidak dikenal.' });
+  if (!ALLOWED_IMAGE_TYPES.has(req.get('Content-Type'))) {
+    return res.status(415).json({ success: false, message: 'Gunakan gambar JPEG, PNG, atau WebP.' });
+  }
+  express.raw({ type: [...ALLOWED_IMAGE_TYPES], limit: MAX_IMAGE_BYTES })(req, res, async (error) => {
+    if (error) {
+      const status = error.type === 'entity.too.large' ? 413 : 400;
+      return res.status(status).json({ success: false, message: status === 413 ? 'Ukuran gambar maksimal 3 MB.' : 'File gambar tidak dapat dibaca.' });
+    }
+    const detectedType = detectImageType(req.body);
+    if (!detectedType || detectedType !== req.get('Content-Type')) {
+      return res.status(415).json({ success: false, message: 'Isi file tidak cocok dengan format gambar yang diizinkan.' });
+    }
+    try {
+      await pool.query(
+        `INSERT INTO site_media (media_key, mime_type, image_data, updated_at)
+         VALUES ($1, $2, $3, NOW())
+         ON CONFLICT (media_key) DO UPDATE SET mime_type = EXCLUDED.mime_type, image_data = EXCLUDED.image_data, updated_at = NOW()`,
+        [req.params.key, detectedType, req.body]
+      );
+      return res.json({ success: true, message: 'Gambar berhasil disimpan.', url: `/api/media/${req.params.key}?v=${Date.now()}` });
+    } catch (dbError) {
+      console.error('Gagal menyimpan media situs:', dbError);
+      return res.status(503).json({ success: false, message: 'Gambar gagal disimpan ke database.' });
+    }
+  });
+});
+
+app.delete('/api/admin/media/:key', (req, res, next) => authenticateToken(req, res, next), async (req, res) => {
+  if (!MEDIA_KEYS.has(req.params.key)) return res.status(404).json({ success: false, message: 'Slot gambar tidak dikenal.' });
+  try {
+    await pool.query('DELETE FROM site_media WHERE media_key = $1', [req.params.key]);
+    return res.json({ success: true, message: 'Gambar kustom dihapus.' });
+  } catch (error) {
+    console.error('Gagal menghapus media situs:', error);
+    return res.status(503).json({ success: false, message: 'Gambar gagal dihapus.' });
+  }
+});
+
 // -------------------------------------------------------------
 // 1. PUBLIC ENDPOINT: Diambil oleh Landing Page (index.html)
 // -------------------------------------------------------------
@@ -512,6 +593,27 @@ const schemaMigrations = [
              AND content #>> $1::text[] LIKE '?%'`,
           [pathParts, pathParts.reduce((value, key) => value[key], contentConfig.defaults)]
         );
+      }
+    }
+  },
+  {
+    version: 4,
+    name: 'add-postgres-site-media',
+    up: async (client) => {
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS site_media (
+        media_key TEXT PRIMARY KEY CHECK (media_key IN ('home-hero', 'product-main', 'about-profile')),
+        mime_type TEXT NOT NULL CHECK (mime_type IN ('image/jpeg', 'image/png', 'image/webp')),
+        image_data BYTEA NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `);
+      const current = await client.query('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
+      if (current.rows.length) {
+        await client.query('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
+          JSON.stringify(migrateContent(current.rows[0].content)),
+          current.rows[0].id
+        ]);
       }
     }
   }

@@ -7,7 +7,8 @@
     "dev": "nodemon backend/server.js",
     "seed:admin": "node backend/create-admin.js",
     "build:vercel": "node scripts/prepare-vercel-assets.js",
-    "db:prepare": "node backend/prepare-db.js"
+    "db:prepare": "node backend/prepare-db.js",
+    "check:content": "node scripts/check-content-schema.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

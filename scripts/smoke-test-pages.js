@@ -1,5 +1,26 @@
 const assert = require('assert/strict');
+const jwt = require('jsonwebtoken');
+const pool = require('../backend/db');
 const app = require('../server');
+let savedImage = null;
+
+pool.query = async (query, values = []) => {
+  if (query.includes('SELECT media_key, updated_at')) {
+    return { rows: savedImage ? [{ media_key: savedImage.key, updated_at: savedImage.updatedAt }] : [] };
+  }
+  if (query.includes('INSERT INTO site_media')) {
+    savedImage = { key: values[0], type: values[1], bytes: Buffer.from(values[2]), updatedAt: new Date() };
+    return { rows: [] };
+  }
+  if (query.includes('SELECT mime_type, image_data')) {
+    return { rows: savedImage ? [{ mime_type: savedImage.type, image_data: savedImage.bytes, updated_at: savedImage.updatedAt }] : [] };
+  }
+  if (query.includes('DELETE FROM site_media')) {
+    savedImage = null;
+    return { rows: [] };
+  }
+  throw new Error('Unexpected query in page and media smoke test.');
+};
 
 const server = app.listen(0, '127.0.0.1', async () => {
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
@@ -8,7 +29,9 @@ const server = app.listen(0, '127.0.0.1', async () => {
     for (const [route, expectedText] of [
       ['/', 'ARKARSA NUSANTARA'],
       ['/produk', 'Telur Ayam Negeri'],
+      ['/produk', 'data-content="products.detailsDescription"'],
       ['/tentang-kami', 'TENTANG ARKARSA NUSANTARA GROUP'],
+      ['/tentang-kami', 'data-content="aboutPage.storyTitle"'],
       ['/about.css', '.about-cover'],
       ['/about.js', 'loadAboutContact']
     ]) {
@@ -21,6 +44,29 @@ const server = app.listen(0, '127.0.0.1', async () => {
     const adminResponse = await fetch(`${baseUrl}${process.env.ADMIN_PATH}`);
     assert.equal(adminResponse.status, 200, 'configured admin route should return HTTP 200');
     assert.equal(adminResponse.headers.get('cache-control'), 'no-store');
+    assert.match(await adminResponse.text(), /data-media-input="product-main"/);
+
+    const mediaListResponse = await fetch(`${baseUrl}/api/admin/media`);
+    assert.equal(mediaListResponse.status, 401, 'media management must require an admin token');
+
+    const token = jwt.sign({ id: 1, username: process.env.ADMIN_USERNAME }, process.env.JWT_SECRET, { expiresIn: '5m' });
+    const imageBytes = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3]);
+    const uploadResponse = await fetch(`${baseUrl}/api/admin/media/product-main`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'image/png' },
+      body: imageBytes
+    });
+    assert.equal(uploadResponse.status, 200, 'authenticated image upload should succeed');
+    const imageResponse = await fetch(`${baseUrl}/api/media/product-main`);
+    assert.equal(imageResponse.status, 200, 'uploaded image should be publicly retrievable');
+    assert.equal(imageResponse.headers.get('content-type'), 'image/png');
+    assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()), Buffer.from(imageBytes));
+
+    const deleteResponse = await fetch(`${baseUrl}/api/admin/media/product-main`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    assert.equal(deleteResponse.status, 200, 'authenticated image removal should succeed');
 
     const defaultAdminResponse = await fetch(`${baseUrl}/admin.html`);
     assert.equal(defaultAdminResponse.status, 404, 'default admin route should remain unavailable');
