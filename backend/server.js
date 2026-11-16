@@ -156,7 +156,18 @@ const legacyDefaultCopy = [
   ['aboutPage.principleThreeTitle', 'Perencanaan bersama'],
   ['aboutPage.principleThreeDescription', 'Volume dan pengiriman dikoordinasikan sesuai kebutuhan serta area layanan.'],
   ['aboutPage.contactTitle', 'Butuh mitra pasokan untuk usaha Anda?'],
-  ['aboutPage.contactDescription', 'Sampaikan kebutuhan awal Anda. Tim sales akan membantu membahas harga, stok, dan cakupan pengiriman.']
+  ['aboutPage.contactDescription', 'Sampaikan kebutuhan awal Anda. Tim sales akan membantu membahas harga, stok, dan cakupan pengiriman.'],
+  ['seo.businessDescription', 'Pemasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek.'],
+  ['about.title', 'Pasokan telur untuk kebutuhan usaha.'],
+  ['about.description', 'Arkarsa memasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek. Hubungi tim sales untuk mengecek harga dan ketersediaan.'],
+  ['products.lead', 'Telur ayam negeri Grade A untuk bakery, toko kue, grosir, dan agen. Tanyakan harga serta ketersediaan sesuai jumlah dan lokasi usaha Anda.'],
+  ['products.detailsDescription', 'Produk ini ditujukan untuk kebutuhan produksi maupun penjualan kembali. Tanyakan kondisi dan ketersediaan sebelum menentukan jumlah pesanan.'],
+  ['aboutPage.title', 'Pemasok telur untuk'],
+  ['aboutPage.titleHighlight', 'usaha di Jabodetabek.'],
+  ['aboutPage.coverDescription', 'Arkarsa memasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen. Tim sales membantu mengecek harga, ketersediaan, dan pengiriman.'],
+  ['aboutPage.storyTitle', 'Kami melayani pasokan telur untuk pelaku usaha.'],
+  ['aboutPage.storyParagraphOne', 'Arkarsa Nusantara Group berbasis di Bekasi dan melayani kebutuhan telur ayam negeri di Jabodetabek. Mitra kami mencakup bakery, toko kue, grosir, dan agen.'],
+  ['aboutPage.storyParagraphTwo', 'Untuk setiap permintaan, tim sales membantu mengecek harga, stok, jumlah, dan alamat pengiriman.']
 ];
 
 const app = express();
@@ -342,7 +353,7 @@ app.use((req, res, next) => {
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-RvmwjwIKj7Zd3Bnu/PIxhQFgX+zuKJK3wfRgj/K/cYc='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; upgrade-insecure-requests"
+    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-RvmwjwIKj7Zd3Bnu/PIxhQFgX+zuKJK3wfRgj/K/cYc='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self'; upgrade-insecure-requests"
   });
   if (IS_PRODUCTION && req.secure) {
     res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -370,7 +381,7 @@ app.get('/api/media/:key', async (req, res) => {
   if (!MEDIA_KEYS.has(req.params.key)) return res.sendStatus(404);
   try {
     const result = await runQuery('SELECT mime_type, image_data, updated_at FROM site_media WHERE media_key = $1', [req.params.key]);
-    if (!result.rows.length) return res.sendStatus(404);
+    if (!result.rows.length) return res.sendStatus(204);
     const media = result.rows[0];
     res.set({
       'Content-Type': media.mime_type,
@@ -641,6 +652,7 @@ const publicFiles = {
   '/landing.js': 'landing.js',
   '/products.js': 'products.js',
   '/about.js': 'about.js',
+  '/site-media.js': 'site-media.js',
   '/reveal.js': 'reveal.js',
   '/site-content.json': 'site-content.json',
   '/arkarsa_nusantara_group_logo.jpeg': 'arkarsa_nusantara_group_logo.jpeg'
@@ -663,7 +675,7 @@ const schemaMigrations = [
   {
     version: 1,
     name: 'create-core-tables',
-    up: (client) => client.runQuery(`
+    up: (client) => client.query(`
       CREATE TABLE IF NOT EXISTS admin_users (
         id BIGSERIAL PRIMARY KEY,
         username TEXT NOT NULL UNIQUE,
@@ -683,9 +695,9 @@ const schemaMigrations = [
     version: 2,
     name: 'add-content-and-login-protection',
     up: async (client) => {
-      await client.runQuery('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS content JSONB NOT NULL DEFAULT \'{}\'::jsonb');
-      await client.runQuery('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()');
-      await client.runQuery(`
+      await client.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS content JSONB NOT NULL DEFAULT \'{}\'::jsonb');
+      await client.query('ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()');
+      await client.query(`
         CREATE TABLE IF NOT EXISTS admin_login_attempts (
           ip_hash CHAR(64) PRIMARY KEY,
           attempts SMALLINT NOT NULL DEFAULT 0,
@@ -698,26 +710,26 @@ const schemaMigrations = [
     version: 3,
     name: 'normalize-and-seed-site-content',
     up: async (client) => {
-      await client.runQuery(
+      await client.query(
         `INSERT INTO site_settings (price_per_kg, price_per_crate, is_stock_ready, content)
          SELECT 0, 0, FALSE, $1::jsonb
          WHERE NOT EXISTS (SELECT 1 FROM site_settings)`,
         [JSON.stringify(contentConfig.defaults)]
       );
 
-      const currentSettings = await client.runQuery(
+      const currentSettings = await client.query(
         'SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1'
       );
       if (currentSettings.rows.length > 0) {
         const { id, content } = currentSettings.rows[0];
         const migratedContent = migrateContent(content);
-        await client.runQuery(
+        await client.query(
           'UPDATE site_settings SET content = $1::jsonb WHERE id = $2',
           [JSON.stringify(migratedContent), id]
         );
       }
 
-      await client.runQuery(
+      await client.query(
         `UPDATE site_settings
          SET content = jsonb_set(content, '{seo,metaDescription}', to_jsonb($1::text))
          WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
@@ -727,7 +739,7 @@ const schemaMigrations = [
           'Pemasok Telur Ayam Negeri Premium B2B untuk Bakery, Toko Kue & Grosir Sembako Jabodetabek. Garansi retur 100%, stok stabil & harga tangan pertama Rp 22.500/kg.'
         ]
       );
-      await client.runQuery(
+      await client.query(
         `UPDATE site_settings
          SET content = jsonb_set(content, '{seo,pageTitle}', to_jsonb($1::text))
          WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
@@ -737,7 +749,7 @@ const schemaMigrations = [
           'Arkarsa Nusantara Group - Supplier Telur Ayam Negeri Premium Jabodetabek'
         ]
       );
-      await client.runQuery(
+      await client.query(
         `UPDATE site_settings
          SET content = jsonb_set(content, '{seo,openGraphDescription}', to_jsonb($1::text))
          WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
@@ -749,7 +761,7 @@ const schemaMigrations = [
       );
       for (const contentPath of legacyCorruptedContentPaths) {
         const pathParts = contentPath.split('.');
-        await client.runQuery(
+        await client.query(
           `UPDATE site_settings
            SET content = jsonb_set(content, $1::text[], to_jsonb($2::text), true)
            WHERE id = (SELECT id FROM site_settings ORDER BY id DESC LIMIT 1)
@@ -763,7 +775,7 @@ const schemaMigrations = [
     version: 4,
     name: 'add-postgres-site-media',
     up: async (client) => {
-      await client.runQuery(`
+      await client.query(`
         CREATE TABLE IF NOT EXISTS site_media (
         media_key TEXT PRIMARY KEY CHECK (media_key IN ('home-hero', 'product-main', 'about-profile')),
         mime_type TEXT NOT NULL CHECK (mime_type IN ('image/jpeg', 'image/png', 'image/webp')),
@@ -771,9 +783,9 @@ const schemaMigrations = [
         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `);
-      const current = await client.runQuery('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
+      const current = await client.query('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
       if (current.rows.length) {
-        await client.runQuery('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
+        await client.query('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
           JSON.stringify(migrateContent(current.rows[0].content)),
           current.rows[0].id
         ]);
@@ -784,9 +796,9 @@ const schemaMigrations = [
     version: 5,
     name: 'refresh-default-site-copy',
     up: async (client) => {
-      const current = await client.runQuery('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
+      const current = await client.query('SELECT id, content FROM site_settings ORDER BY id DESC LIMIT 1');
       if (current.rows.length) {
-        await client.runQuery('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
+        await client.query('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
           JSON.stringify(migrateContent(current.rows[0].content)),
           current.rows[0].id
         ]);
@@ -799,16 +811,16 @@ async function initializeDatabase() {
   const client = await pool.connect();
   let transactionStarted = false;
   try {
-    await client.runQuery('BEGIN');
+    await client.query('BEGIN');
     transactionStarted = true;
-    await client.runQuery(`
+    await client.query(`
       CREATE TABLE IF NOT EXISTS schema_migrations (
         version INTEGER PRIMARY KEY,
         name TEXT NOT NULL,
         applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )
     `);
-    const appliedResult = await client.runQuery('SELECT version FROM schema_migrations');
+    const appliedResult = await client.query('SELECT version FROM schema_migrations');
     const appliedVersions = new Set(appliedResult.rows.map((row) => Number(row.version)));
     const knownVersions = new Set(schemaMigrations.map((migration) => migration.version));
     const unknownVersion = [...appliedVersions].find((version) => !knownVersions.has(version));
@@ -819,35 +831,36 @@ async function initializeDatabase() {
     for (const migration of schemaMigrations) {
       if (appliedVersions.has(migration.version)) continue;
       await migration.up(client);
-      await client.runQuery(
+      await client.query(
         'INSERT INTO schema_migrations (version, name) VALUES ($1, $2)',
         [migration.version, migration.name]
       );
     }
 
     // Saved copy is refreshed on every start so released wording always reaches the live site.
-    const storedSettings = await client.runQuery('SELECT id, content FROM site_settings ORDER BY id DESC');
+    const storedSettings = await client.query('SELECT id, content FROM site_settings ORDER BY id DESC');
     for (const row of storedSettings.rows) {
       const migratedContent = migrateContent(row.content);
       if (JSON.stringify(migratedContent) === JSON.stringify(row.content)) continue;
-      await client.runQuery('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
+      await client.query('UPDATE site_settings SET content = $1::jsonb WHERE id = $2', [
         JSON.stringify(migratedContent),
         row.id
       ]);
     }
 
-    const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);    await client.runQuery(
+    const adminPasswordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+    await client.query(
       `INSERT INTO admin_users (username, password_hash)
        VALUES ($1, $2)
        ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash`,
       [ADMIN_USERNAME, adminPasswordHash]
     );
-    await client.runQuery('COMMIT');
+    await client.query('COMMIT');
     transactionStarted = false;
   } catch (error) {
     if (transactionStarted) {
       try {
-        await client.runQuery('ROLLBACK');
+        await client.query('ROLLBACK');
       } catch {
         // Keep the original migration error if the connection cannot roll back.
       }

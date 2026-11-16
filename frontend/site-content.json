@@ -5,7 +5,7 @@
       "metaDescription": "Pasokan telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek. Tanyakan harga, ketersediaan, dan jadwal pengiriman kepada tim Arkarsa.",
       "openGraphTitle": "Arkarsa Nusantara Group | Pasokan Pangan B2B",
       "openGraphDescription": "Sampaikan jumlah dan lokasi usaha Anda. Tim Arkarsa membantu mengecek harga, ketersediaan, dan jadwal pengiriman telur.",
-      "businessDescription": "Pemasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek.",
+      "businessDescription": "Distributor B2B telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek.",
       "areaServed": "Jabodetabek",
       "addressLocality": "Bekasi",
       "addressRegion": "Jawa Barat",
@@ -57,6 +57,7 @@
       "descriptionEnd": ". Sampaikan jumlah dan lokasi usaha Anda. Tim kami akan membantu mengecek harga, ketersediaan, dan jadwal pengiriman.",
       "operationsLabel": "INFORMASI PASOKAN",
       "operationsUpdateLabel": "PEMBARUAN PASOKAN",
+      "photoAlt": "Telur ayam negeri untuk kebutuhan usaha.",
       "priceLabel": "HARGA TERKINI",
       "priceUnit": "/ kg",
       "crateUnit": "Peti 15 kg",
@@ -87,6 +88,15 @@
           "description": "Cakupan dicek berdasarkan alamat tujuan"
         }
       ]
+    },
+    "gradeGuide": {
+      "eyebrow": "MENGENAL PRODUK",
+      "title": "Telur ayam negeri Grade A",
+      "description": "Pasokan untuk kebutuhan produksi bakery dan penjualan kembali. Tanyakan detail ukuran dan kondisi sesuai spesifikasi yang tersedia.",
+      "dialogTitle": "Apa arti Grade A?",
+      "dialogDescription": "Grade A adalah kategori produk yang ditawarkan Arkarsa, bukan klaim sertifikasi tertentu. Ukuran dan kondisi telur mengikuti spesifikasi pemasok. Tim sales akan mengonfirmasi detail produk sebelum pesanan disepakati.",
+      "dialogButton": "Memahami Grade A",
+      "productLink": "Lihat detail produk"
     },
     "advantages": {
       "title": "Pasokan yang sesuai dengan cara usaha Anda berjalan.",
@@ -176,8 +186,8 @@
     },
     "about": {
       "eyebrow": "TENTANG ARKARSA",
-      "title": "Pasokan telur untuk kebutuhan usaha.",
-      "description": "Arkarsa memasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek. Hubungi tim sales untuk mengecek harga dan ketersediaan.",
+      "title": "Distributor telur ayam negeri untuk usaha.",
+      "description": "Arkarsa Nusantara Group adalah distributor B2B telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek. Tim sales membantu mengonfirmasi harga, ketersediaan, dan pengiriman.",
       "link": "Tentang Arkarsa",
       "pointOne": "Sampaikan jumlah dan lokasi pengiriman.",
       "pointTwo": "Tim sales membantu mengecek harga dan stok."
@@ -200,9 +210,9 @@
       "eyebrow": "PRODUK",
       "title": "Telur Ayam Negeri",
       "grade": "Grade A",
-      "lead": "Telur ayam negeri Grade A untuk bakery, toko kue, grosir, dan agen. Tanyakan harga serta ketersediaan sesuai jumlah dan lokasi usaha Anda.",
-      "photoAlt": "Foto ilustrasi telur ayam negeri Grade A",
-      "photoCaption": "FOTO ILUSTRASI",
+      "lead": "Telur ayam negeri Grade A untuk kebutuhan produksi bakery dan penjualan kembali. Tanyakan harga, ketersediaan, dan pengiriman sesuai jumlah serta lokasi usaha Anda.",
+      "photoAlt": "Telur ayam negeri Grade A untuk kebutuhan usaha.",
+      "photoCaption": "TELUR AYAM NEGERI GRADE A",
       "infoLabel": "HARGA & KETERSEDIAAN",
       "gradeLabel": "Grade",
       "unitLabel": "Satuan pasokan",
@@ -210,7 +220,7 @@
       "priceNote": "Hubungi tim sales untuk memastikan harga dan stok sebelum memesan.",
       "detailsEyebrow": "TENTANG PRODUK",
       "detailsTitle": "Telur Grade A untuk kebutuhan usaha.",
-      "detailsDescription": "Produk ini ditujukan untuk kebutuhan produksi maupun penjualan kembali. Tanyakan kondisi dan ketersediaan sebelum menentukan jumlah pesanan.",
+      "detailsDescription": "Grade A adalah kategori produk yang ditawarkan Arkarsa, bukan klaim sertifikasi tertentu. Ukuran dan kondisi telur mengikuti spesifikasi pemasok. Tim sales akan mengonfirmasi detail produk, ketersediaan, dan pengiriman sebelum pesanan disepakati.",
       "specOneTitle": "Pemeriksaan produk",
       "specOneDescription": "Tim kami memeriksa kondisi telur sebelum menyiapkan pasokan.",
       "specTwoTitle": "Dijual per kilogram atau peti",
@@ -220,17 +230,18 @@
       "requestEyebrow": "TANYAKAN PASOKAN",
       "requestTitle": "Kirim rincian kebutuhan Anda.",
       "requestDescription": "Isi formulir ini. Website akan menyusun pesan WhatsApp agar dapat Anda kirim ke tim sales.",
-      "requestPrivacy": "Website tidak menyimpan data formulir. Rincian hanya digunakan untuk menyiapkan pesan WhatsApp."
+      "requestPrivacy": "Website tidak menyimpan data formulir. Rincian hanya digunakan untuk menyiapkan pesan WhatsApp.",
+      "requestWhatsappTemplate": "Halo Tim Arkarsa Nusantara Group, saya ingin meminta penawaran pasokan.\nProduk: Telur Ayam Negeri Grade A\nNama kontak: {name}\nNama usaha: {business}\nJumlah kebutuhan: {quantity} {unit}\nLokasi pengiriman: {location}\nRencana jadwal: {schedule}\nCatatan: {notes}\nHarga referensi: {price}\nMohon konfirmasi harga akhir, ketersediaan, dan jadwal pengiriman. Terima kasih."
     },
     "aboutPage": {
       "eyebrow": "TENTANG ARKARSA NUSANTARA GROUP",
-      "title": "Pemasok telur untuk",
-      "titleHighlight": "usaha di Jabodetabek.",
-      "coverDescription": "Arkarsa memasok telur ayam negeri untuk bakery, toko kue, grosir, dan agen. Tim sales membantu mengecek harga, ketersediaan, dan pengiriman.",
+      "title": "Distributor telur untuk",
+      "titleHighlight": "usaha B2B di Jabodetabek.",
+      "coverDescription": "Arkarsa Nusantara Group adalah distributor B2B telur ayam negeri berbasis di Bekasi. Kami melayani bakery, toko kue, grosir, dan agen di Jabodetabek, dengan harga, ketersediaan, dan jadwal yang dikonfirmasi sebelum pesanan.",
       "storyEyebrow": "RINGKASAN PERUSAHAAN",
-      "storyTitle": "Kami melayani pasokan telur untuk pelaku usaha.",
-      "storyParagraphOne": "Arkarsa Nusantara Group berbasis di Bekasi dan melayani kebutuhan telur ayam negeri di Jabodetabek. Mitra kami mencakup bakery, toko kue, grosir, dan agen.",
-      "storyParagraphTwo": "Untuk setiap permintaan, tim sales membantu mengecek harga, stok, jumlah, dan alamat pengiriman.",
+      "storyTitle": "Distributor telur ayam negeri untuk kebutuhan B2B.",
+      "storyParagraphOne": "Arkarsa Nusantara Group adalah distributor telur ayam negeri untuk pelaku usaha. Berbasis di Bekasi, kami melayani bakery, toko kue, grosir, dan agen di Jabodetabek.",
+      "storyParagraphTwo": "Kami membantu mitra membahas jumlah kebutuhan, harga, ketersediaan, dan pengiriman. Rincian dikonfirmasi bersama tim sales sebelum pesanan disepakati.",
       "methodEyebrow": "CARA MEMESAN",
       "methodTitle": "Tiga langkah untuk meminta penawaran.",
       "methodDescription": "Siapkan jumlah kebutuhan dan alamat tujuan. Tim sales akan membantu memeriksa harga serta pilihan pengiriman.",
@@ -251,8 +262,8 @@
       "contactEyebrow": "HUBUNGI TIM SALES",
       "contactTitle": "Sedang mencari pasokan telur untuk usaha?",
       "contactDescription": "Kirim jumlah kebutuhan dan alamat tujuan. Tim sales akan membantu mengecek harga, stok, dan jadwal pengiriman.",
-      "photoCaption": "FOTO ILUSTRASI PASOKAN TELUR",
-      "photoAlt": "Foto ilustrasi pasokan telur Arkarsa Nusantara Group"
+      "photoCaption": "PASOKAN TELUR UNTUK USAHA",
+      "photoAlt": "Pasokan telur ayam untuk usaha"
     }
   },
   "fields": [
@@ -427,25 +438,31 @@
     {
       "path": "contact.whatsappMessages.header",
       "section": "Pesan untuk sales",
-      "label": "Pesan kontak dari navigasi (gunakan {price} untuk harga/kg)",
+      "label": "Template tombol navigasi ({price} otomatis diganti dengan harga/kg)",
       "multiline": true
     },
     {
       "path": "contact.whatsappMessages.hero",
       "section": "Pesan untuk sales",
-      "label": "Pesan jadwalkan pasokan (gunakan {price} dan {cratePrice})",
+      "label": "Template hero ({price} dan {cratePrice} otomatis diganti)",
       "multiline": true
     },
     {
       "path": "contact.whatsappMessages.quote",
       "section": "Pesan untuk sales",
-      "label": "Pesan minta penawaran (gunakan {price} dan {cratePrice})",
+      "label": "Template minta penawaran ({price} dan {cratePrice} otomatis diganti)",
       "multiline": true
     },
     {
       "path": "contact.whatsappMessages.mobile",
       "section": "Pesan untuk sales",
-      "label": "Pesan kontak mobile (gunakan {price} untuk harga/kg)",
+      "label": "Template kontak mobile ({price} otomatis diganti dengan harga/kg)",
+      "multiline": true
+    },
+    {
+      "path": "products.requestWhatsappTemplate",
+      "section": "Pesan untuk sales",
+      "label": "Template formulir produk (placeholder: {name}, {business}, {quantity}, {unit}, {location}, {schedule}, {notes}, {price})",
       "multiline": true
     },
     {
@@ -476,6 +493,12 @@
       "path": "hero.operationsUpdateLabel",
       "section": "Harga & ketersediaan",
       "label": "Label pembaruan kartu pasokan",
+      "multiline": false
+    },
+    {
+      "path": "hero.photoAlt",
+      "section": "Produk & Grade A",
+      "label": "Teks alternatif foto beranda",
       "multiline": false
     },
     {
@@ -626,6 +649,48 @@
       "path": "proof.items.2.description",
       "section": "Ringkasan layanan",
       "label": "Deskripsi poin 3",
+      "multiline": false
+    },
+    {
+      "path": "gradeGuide.eyebrow",
+      "section": "Produk & Grade A",
+      "label": "Label pengantar produk",
+      "multiline": false
+    },
+    {
+      "path": "gradeGuide.title",
+      "section": "Produk & Grade A",
+      "label": "Judul informasi produk",
+      "multiline": false
+    },
+    {
+      "path": "gradeGuide.description",
+      "section": "Produk & Grade A",
+      "label": "Deskripsi ringkas untuk beranda",
+      "multiline": true
+    },
+    {
+      "path": "gradeGuide.dialogTitle",
+      "section": "Produk & Grade A",
+      "label": "Judul penjelasan Grade A",
+      "multiline": false
+    },
+    {
+      "path": "gradeGuide.dialogDescription",
+      "section": "Produk & Grade A",
+      "label": "Penjelasan Grade A",
+      "multiline": true
+    },
+    {
+      "path": "gradeGuide.dialogButton",
+      "section": "Produk & Grade A",
+      "label": "Teks tombol penjelasan",
+      "multiline": false
+    },
+    {
+      "path": "gradeGuide.productLink",
+      "section": "Produk & Grade A",
+      "label": "Tautan ke halaman produk",
       "multiline": false
     },
     {

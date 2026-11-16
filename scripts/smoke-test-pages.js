@@ -33,6 +33,11 @@ const server = app.listen(0, '127.0.0.1', async () => {
       ['/produk', 'request-completion-progress'],
       ['/tentang-kami', 'TENTANG ARKARSA NUSANTARA GROUP'],
       ['/tentang-kami', 'data-content="aboutPage.storyTitle"'],
+      ['/', 'id="grade-guide-dialog"'],
+      ['/', 'data-content="gradeGuide.dialogDescription"'],
+      ['/landing.js', 'gradeDialog.showModal()'],
+      ['/site-media.js', 'loadSiteImage'],
+      ['/products.js', 'isValidRequestTemplate'],
       ['/about.css', '.about-cover'],
       ['/editorial.css', '--editorial-paper'],
       ['/about.js', 'loadAboutContact'],
@@ -51,6 +56,10 @@ const server = app.listen(0, '127.0.0.1', async () => {
 
     const mediaListResponse = await fetch(`${baseUrl}/api/admin/media`);
     assert.equal(mediaListResponse.status, 401, 'media management must require an admin token');
+    const emptyMediaResponse = await fetch(`${baseUrl}/api/media/home-hero`);
+    assert.equal(emptyMediaResponse.status, 204, 'an empty image slot should use the static fallback without a missing-resource response');
+    const unknownMediaResponse = await fetch(`${baseUrl}/api/media/unknown`);
+    assert.equal(unknownMediaResponse.status, 404, 'unknown media slots should remain unavailable');
 
     const token = jwt.sign({ id: 1, username: process.env.ADMIN_USERNAME }, process.env.JWT_SECRET, { expiresIn: '5m' });
     const imageBytes = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3]);

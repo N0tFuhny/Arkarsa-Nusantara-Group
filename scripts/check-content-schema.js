@@ -20,6 +20,17 @@ for (const pagePath of ['products', 'aboutPage']) {
   assert.ok(content.fields.some((field) => field.path.startsWith(`${pagePath}.`)), `No admin fields found for ${pagePath}`);
 }
 
+assert.ok(content.defaults.gradeGuide, 'Missing the homepage Grade A explanation.');
+assert.ok(content.fields.some((field) => field.path === 'gradeGuide.dialogDescription'), 'Grade A explanation must be editable.');
+assert.ok(
+  content.fields.some((field) => field.path === 'products.requestWhatsappTemplate'),
+  'The product request WhatsApp template must be editable.'
+);
+const requestTemplate = content.defaults.products.requestWhatsappTemplate;
+for (const token of ['name', 'business', 'quantity', 'unit', 'location']) {
+  assert.ok(requestTemplate.includes(`{${token}}`), `Product WhatsApp template is missing {${token}}.`);
+}
+
 for (const file of ['index.html', 'products.html', 'about.html']) {
   const html = fs.readFileSync(path.join(__dirname, '..', 'frontend', file), 'utf8');
   for (const [, contentPath] of html.matchAll(/data-content="([^"]+)"/g)) {

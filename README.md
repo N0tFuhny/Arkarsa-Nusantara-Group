@@ -1,78 +1,83 @@
 # Arkarsa Nusantara Group
 
-Website B2B untuk Arkarsa Nusantara Group, pemasok telur ayam negeri bagi bakery, toko kue, grosir, dan pelaku usaha pangan di Jabodetabek. Website membantu calon mitra memahami layanan, melihat produk serta informasi harga dan stok, lalu mengirim permintaan penawaran ke tim sales melalui WhatsApp.
+Website B2B Arkarsa Nusantara Group, distributor telur ayam negeri untuk bakery, toko kue, grosir, dan agen di Jabodetabek. Pengunjung dapat mengenal layanan, melihat informasi produk, dan menyusun permintaan penawaran melalui WhatsApp.
 
-Proyek ini berisi homepage publik, portal admin, API, dan penyimpanan PostgreSQL dalam satu aplikasi. Frontend dibuat dengan HTML, CSS, dan JavaScript; backend memakai Node.js dan Express.
+Website, API Express, portal admin, dan integrasi PostgreSQL berada dalam satu repository. Panduan konfigurasi dan deployment yang lebih lengkap tersedia di [docs/SETUP.md](docs/SETUP.md).
 
-## Fitur utama
+## Fitur
 
-- Homepage berisi profil layanan pasokan B2B, informasi harga, ketersediaan stok, dan kanal kontak sales.
-- Halaman Tentang Kami terpisah dengan profil perusahaan, wilayah layanan, dan alur kerja pasokan.
-- Halaman produk Telur Ayam Negeri Grade A dengan ringkasan spesifikasi dan formulir permintaan pasokan.
-- Formulir produk menyusun permintaan ke WhatsApp; pesanan belum tersimpan atau terkonfirmasi sampai sales menindaklanjuti.
-- Pesan WhatsApp disusun dari informasi yang tampil pada website.
-- Portal admin untuk memperbarui harga, status stok, konten Beranda, Produk, Tentang Kami, dan foto utama tiap halaman.
-- API publik untuk membaca pengaturan website dan endpoint admin yang memerlukan login serta token.
-- PostgreSQL menyimpan harga, status stok, konten, dan maksimal tiga foto situs. Admin memilih foto dari perangkat; browser mengecilkan foto ke WebP sebelum mengirimkannya ke database.
-- Docker Compose menjalankan backend dan menghubungkannya ke PostgreSQL melalui jaringan Docker privat.
-
-## Cara kerja
-
-```mermaid
-flowchart LR
-  Browser[Pengunjung dan admin] --> Web[Express: halaman dan API]
-  Web --> Frontend[Frontend HTML, CSS, JavaScript]
-  Web --> Database[(PostgreSQL)]
-  Admin[Admin login] --> Web
-```
-
-Express menyajikan file pada `frontend/` dan API di `/api`. Halaman publik membaca informasi dan konten yang dapat diubah admin dari API. Perubahan teks, harga, stok, dan gambar melewati endpoint admin terautentikasi lalu disimpan di PostgreSQL. Gambar tidak memakai layanan bucket terpisah; ukuran database dan backup bertambah saat foto diganti.
+- Beranda dengan informasi pasokan, harga, layanan, dan kanal kontak sales.
+- Halaman Produk yang menjelaskan Grade A sebagai kategori produk yang ditawarkan, bukan klaim sertifikasi.
+- Formulir permintaan produk yang memvalidasi data lalu menyusun pesan WhatsApp. Pengiriman formulir tidak membuat atau mengonfirmasi pesanan.
+- Halaman Tentang Kami untuk menjelaskan profil Arkarsa sebagai distributor B2B.
+- Admin untuk mengubah harga, status stok, teks halaman, foto, dan template pesan WhatsApp.
+- Penyimpanan konten dan maksimal tiga foto di PostgreSQL. Foto diproses di browser sebelum diunggah; slot foto yang kosong menggunakan gambar fallback.
+- Tampilan responsif dan gerakan antarmuka yang menghormati pengaturan `prefers-reduced-motion`.
 
 ## Teknologi
 
 | Bagian | Teknologi |
 | --- | --- |
 | Frontend | HTML, CSS, JavaScript |
-| Backend/API | Node.js, Express |
+| Backend dan API | Node.js 22, Express |
 | Database | PostgreSQL |
-| Login admin | bcrypt dan JSON Web Token |
-| Container lokal | Docker, Docker Compose |
-| Hosting demo | Vercel Functions atau Render Web Service |
+| Autentikasi admin | bcrypt, JSON Web Token |
+| Container | Docker, Docker Compose |
+| Hosting | Render atau Vercel Functions |
 
-## Struktur proyek
+Express menyajikan halaman dari `frontend/` dan API di `/api`. Perubahan konten, harga, stok, dan foto melalui endpoint admin terautentikasi. Foto disimpan di database, bukan pada layanan object storage terpisah.
+
+## Struktur repository
 
 ```text
-Arkarsa-Nusantara-Group/
-|-- frontend/             # Homepage, halaman produk, Tentang Kami, portal admin, dan aset
-|-- backend/              # Express API, koneksi database, dan Dockerfile
-|-- package.json          # Dependency dan perintah proyek untuk lokal, Docker, dan Vercel
-|-- package-lock.json     # Lockfile dependency proyek
-|-- docs/SETUP.md         # Panduan konfigurasi lokal, Docker, Render, dan Vercel
-|-- compose.yaml          # Service backend pada jaringan Docker privat
-|-- render.yaml           # Konfigurasi Render Web Service
-|-- vercel.json           # Konfigurasi fungsi, bundling halaman, dan header keamanan
-|-- server.js             # Entry point Express untuk Vercel
-|-- scripts/              # Persiapan aset statis saat build Vercel
-|-- .gitignore            # Mengecualikan secret dan file hasil build
-|-- .dockerignore         # Mencegah secret dan dependency lokal masuk image
-`-- README.md             # Ringkasan proyek
+.
+├── backend/              # Express, koneksi dan migrasi database, contoh environment
+├── frontend/             # Halaman publik, admin, aset, konten, dan skrip frontend
+├── scripts/              # Pemeriksaan konten, CSP, smoke test, dan build Vercel
+├── docs/SETUP.md         # Panduan lokal, Docker, Render, dan Vercel
+├── .github/workflows/    # Pemeriksaan CI
+├── compose.yaml          # Backend pada jaringan PostgreSQL Docker
+├── render.yaml           # Konfigurasi Render
+├── vercel.json           # Build dan konfigurasi Vercel
+├── server.js             # Entry point Vercel Functions
+├── package.json          # Perintah dan dependency proyek
+└── README.md
 ```
 
-## Menjalankan proyek
+Folder `public/` dibuat oleh build Vercel dan tidak disimpan di Git. Halaman admin tetap disajikan oleh Express melalui `ADMIN_PATH`, bukan sebagai file statis publik.
 
-Panduan konfigurasi environment, menjalankan backend, Docker, serta demo Render dan Vercel tersedia di [docs/SETUP.md](docs/SETUP.md).
+## Menjalankan secara lokal
 
-Untuk alur Docker pada mesin yang sudah memiliki PostgreSQL di jaringan `arkarsa-db-private`:
+Prasyarat: Node.js 22 dan PostgreSQL yang dapat dijangkau dari komputer host.
 
-```powershell
-docker start arkarsa-postgres-private
-docker compose up --build -d
-```
+1. Salin `backend/.env.example` menjadi `backend/.env`.
+2. Atur `DATABASE_URL`, `JWT_SECRET`, `ADMIN_USERNAME`, dan `ADMIN_PASSWORD` untuk lingkungan lokal. Jangan gunakan secret lokal di production.
+3. Jalankan:
 
-Homepage lokal tersedia di `http://localhost:5001/`. Rincian prasyarat database dan konfigurasi hosting ada di panduan setup.
+   ```powershell
+   npm ci
+   npm start
+   ```
 
-## Status deploy
+4. Buka `http://localhost:5000/`. Halaman produk ada di `/produk`, Tentang Kami di `/tentang-kami`, dan admin biasanya di `/admin.html` kecuali `ADMIN_PATH` diatur.
 
-Konfigurasi build untuk pengembangan lokal, Docker, Render, dan Vercel Functions tersedia. GitHub Actions memeriksa syntax JavaScript, skema konten admin, build Vercel, rute dasar, dan header keamanan. Untuk go-live produksi tetap diperlukan PostgreSQL persisten, secret production khusus, backup dan pemulihan yang sudah diuji, serta monitoring. Container PostgreSQL lokal di jaringan Docker privat tidak dapat digunakan langsung oleh Render maupun Vercel.
+Saat server lokal mulai, skema database disiapkan dan akun admin diselaraskan dari environment. Database baru menggunakan harga awal `0`; atur harga melalui admin sebelum situs digunakan.
 
-Jangan commit `backend/.env`, password, token, atau connection string database. Gunakan `backend/.env.example` sebagai contoh konfigurasi.
+Untuk konfigurasi Docker, Render, Vercel, variabel environment, dan migrasi database, ikuti [panduan setup](docs/SETUP.md).
+
+## Perintah proyek
+
+| Perintah | Kegunaan |
+| --- | --- |
+| `npm start` | Menjalankan backend lokal |
+| `npm run check:content` | Memvalidasi skema dan field konten admin |
+| `npm run sync:content` | Menyelaraskan konten default ke HTML fallback |
+| `node scripts/smoke-test-pages.js` | Menguji rute, header keamanan, dan alur media |
+| `npm run build:vercel` | Menyalin aset publik ke `public/` untuk deployment Vercel |
+| `npm run db:prepare` | Menyiapkan skema dan akun admin, lihat panduan setup |
+
+## Catatan deployment
+
+GitHub Actions menjalankan pemeriksaan syntax, CSP, konten, build Vercel, dan smoke test. Sebelum go-live, siapkan PostgreSQL persisten, secret khusus production, backup beserta uji pemulihan, serta monitoring. PostgreSQL lokal pada jaringan Docker privat tidak dapat diakses langsung oleh Render atau Vercel.
+
+Jangan commit file `.env`, kredensial, token, atau connection string. Gunakan `backend/.env.example` sebagai template dan simpan secret hosting pada pengaturan environment platform.

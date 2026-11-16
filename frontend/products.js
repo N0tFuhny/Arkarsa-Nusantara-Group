@@ -14,8 +14,18 @@ const productState = {
   pricePerKg: 0,
   pricePerCrate: 0,
   stockReady: false,
-  areaServed: 'Jabodetabek'
+  areaServed: 'Jabodetabek',
+  requestTemplate: ''
 };
+
+function isValidRequestTemplate(template) {
+  const allowedTokens = new Set([
+    'name', 'business', 'quantity', 'unit', 'location', 'schedule', 'notes', 'price'
+  ]);
+  const tokens = [...template.matchAll(/\{([^}]+)\}/g)].map(([, token]) => token);
+  return ['name', 'business', 'quantity', 'unit', 'location'].every((token) => tokens.includes(token)) &&
+    tokens.every((token) => allowedTokens.has(token));
+}
 
 function updateRequestPreview() {
   const quantity = Number(quantityInput.value);
@@ -73,6 +83,9 @@ async function loadProductSettings() {
     !data.content ||
     !data.content.contact ||
     !/^\d{8,15}$/.test(data.content.contact.whatsappNumber) ||
+    !data.content.products ||
+    typeof data.content.products.requestWhatsappTemplate !== 'string' ||
+    !isValidRequestTemplate(data.content.products.requestWhatsappTemplate) ||
     !Number.isSafeInteger(Number(data.price_per_kg)) ||
     !Number.isSafeInteger(Number(data.price_per_crate)) ||
     typeof data.is_stock_ready !== 'boolean'
@@ -85,6 +98,7 @@ async function loadProductSettings() {
   productState.pricePerCrate = Number(data.price_per_crate);
   productState.stockReady = data.is_stock_ready;
   productState.areaServed = data.content.seo?.areaServed || 'Jabodetabek';
+  productState.requestTemplate = data.content.products.requestWhatsappTemplate;
   document.querySelectorAll('[data-content]').forEach((element) => {
     const value = element.dataset.content.split('.').reduce((item, key) => item && item[key], data.content);
     if (typeof value !== 'string') return;
@@ -104,9 +118,9 @@ async function loadProductSettings() {
     : 'Mohon konfirmasi harga terbaru';
   document.getElementById('product-region').textContent = productState.areaServed;
   const productImage = document.getElementById('product-main-image');
-  const uploadedProductImage = new Image();
-  uploadedProductImage.onload = () => { productImage.src = uploadedProductImage.src; };
-  uploadedProductImage.src = `/api/media/product-main?v=${Date.now()}`;
+  loadSiteImage(productImage, 'product-main').catch((error) => {
+    console.warn('Gagal memuat gambar produk:', error);
+  });
   document.getElementById('product-utility-status').textContent = productState.stockReady
     ? `Pasokan tersedia untuk dijadwalkan di ${productState.areaServed}`
     : `Tanyakan ketersediaan untuk wilayah ${productState.areaServed}`;
@@ -140,24 +154,24 @@ productForm.addEventListener('submit', (event) => {
   const priceText = unitPrice > 0
     ? `${priceFormatter.format(unitPrice)} / ${unit === 'peti' ? 'peti 15 kg' : 'kg'}`
     : 'Mohon informasikan harga terbaru';
-  const optionalLines = [
-    ['Rencana jadwal', formData.get('deliverySchedule')],
-    ['Catatan', formData.get('notes')]
-  ].filter(([, value]) => String(value || '').trim());
-
-  const message = [
-    'Halo Tim Arkarsa Nusantara Group, saya ingin meminta penawaran pasokan.',
-    '',
-    'Produk: Telur Ayam Negeri Grade A',
-    `Harga referensi: ${priceText}`,
-    `Nama kontak: ${String(formData.get('buyerName')).trim()}`,
-    `Nama usaha: ${String(formData.get('businessName')).trim()}`,
-    `Jumlah kebutuhan: ${quantity.toLocaleString('id-ID')} ${unit === 'peti' ? 'peti (15 kg/peti)' : 'kg'}`,
-    `Lokasi pengiriman: ${String(formData.get('deliveryLocation')).trim()}`,
-    ...optionalLines.map(([label, value]) => `${label}: ${String(value).trim()}`),
-    '',
-    'Mohon konfirmasi harga akhir, ketersediaan stok, minimum pemesanan, biaya, dan jadwal pengiriman. Terima kasih.'
-  ].join('\n');
+  const messageValues = {
+    name: String(formData.get('buyerName')).trim(),
+    business: String(formData.get('businessName')).trim(),
+    quantity: quantity.toLocaleString('id-ID'),
+    unit: unit === 'peti' ? 'peti 15 kg' : 'kg',
+    location: String(formData.get('deliveryLocation')).trim(),
+    schedule: String(formData.get('deliverySchedule')).trim() || 'Tidak dicantumkan',
+    notes: String(formData.get('notes')).trim() || 'Tidak ada',
+    price: priceText
+  };
+  const message = productState.requestTemplate.replace(
+    /\{(name|business|quantity|unit|location|schedule|notes|price)\}/g,
+    (placeholder, key) => messageValues[key]
+  );
+  if (/\{[^}]+\}/.test(message)) {
+    showRequestError('Template WhatsApp memiliki placeholder yang belum didukung. Hubungi admin situs.');
+    return;
+  }
 
   const whatsappUrl = `https://wa.me/${productState.whatsappNumber}?text=${encodeURIComponent(message)}`;
   const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');

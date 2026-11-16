@@ -30,24 +30,37 @@ function applyContent(content, formattedPrice) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  const heroImage = new Image();
-  heroImage.onload = () => {
-    const photo = document.querySelector('.operations-photo');
-    photo.style.backgroundImage = `linear-gradient(0deg, rgb(20 43 36 / 15%), transparent 55%), url("${heroImage.src}")`;
-  };
-  heroImage.src = `/api/media/home-hero?v=${Date.now()}`;
+  const heroPhoto = document.getElementById('home-hero-image');
+  loadSiteImage(heroPhoto, 'home-hero').catch((error) => {
+    console.warn('Gagal memuat gambar utama situs:', error);
+  });
 
   const menuToggle = document.querySelector('.menu-toggle');
   const navigation = document.getElementById('primary-navigation');
+  const menuLabel = menuToggle.querySelector('.sr-only');
   menuToggle.addEventListener('click', () => {
     const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
     menuToggle.setAttribute('aria-expanded', String(!isOpen));
     navigation.classList.toggle('is-open', !isOpen);
+    menuLabel.textContent = isOpen ? 'Buka menu' : 'Tutup menu';
   });
   navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
     menuToggle.setAttribute('aria-expanded', 'false');
     navigation.classList.remove('is-open');
+    menuLabel.textContent = 'Buka menu';
   }));
+
+  const gradeDialog = document.getElementById('grade-guide-dialog');
+  const gradeDialogButton = document.querySelector('[aria-controls="grade-guide-dialog"]');
+  gradeDialogButton.addEventListener('click', () => gradeDialog.showModal());
+  gradeDialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    gradeDialog.close();
+  });
+  gradeDialog.addEventListener('click', (event) => {
+    if (event.target === gradeDialog) gradeDialog.close();
+  });
 
   const date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
   document.getElementById('operations-date').textContent = date.toUpperCase();

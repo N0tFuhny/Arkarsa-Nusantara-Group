@@ -183,7 +183,10 @@ function renderContentFields(config, content) {
     label.append(caption, control);
     fields.append(label);
 
-    if (field.path.startsWith('contact.whatsappMessages.')) {
+    if (
+      field.path.startsWith('contact.whatsappMessages.') ||
+      field.path === 'products.requestWhatsappTemplate'
+    ) {
       const preview = document.createElement('p');
       preview.className = 'message-preview';
       preview.setAttribute('aria-live', 'polite');
@@ -231,18 +234,30 @@ function updateMessagePreviews() {
   const pricePerKg = Number(pricePerKgInput.value);
   const validPrice = Number.isSafeInteger(pricePerKg) && pricePerKg > 0 &&
     Number.isSafeInteger(pricePerKg * KILOGRAMS_PER_CRATE);
-  const formattedPrice = validPrice ? formatRupiah(pricePerKg) : '—';
+  const formattedPrice = validPrice ? formatRupiah(pricePerKg) : 'Belum diatur';
   const formattedCratePrice = validPrice
     ? formatRupiah(pricePerKg * KILOGRAMS_PER_CRATE)
-    : '—';
+    : 'Belum diatur';
+  const previewValues = {
+    price: formattedPrice,
+    cratePrice: formattedCratePrice,
+    name: 'Nama kontak',
+    business: 'Nama usaha',
+    quantity: '120',
+    unit: 'kg',
+    location: 'Bekasi',
+    schedule: 'Minggu depan',
+    notes: 'Kebutuhan rutin'
+  };
 
   document.querySelectorAll('[data-message-preview]').forEach((preview) => {
     const templateField = [...document.querySelectorAll('[data-content-path]')]
       .find((field) => field.dataset.contentPath === preview.dataset.messagePreview);
     const template = templateField ? templateField.value : '';
-    preview.textContent = `Pratinjau WhatsApp: ${template
-      .replaceAll('{price}', formattedPrice)
-      .replaceAll('{cratePrice}', formattedCratePrice)}`;
+    preview.textContent = `Pratinjau WhatsApp: ${template.replace(
+      /\{(price|cratePrice|name|business|quantity|unit|location|schedule|notes)\}/g,
+      (placeholder, key) => previewValues[key]
+    )}`;
   });
 }
 
@@ -422,6 +437,21 @@ updateForm.addEventListener('submit', async (event) => {
     });
     if (!/^\d{8,15}$/.test(content.contact.whatsappNumber)) {
       showMessage(updateMessage, 'Nomor WhatsApp harus berisi 8–15 digit dengan format internasional.', true);
+      return;
+    }
+    const requestTemplate = content.products.requestWhatsappTemplate;
+    const templateTokens = [...requestTemplate.matchAll(/\{([^}]+)\}/g)].map(([, token]) => token);
+    const requiredTemplateTokens = ['name', 'business', 'quantity', 'unit', 'location'];
+    const missingTemplateTokens = requiredTemplateTokens.filter((token) => !templateTokens.includes(token));
+    const unsupportedTemplateTokens = templateTokens.filter((token) =>
+      !['name', 'business', 'quantity', 'unit', 'location', 'schedule', 'notes', 'price'].includes(token)
+    );
+    if (missingTemplateTokens.length || unsupportedTemplateTokens.length) {
+      showMessage(
+        updateMessage,
+        'Template formulir produk wajib memuat {name}, {business}, {quantity}, {unit}, dan {location}, serta hanya boleh memakai placeholder yang tercantum di label.',
+        true
+      );
       return;
     }
 

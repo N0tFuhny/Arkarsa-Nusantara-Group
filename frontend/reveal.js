@@ -7,6 +7,7 @@
       '.operations-card',
       '.hero-bottom',
       '.proof-grid > *',
+      '.grade-guide-layout > *',
       '.section-heading > *',
       '.capability-card',
       '.sector-card',

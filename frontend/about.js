@@ -41,9 +41,9 @@ async function loadAboutContact() {
   link.target = '_blank';
 
   const profileImage = document.getElementById('about-profile-image');
-  const uploadedProfileImage = new Image();
-  uploadedProfileImage.onload = () => { profileImage.src = uploadedProfileImage.src; };
-  uploadedProfileImage.src = `/api/media/about-profile?v=${Date.now()}`;
+  loadSiteImage(profileImage, 'about-profile').catch((error) => {
+    console.warn('Gagal memuat gambar profil:', error);
+  });
 }
 
 loadAboutContact().catch((error) => {

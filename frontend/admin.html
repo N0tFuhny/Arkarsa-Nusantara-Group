@@ -9,7 +9,7 @@
   <link rel="icon" href="/arkarsa_nusantara_group_logo.jpeg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/admin.css" />
 </head>
 <body class="admin-page">
@@ -57,10 +57,10 @@
         <div class="dashboard-heading">
           <p class="eyebrow"><span class="eyebrow-mark"></span> PENGELOLAAN SITUS</p>
           <h1 id="dashboard-title">Informasi operasional</h1>
-          <p>Atur informasi produk dan perusahaan yang dilihat calon mitra.</p>
+          <p>Kelola foto produk, deskripsi Grade A, dan pesan WhatsApp yang disiapkan otomatis.</p>
         </div>
         <div class="toolbar-actions">
-          <span class="connection-status"><i aria-hidden="true"></i> Server terhubung</span>
+          <span class="connection-status">PANEL ADMIN</span>
           <a class="button button-outline" href="/" target="_blank" rel="noopener">Lihat situs <span aria-hidden="true">↗</span></a>
           <button id="btn-logout" class="button button-secondary" type="button">Keluar</button>
         </div>
@@ -96,10 +96,18 @@
 
         <section class="settings-section media-section" aria-labelledby="media-title">
           <div class="section-heading">
-            <div><p class="eyebrow"><span class="eyebrow-mark"></span> GAMBAR SITUS</p><h2 id="media-title">Foto utama</h2></div>
-            <p>Pilih foto dari perangkat. Setiap foto berukuran maksimal 3 MB dan disimpan di database.</p>
+            <div><p class="eyebrow"><span class="eyebrow-mark"></span> GAMBAR SITUS</p><h2 id="media-title">Foto produk &amp; situs</h2></div>
+            <p>Pilih foto produk, beranda, atau profil. Gambar diperkecil otomatis dan maksimal 3 MB setelah diproses.</p>
           </div>
           <div class="media-grid">
+            <article class="media-card" data-media-card="product-main">
+              <img class="media-preview" alt="Pratinjau foto produk" hidden />
+              <div class="media-placeholder" aria-hidden="true">PRODUK</div>
+              <div class="media-card-copy"><h3>Produk Grade A</h3><p>Foto pada halaman produk Telur Ayam Negeri Grade A.</p></div>
+              <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="product-main" /></label>
+              <button class="button button-secondary media-remove" type="button" data-media-remove="product-main" hidden>Hapus foto</button>
+              <p class="media-message" data-media-message="product-main" role="status" aria-live="polite"></p>
+            </article>
             <article class="media-card" data-media-card="home-hero">
               <img class="media-preview" alt="Pratinjau foto beranda" hidden />
               <div class="media-placeholder" aria-hidden="true">BERANDA</div>
@@ -107,14 +115,6 @@
               <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="home-hero" /></label>
               <button class="button button-secondary media-remove" type="button" data-media-remove="home-hero" hidden>Hapus foto</button>
               <p class="media-message" data-media-message="home-hero" role="status" aria-live="polite"></p>
-            </article>
-            <article class="media-card" data-media-card="product-main">
-              <img class="media-preview" alt="Pratinjau foto produk" hidden />
-              <div class="media-placeholder" aria-hidden="true">PRODUK</div>
-              <div class="media-card-copy"><h3>Produk</h3><p>Foto pada halaman Telur Ayam Negeri Grade A.</p></div>
-              <label class="button button-outline media-select">Pilih gambar<input type="file" accept="image/jpeg,image/png,image/webp" data-media-input="product-main" /></label>
-              <button class="button button-secondary media-remove" type="button" data-media-remove="product-main" hidden>Hapus foto</button>
-              <p class="media-message" data-media-message="product-main" role="status" aria-live="polite"></p>
             </article>
             <article class="media-card" data-media-card="about-profile">
               <img class="media-preview" alt="Pratinjau foto Tentang Kami" hidden />
@@ -128,7 +128,7 @@
           <p class="media-storage-note">Foto tersimpan di PostgreSQL dan tetap tersedia setelah deploy. Foto menambah ukuran database serta backup.</p>
         </section>
 
-        <div class="content-editor-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> ISI HALAMAN</p><h2>Teks untuk calon mitra</h2></div><p>Pilih halaman dan bagian yang ingin Anda ubah.</p></div>
+        <div class="content-editor-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> ISI HALAMAN</p><h2>Teks untuk calon mitra</h2></div><p>Deskripsi Grade A ada di Produk &amp; Grade A. Pesan otomatis dan pratinjaunya ada di Pesan untuk sales.</p></div>
         <div class="content-editor-layout">
           <aside class="editor-sidebar" aria-label="Navigasi konten situs">
             <p class="editor-sidebar-label">BAGIAN HALAMAN</p>
