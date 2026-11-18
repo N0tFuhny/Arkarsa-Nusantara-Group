@@ -453,7 +453,7 @@ app.delete('/api/admin/media/:key', (req, res, next) => authenticateToken(req, r
 app.get('/api/settings', async (req, res) => {
   try {
     const result = await runQuery(
-      'SELECT price_per_kg, price_per_crate, is_stock_ready, content FROM site_settings ORDER BY id DESC LIMIT 1'
+      'SELECT price_per_kg, price_per_crate, is_stock_ready, content, updated_at FROM site_settings ORDER BY id DESC LIMIT 1'
     );
     if (result.rows.length === 0) {
       return res.status(404).json({ success: false, message: 'Data setting tidak ditemukan' });

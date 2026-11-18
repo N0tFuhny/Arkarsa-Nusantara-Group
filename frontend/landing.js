@@ -10,6 +10,16 @@ function formatRupiah(value) {
   }).format(value);
 }
 
+function formatUpdateDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  }).format(date).toUpperCase();
+}
+
 function applyContent(content, formattedPrice) {
   const updates = [...document.querySelectorAll('[data-content]')].map((element) => {
     const value = getContentValue(content, element.dataset.content);
@@ -50,6 +60,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     menuLabel.textContent = 'Buka menu';
   }));
 
+  setupSectorTabs();
+
+  const operationsContent = document.querySelector('.operations-content');
+  operationsContent.setAttribute('aria-busy', 'true');
+  document.getElementById('price-update-date').textContent = 'MEMUAT HARGA TERKINI';
+  document.getElementById('price-kg').textContent = 'Memuat harga...';
+  document.getElementById('price-crate').textContent = 'Memuat harga peti...';
+  document.getElementById('utility-stock').textContent = 'Memuat ketersediaan stok...';
+
   const gradeDialog = document.getElementById('grade-guide-dialog');
   const gradeDialogButton = document.querySelector('[aria-controls="grade-guide-dialog"]');
   gradeDialogButton.addEventListener('click', () => gradeDialog.showModal());
@@ -61,10 +80,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   gradeDialog.addEventListener('click', (event) => {
     if (event.target === gradeDialog) gradeDialog.close();
   });
-
-  const date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-  document.getElementById('operations-date').textContent = date.toUpperCase();
-  document.getElementById('price-update-date').textContent = 'KONFIRMASI HARGA HARI INI';
 
   try {
     const response = await fetch('/api/settings');
@@ -106,9 +121,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       .closest('.price-amount')
       .classList.add('is-settled');
 
+    const updatedAt = formatUpdateDate(data.updated_at);
+    if (updatedAt) {
+      document.getElementById('operations-date').textContent = updatedAt;
+      document.getElementById('price-update-date').textContent = `DIPERBARUI ${updatedAt}`;
+    } else {
+      console.warn('Waktu pembaruan harga tidak tersedia; tanggal tidak ditampilkan.');
+    }
+
     document.getElementById('utility-stock').textContent = data.is_stock_ready
       ? content.navigation.utilityStockReady
       : content.navigation.utilityStockCheck;
+    document.querySelector('.status-light').classList.toggle('status-light-unavailable', !data.is_stock_ready);
 
     const stockBadge = document.getElementById('stock-badge');
     const stockDot = stockBadge.querySelector('.pulse-dot, .pulse-dot-amber');
@@ -129,7 +153,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       const message = messageTemplate
         .replaceAll('{price}', formattedPrice)
         .replaceAll('{cratePrice}', formatRupiah(pricePerCrate));
-      link.href = `https://wa.me/${content.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      const messageWithLivePrice = /\{(?:price|cratePrice)\}/.test(messageTemplate)
+        ? message
+        : `${message.trim()}\nHarga referensi: ${formattedPrice}/kg (${formatRupiah(pricePerCrate)} / ${content.hero.crateUnit}).`;
+      link.href = `https://wa.me/${content.contact.whatsappNumber}?text=${encodeURIComponent(messageWithLivePrice)}`;
     });
 
     const schemaElement = document.getElementById('business-schema');
@@ -147,14 +174,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('.brand-link img, .footer-inner img').forEach((logo) => {
       logo.alt = `${businessSchema.name} Logo`;
     });
+    operationsContent.setAttribute('aria-busy', 'false');
   } catch (error) {
+    operationsContent.setAttribute('aria-busy', 'false');
     const status = document.getElementById('stock-badge');
     status.classList.add('stock-status-unavailable');
     document.getElementById('stock-label').textContent = 'KONFIRMASI STOK KE TIM SALES';
+    document.getElementById('utility-stock').textContent = 'Tanyakan ketersediaan kepada tim sales';
+    document.querySelector('.status-light').classList.add('status-light-unavailable');
     status.querySelector('.pulse-dot')?.classList.remove('pulse-dot');
     document.getElementById('price-kg').textContent = 'Hubungi sales';
     document.getElementById('price-crate').textContent = 'Harga dan ketersediaan dikonfirmasi sebelum pemesanan';
     document.getElementById('advantage-price').textContent = 'Hubungi sales';
+    document.getElementById('price-update-date').textContent = 'HUBUNGI SALES UNTUK KONFIRMASI HARGA';
 
     const fallbackNumber = readFallbackWhatsappNumber();
     if (fallbackNumber) {
@@ -168,6 +200,56 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.warn('API tidak tersedia atau konten tidak valid; menampilkan informasi konfirmasi sales:', error);
   }
 });
+
+function setupSectorTabs() {
+  const tabList = document.querySelector('.sector-tabs');
+  const tabs = [...tabList.querySelectorAll('[data-sector-tab]')];
+  const panels = [...document.querySelectorAll('.sector-card')];
+  if (!tabs.length || tabs.length !== panels.length) {
+    throw new Error('Tab jenis usaha tidak sesuai dengan panelnya.');
+  }
+
+  const sectorGrid = document.querySelector('.sector-grid');
+  sectorGrid.classList.add('is-tabbed');
+
+  function activateTab(index, moveFocus) {
+    tabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[tabIndex].hidden = !selected;
+    });
+    if (moveFocus) tabs[index].focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    tab.id = `sector-tab-${index + 1}`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', `sector-panel-${index + 1}`);
+    panel.id = `sector-panel-${index + 1}`;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener('click', () => activateTab(index, false));
+  });
+
+  tabList.addEventListener('keydown', (event) => {
+    const currentIndex = tabs.indexOf(document.activeElement);
+    if (currentIndex < 0) return;
+    let nextIndex;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (currentIndex + tabs.length - 1) % tabs.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    activateTab(nextIndex, true);
+  });
+
+  activateTab(0, false);
+  tabList.hidden = false;
+}
 
 function readFallbackWhatsappNumber() {
   const schemaElement = document.getElementById('business-schema');
