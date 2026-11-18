@@ -315,6 +315,10 @@ async function loadMediaLibrary() {
   });
 }
 
+const MAX_IMAGE_WIDTH = 2400;
+const MAX_IMAGE_HEIGHT = 1800;
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
+
 async function prepareImage(file) {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
     throw new Error('Pilih file JPEG, PNG, atau WebP.');
@@ -323,7 +327,7 @@ async function prepareImage(file) {
     throw new Error('File awal maksimal 12 MB sebelum diperkecil.');
   }
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1800 / bitmap.width, 1600 / bitmap.height);
+  const scale = Math.min(1, MAX_IMAGE_WIDTH / bitmap.width, MAX_IMAGE_HEIGHT / bitmap.height);
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
@@ -334,10 +338,12 @@ async function prepareImage(file) {
   }
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82));
-  if (!blob) throw new Error('Gambar gagal diproses. Coba file lain.');
-  if (blob.size > 3 * 1024 * 1024) throw new Error('Hasil gambar masih lebih dari 3 MB.');
-  return blob;
+  for (const quality of [0.82, 0.76, 0.7]) {
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/webp', quality));
+    if (!blob) throw new Error('Gambar gagal diproses. Coba file lain.');
+    if (blob.size <= MAX_IMAGE_BYTES) return blob;
+  }
+  throw new Error('Hasil gambar masih lebih dari 3 MB. Gunakan foto lain atau kurangi dimensinya.');
 }
 
 document.querySelectorAll('[data-media-input]').forEach((input) => {

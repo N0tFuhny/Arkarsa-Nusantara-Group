@@ -49,6 +49,19 @@ const server = app.listen(0, '127.0.0.1', async () => {
       assert.match(response.headers.get('content-security-policy') || '', /default-src 'self'/);
     }
 
+    for (const asset of [
+      '/Artifacts/arkarsa_nusantara_group_logo.jpeg',
+      '/Artifacts/image_1.jpg',
+      '/Artifacts/image_2.jpg',
+      '/Artifacts/image_3.jpg',
+      '/Artifacts/image_4.jpg'
+    ]) {
+      const response = await fetch(`${baseUrl}${asset}`);
+      assert.equal(response.status, 200, `${asset} should return HTTP 200`);
+      assert.match(response.headers.get('content-type') || '', /^image\/jpeg/);
+      assert.ok(Number(response.headers.get('content-length')) > 0, `${asset} should not be empty`);
+    }
+
     const adminResponse = await fetch(`${baseUrl}${process.env.ADMIN_PATH}`);
     assert.equal(adminResponse.status, 200, 'configured admin route should return HTTP 200');
     assert.equal(adminResponse.headers.get('cache-control'), 'no-store');

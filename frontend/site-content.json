@@ -57,7 +57,7 @@
       "descriptionEnd": ". Sampaikan jumlah dan lokasi usaha Anda. Tim kami akan membantu mengecek harga, ketersediaan, dan jadwal pengiriman.",
       "operationsLabel": "INFORMASI PASOKAN",
       "operationsUpdateLabel": "PEMBARUAN PASOKAN",
-      "photoAlt": "Telur ayam negeri untuk kebutuhan usaha.",
+      "photoAlt": "Tumpukan tray telur ayam untuk pasokan usaha.",
       "priceLabel": "HARGA TERKINI",
       "priceUnit": "/ kg",
       "crateUnit": "Peti 15 kg",
@@ -263,7 +263,7 @@
       "contactTitle": "Sedang mencari pasokan telur untuk usaha?",
       "contactDescription": "Kirim jumlah kebutuhan dan alamat tujuan. Tim sales akan membantu mengecek harga, stok, dan jadwal pengiriman.",
       "photoCaption": "PASOKAN TELUR UNTUK USAHA",
-      "photoAlt": "Pasokan telur ayam untuk usaha"
+      "photoAlt": "Telur ayam dalam genggaman dengan latar kandang ayam."
     }
   },
   "fields": [

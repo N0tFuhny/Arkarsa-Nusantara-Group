@@ -655,7 +655,12 @@ const publicFiles = {
   '/site-media.js': 'site-media.js',
   '/reveal.js': 'reveal.js',
   '/site-content.json': 'site-content.json',
-  '/arkarsa_nusantara_group_logo.jpeg': 'arkarsa_nusantara_group_logo.jpeg'
+  '/Artifacts/arkarsa_nusantara_group_logo.jpeg': 'Artifacts/arkarsa_nusantara_group_logo.jpeg',
+  '/Artifacts/image_1.jpg': 'Artifacts/image_1.jpg',
+  '/Artifacts/image_2.jpg': 'Artifacts/image_2.jpg',
+  '/Artifacts/image_3.jpg': 'Artifacts/image_3.jpg',
+  '/Artifacts/image_4.jpg': 'Artifacts/image_4.jpg',
+  '/arkarsa_nusantara_group_logo.jpeg': 'Artifacts/arkarsa_nusantara_group_logo.jpeg'
 };
 
 app.get(Object.keys(publicFiles), (req, res, next) => {
