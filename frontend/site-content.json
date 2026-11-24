@@ -34,7 +34,7 @@
       "headerButton": "Hubungi Sales",
       "heroButton": "Minta Penawaran",
       "quoteButton": "Minta Penawaran Harga",
-      "mobileButton": "Tanya Pasokan via WhatsApp",
+      "mobileButton": "Minta Penawaran via WhatsApp",
       "whatsappMessages": {
         "header": "Halo Tim Arkarsa Nusantara Group, saya ingin mendiskusikan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan pilihan jadwal pengiriman. Terima kasih.",
         "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
