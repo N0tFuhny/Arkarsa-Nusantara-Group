@@ -20,10 +20,10 @@ const productState = {
 
 function isValidRequestTemplate(template) {
   const allowedTokens = new Set([
-    'name', 'business', 'quantity', 'unit', 'location', 'schedule', 'notes', 'price'
+    'name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location', 'frequency', 'schedule', 'notes', 'price'
   ]);
   const tokens = [...template.matchAll(/\{([^}]+)\}/g)].map(([, token]) => token);
-  return ['name', 'business', 'quantity', 'unit', 'location'].every((token) => tokens.includes(token)) &&
+  return ['name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location'].every((token) => tokens.includes(token)) &&
     tokens.every((token) => allowedTokens.has(token));
 }
 
@@ -41,9 +41,12 @@ function updateRequestPreview() {
   const requiredFields = [...productForm.querySelectorAll('[required]')];
   const completed = requiredFields.filter((field) => field.value.trim() && field.checkValidity()).length;
   const progress = document.getElementById('request-completion-progress');
+  progress.setAttribute('aria-valuemax', String(requiredFields.length));
   progress.setAttribute('aria-valuenow', String(completed));
   progress.setAttribute('aria-valuetext', `${completed} dari ${requiredFields.length} informasi wajib terisi`);
   progress.style.setProperty('--completion', `${(completed / requiredFields.length) * 100}%`);
+  document.querySelector('.request-form-step').textContent =
+    `${String(completed).padStart(2, '0')} / ${String(requiredFields.length).padStart(2, '0')}`;
   document.getElementById('request-completion-label').textContent =
     `${completed} dari ${requiredFields.length} terisi`;
 }
@@ -148,6 +151,12 @@ productForm.addEventListener('submit', (event) => {
   }
 
   const formData = new FormData(productForm);
+  const buyerWhatsapp = String(formData.get('buyerWhatsapp')).trim();
+  const whatsappDigits = buyerWhatsapp.replace(/\D/g, '');
+  if (!/^[0-9]{8,20}$/.test(buyerWhatsapp) || !/^\d{8,15}$/.test(whatsappDigits)) {
+    showRequestError('Nomor WhatsApp belum valid. Gunakan 8–15 digit angka, diawali 0 atau 62.');
+    return;
+  }
   const quantity = Number(formData.get('quantity'));
   const unit = formData.get('unit');
   const unitPrice = unit === 'peti' ? productState.pricePerCrate : productState.pricePerKg;
@@ -157,15 +166,18 @@ productForm.addEventListener('submit', (event) => {
   const messageValues = {
     name: String(formData.get('buyerName')).trim(),
     business: String(formData.get('businessName')).trim(),
+    category: String(formData.get('businessCategory')).trim(),
+    whatsapp: buyerWhatsapp,
     quantity: quantity.toLocaleString('id-ID'),
     unit: unit === 'peti' ? 'peti 15 kg' : 'kg',
     location: String(formData.get('deliveryLocation')).trim(),
+    frequency: String(formData.get('deliveryFrequency')).trim() || 'Tidak ditentukan',
     schedule: String(formData.get('deliverySchedule')).trim() || 'Tidak dicantumkan',
     notes: String(formData.get('notes')).trim() || 'Tidak ada',
     price: priceText
   };
   const message = productState.requestTemplate.replace(
-    /\{(name|business|quantity|unit|location|schedule|notes|price)\}/g,
+    /\{(name|business|category|whatsapp|quantity|unit|location|frequency|schedule|notes|price)\}/g,
     (placeholder, key) => messageValues[key]
   );
   if (/\{[^}]+\}/.test(message)) {

@@ -243,9 +243,12 @@ function updateMessagePreviews() {
     cratePrice: formattedCratePrice,
     name: 'Nama kontak',
     business: 'Nama usaha',
+    category: 'Kategori usaha',
+    whatsapp: '0812',
     quantity: '120',
     unit: 'kg',
     location: 'Bekasi',
+    frequency: 'Rutin mingguan',
     schedule: 'Minggu depan',
     notes: 'Kebutuhan rutin'
   };
@@ -255,7 +258,7 @@ function updateMessagePreviews() {
       .find((field) => field.dataset.contentPath === preview.dataset.messagePreview);
     const template = templateField ? templateField.value : '';
     preview.textContent = `Pratinjau WhatsApp: ${template.replace(
-      /\{(price|cratePrice|name|business|quantity|unit|location|schedule|notes)\}/g,
+      /\{(price|cratePrice|name|business|category|whatsapp|quantity|unit|location|frequency|schedule|notes)\}/g,
       (placeholder, key) => previewValues[key]
     )}`;
   });
@@ -447,15 +450,15 @@ updateForm.addEventListener('submit', async (event) => {
     }
     const requestTemplate = content.products.requestWhatsappTemplate;
     const templateTokens = [...requestTemplate.matchAll(/\{([^}]+)\}/g)].map(([, token]) => token);
-    const requiredTemplateTokens = ['name', 'business', 'quantity', 'unit', 'location'];
+    const requiredTemplateTokens = ['name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location'];
     const missingTemplateTokens = requiredTemplateTokens.filter((token) => !templateTokens.includes(token));
     const unsupportedTemplateTokens = templateTokens.filter((token) =>
-      !['name', 'business', 'quantity', 'unit', 'location', 'schedule', 'notes', 'price'].includes(token)
+      !['name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location', 'frequency', 'schedule', 'notes', 'price'].includes(token)
     );
     if (missingTemplateTokens.length || unsupportedTemplateTokens.length) {
       showMessage(
         updateMessage,
-        'Template formulir produk wajib memuat {name}, {business}, {quantity}, {unit}, dan {location}, serta hanya boleh memakai placeholder yang tercantum di label.',
+        'Template formulir produk wajib memuat {name}, {business}, {category}, {whatsapp}, {quantity}, {unit}, dan {location}, serta hanya boleh memakai placeholder yang tercantum di label.',
         true
       );
       return;

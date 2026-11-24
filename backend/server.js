@@ -54,6 +54,7 @@ const legacyHomepageCopy = [
   { path: 'delivery.minimumValue', value: '750 kg (50 ikat)' }
 ];
 const legacyDefaultCopy = [
+  ['products.requestWhatsappTemplate', 'Halo Tim Arkarsa Nusantara Group, saya ingin meminta penawaran pasokan.\nProduk: Telur Ayam Negeri Grade A\nNama kontak: {name}\nNama usaha: {business}\nJumlah kebutuhan: {quantity} {unit}\nLokasi pengiriman: {location}\nRencana jadwal: {schedule}\nCatatan: {notes}\nHarga referensi: {price}\nMohon konfirmasi harga akhir, ketersediaan, dan jadwal pengiriman. Terima kasih.'],
   ['seo.metaDescription', 'Pemasok telur ayam negeri untuk bakery, toko kue, grosir dan agen di Jabodetabek. Pasokan terjadwal, penawaran transparan, dan layanan B2B.'],
   ['seo.openGraphDescription', 'Pasokan telur untuk kebutuhan bisnis Anda. Diskusikan volume, harga, ketersediaan, dan jadwal pengiriman dengan tim sales.'],
   ['seo.businessDescription', 'Distributor dan pemasok telur ayam negeri untuk bakery, toko kue, grosir dan agen di area Jabodetabek.'],

@@ -1,17 +1,19 @@
 /* Shared editorial direction: warm stockroom paper, ink, and operational green. */
 :root {
-  --forest: #0F2C59;
-  --forest-2: #193D70;
-  --forest-3: #264B7A;
-  --amber: #F5A623;
-  --paper: #FAFAED;
-  --white: #FAFAED;
-  --ink: #17283F;
-  --line: #DCE2E9;
-  --editorial-paper: #FAFAED;
-  --editorial-ink: #0F2C59;
-  --editorial-rule: rgb(15 44 89 / 16%);
-  --font-display: Georgia, "Times New Roman", serif;
+  --forest: #244B38;
+  --forest-2: #315F49;
+  --forest-3: #3E7057;
+  --amber: #D9AC55;
+  --paper: #F7F4EB;
+  --white: #FFFFFF;
+  --ink: #252923;
+  --muted: #777C72;
+  --line: #DDE1D8;
+  --editorial-paper: #F7F4EB;
+  --editorial-ink: #244B38;
+  --editorial-rule: rgb(36 75 56 / 16%);
+  --font-body: "Plus Jakarta Sans", "DM Sans", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", Arial, sans-serif;
 
   /* Ink ramp: every muted step below clears WCAG AA on paper and on cream cards. */
   --ink-soft: #526681;
@@ -1032,5 +1034,84 @@ button:disabled,
   .hero-title {
     max-width: 820px;
     font-size: clamp(3.3rem, 5vw, 5rem);
+  }
+}
+
+/* Arkarsa operational docket: a specific, repeatable editorial marker for B2B supply flow. */
+.operational-docket {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 590px;
+  margin: 1.7rem 0 0;
+  border-top: 1px solid var(--editorial-rule);
+  border-bottom: 1px solid var(--editorial-rule);
+}
+.operational-docket span {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--ink-soft);
+  font-size: .68rem;
+  font-weight: 700;
+  border-right: 1px solid var(--editorial-rule);
+}
+.operational-docket span:not(:first-child) {
+  padding-left: 1rem;
+}
+.operational-docket span:last-child {
+  border-right: 0;
+}
+.operational-docket b {
+  color: var(--ink-accent);
+  font-family: var(--font-display);
+  font-size: .62rem;
+  font-weight: 700;
+}
+.hero-assurances {
+  display: none;
+}
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 768px) {
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1001px) {
+  .capability-card:nth-child(1) { grid-column: span 4; }
+  .capability-card:nth-child(2) { grid-column: span 3; }
+  .capability-card:nth-child(3) { grid-column: span 2; }
+  .capability-card:nth-child(4) { grid-column: span 3; }
+  .capability-card:nth-child(3) h3,
+  .capability-card:nth-child(3) p {
+    max-width: 190px;
+  }
+  .contact-panel {
+    min-height: 260px;
+  }
+  .insight-grid {
+    grid-template-columns: 1.2fr .8fr .8fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .operational-docket {
+    grid-template-columns: 1fr;
+  }
+  .operational-docket span {
+    min-height: 44px;
+    border-right: 0;
+    border-bottom: 1px solid var(--editorial-rule);
+  }
+  .operational-docket span:not(:first-child) {
+    padding-left: 0;
+  }
+  .operational-docket span:last-child {
+    border-bottom: 0;
   }
 }

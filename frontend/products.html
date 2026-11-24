@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#142b24" />
+  <meta name="theme-color" content="#244B38" />
   <meta name="description" content="Telur ayam negeri Grade A untuk bakery, toko kue, grosir, dan agen. Tanyakan harga, ketersediaan, dan pengiriman kepada tim Arkarsa." />
   <meta property="og:type" content="product" />
   <meta property="og:title" content="Telur Ayam Negeri Grade A | Arkarsa Nusantara Group" />
@@ -13,7 +13,7 @@
   <link rel="icon" href="/Artifacts/arkarsa_nusantara_group_logo.jpeg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="product.css" />
   <link rel="stylesheet" href="editorial.css" />
@@ -110,17 +110,27 @@
         </div>
 
         <form class="request-form" id="supply-request-form">
-          <div class="request-form-heading"><div><span class="mini-label">FORMULIR PEMBELI</span><h3>Rincian permintaan</h3></div><span class="request-form-step">01 / 04</span></div>
+          <div class="request-form-heading"><div><span class="mini-label">FORMULIR PEMBELI</span><h3>Rincian permintaan</h3></div><span class="request-form-step">00 / 06</span></div>
           <div class="request-summary">
             <div><span>Produk</span><strong>Telur Ayam Negeri Grade A</strong></div>
               <div><span>Harga</span><strong id="request-price-summary">Dikonfirmasi tim sales</strong></div>
             <div><span>Jumlah kebutuhan</span><strong id="request-quantity-summary">Belum diisi</strong></div>
           </div>
           <div class="request-completion">
-            <div><span>Data wajib</span><span id="request-completion-label">0 dari 4 terisi</span></div>
-            <div class="request-completion-track" id="request-completion-progress" role="progressbar" aria-label="Kelengkapan informasi wajib" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span></span></div>
+            <div><span>Data wajib</span><span id="request-completion-label">0 dari 6 terisi</span></div>
+            <div class="request-completion-track" id="request-completion-progress" role="progressbar" aria-label="Kelengkapan informasi wajib" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span></span></div>
           </div>
           <div class="request-fields">
+            <div class="request-field">
+              <label for="business-category">Kategori usaha</label>
+              <select id="business-category" name="businessCategory" required>
+                <option value="">Pilih kategori usaha</option>
+                <option value="Bakery, pastry, atau toko kue">Bakery, pastry, atau toko kue</option>
+                <option value="Grosir sembako atau agen telur">Grosir sembako atau agen telur</option>
+                <option value="Usaha distribusi atau retail">Usaha distribusi atau retail</option>
+                <option value="Pelanggan individu">Pelanggan individu</option>
+              </select>
+            </div>
             <div class="request-field">
               <label for="buyer-name">Nama kontak</label>
               <input id="buyer-name" name="buyerName" autocomplete="name" maxlength="80" required />
@@ -129,6 +139,10 @@
               <label for="business-name">Nama usaha</label>
               <input id="business-name" name="businessName" autocomplete="organization" maxlength="100" required />
             </div>
+            <div class="request-field">
+              <label for="buyer-whatsapp">Nomor WhatsApp</label>
+              <input id="buyer-whatsapp" name="buyerWhatsapp" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" pattern="[0-9]{8,20}" placeholder="Contoh: 0812..." required />
+            </div>
             <div class="request-field request-field-quantity">
               <label for="order-quantity">Jumlah kebutuhan</label>
               <div class="quantity-control"><input id="order-quantity" name="quantity" type="number" min="1" max="100000" step="1" inputmode="numeric" required /><select id="order-unit" name="unit" aria-label="Satuan pemesanan"><option value="kg">kg</option><option value="peti">peti 15 kg</option></select></div>
@@ -136,6 +150,15 @@
             <div class="request-field">
               <label for="delivery-location">Kecamatan atau kota tujuan</label>
               <input id="delivery-location" name="deliveryLocation" autocomplete="address-level2" maxlength="120" required />
+            </div>
+            <div class="request-field">
+              <label for="delivery-frequency">Frekuensi pemesanan <span>(opsional)</span></label>
+              <select id="delivery-frequency" name="deliveryFrequency">
+                <option value="Tidak ditentukan">Tidak ditentukan</option>
+                <option value="Sekali kebutuhan">Sekali kebutuhan</option>
+                <option value="Rutin mingguan">Rutin mingguan</option>
+                <option value="Rutin bulanan">Rutin bulanan</option>
+              </select>
             </div>
             <div class="request-field">
               <label for="delivery-schedule">Rencana jadwal <span>(opsional)</span></label>

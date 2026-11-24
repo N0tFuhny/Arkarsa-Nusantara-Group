@@ -23,7 +23,7 @@
       "about": "Tentang kami",
       "routinePrompt": "Mencari pasokan rutin?",
       "routineLink": "Hubungi tim sales",
-      "secondaryAction": "Kenali layanan kami",
+      "secondaryAction": "Kenali Produk",
       "utilityStockReady": "Pasokan telur untuk usaha di Jabodetabek",
       "utilityStockCheck": "Tanyakan ketersediaan kepada tim sales",
       "partnerLabel": "LAYANAN PASOKAN TELUR",
@@ -31,10 +31,10 @@
     },
     "contact": {
       "whatsappNumber": "6281278060632",
-      "headerButton": "Hubungi sales",
-      "heroButton": "Tanyakan pasokan untuk usaha Anda",
-      "quoteButton": "Minta penawaran harga",
-      "mobileButton": "Tanya pasokan via WhatsApp",
+      "headerButton": "Hubungi Sales",
+      "heroButton": "Minta Penawaran",
+      "quoteButton": "Minta Penawaran Harga",
+      "mobileButton": "Tanya Pasokan via WhatsApp",
       "whatsappMessages": {
         "header": "Halo Tim Arkarsa Nusantara Group, saya ingin mendiskusikan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan pilihan jadwal pengiriman. Terima kasih.",
         "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
@@ -48,13 +48,13 @@
     },
     "hero": {
       "badge": "PASOKAN TELUR UNTUK USAHA · JABODETABEK",
-      "titleStart": "Pasokan telur",
-      "titleHighlight": "untuk usaha Anda.",
-      "descriptionStart": "Kami memasok telur ayam negeri untuk kebutuhan ",
+      "titleStart": "Pasokan telur berkualitas",
+      "titleHighlight": "untuk pertumbuhan bisnis Anda.",
+      "descriptionStart": "Solusi pasokan telur ayam negeri untuk ",
       "bakeryAudience": "bakery dan toko kue",
       "descriptionMiddle": ", serta ",
-      "groceryAudience": "grosir dan agen",
-      "descriptionEnd": ". Sampaikan jumlah dan lokasi usaha Anda. Tim kami akan membantu mengecek harga, ketersediaan, dan jadwal pengiriman.",
+      "groceryAudience": "grosir dan mitra distribusi",
+      "descriptionEnd": " di Jabodetabek. Tim kami membantu mengecek kebutuhan, harga, ketersediaan, dan jadwal pengiriman.",
       "operationsLabel": "INFORMASI PASOKAN",
       "operationsUpdateLabel": "PEMBARUAN PASOKAN",
       "photoAlt": "Tumpukan tray telur ayam untuk pasokan usaha.",
@@ -194,7 +194,7 @@
     },
     "contactSection": {
       "eyebrow": "HUBUNGI TIM SALES",
-      "title": "Tanyakan pasokan untuk usaha Anda.",
+      "title": "Bangun pasokan yang lebih terencana bersama Arkarsa.",
       "description": "Kirim jumlah kebutuhan dan alamat pengiriman. Tim sales akan membantu mengecek harga, stok, dan jadwal yang tersedia.",
       "supportNote": "Harga dan ketersediaan dikonfirmasi oleh tim sales"
     },
@@ -231,7 +231,7 @@
       "requestTitle": "Kirim rincian kebutuhan Anda.",
       "requestDescription": "Isi formulir ini. Website akan menyusun pesan WhatsApp agar dapat Anda kirim ke tim sales.",
       "requestPrivacy": "Website tidak menyimpan data formulir. Rincian hanya digunakan untuk menyiapkan pesan WhatsApp.",
-      "requestWhatsappTemplate": "Halo Tim Arkarsa Nusantara Group, saya ingin meminta penawaran pasokan.\nProduk: Telur Ayam Negeri Grade A\nNama kontak: {name}\nNama usaha: {business}\nJumlah kebutuhan: {quantity} {unit}\nLokasi pengiriman: {location}\nRencana jadwal: {schedule}\nCatatan: {notes}\nHarga referensi: {price}\nMohon konfirmasi harga akhir, ketersediaan, dan jadwal pengiriman. Terima kasih."
+      "requestWhatsappTemplate": "Halo Tim Arkarsa Nusantara Group, saya ingin meminta penawaran pasokan.\nProduk: Telur Ayam Negeri Grade A\nKategori usaha: {category}\nNama kontak: {name}\nNama usaha: {business}\nNomor WhatsApp: {whatsapp}\nJumlah kebutuhan: {quantity} {unit}\nLokasi pengiriman: {location}\nFrekuensi pemesanan: {frequency}\nRencana jadwal: {schedule}\nCatatan: {notes}\nHarga referensi: {price}\nMohon konfirmasi harga akhir, ketersediaan, dan jadwal pengiriman. Terima kasih."
     },
     "aboutPage": {
       "eyebrow": "TENTANG ARKARSA NUSANTARA GROUP",
@@ -462,7 +462,7 @@
     {
       "path": "products.requestWhatsappTemplate",
       "section": "Pesan untuk sales",
-      "label": "Template formulir produk (placeholder: {name}, {business}, {quantity}, {unit}, {location}, {schedule}, {notes}, {price})",
+      "label": "Template formulir produk (placeholder: {name}, {business}, {category}, {whatsapp}, {quantity}, {unit}, {location}, {frequency}, {schedule}, {notes}, {price})",
       "multiline": true
     },
     {

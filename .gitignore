@@ -46,3 +46,7 @@ Thumbs.db
 Desktop.ini
 .vscode/
 .idea/
+
+# Agent tooling and locally installed skills
+.agents/
+.github/prompts/
