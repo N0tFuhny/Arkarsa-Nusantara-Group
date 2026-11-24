@@ -37,26 +37,12 @@ html.scroll-reveal-ready [data-scroll-reveal].is-visible .about-kicker > span:fi
 }
 
 /* Directional affordance: a mark travels toward the action it triggers. */
-.text-link span,
-.operations-link span:last-child,
-.card-action span,
-.button-arrow,
-.about-scroll-link span,
-.product-intro-link span {
-  transition: transform 200ms cubic-bezier(.22, .61, .36, 1);
-}
-.text-link:hover span,
-.operations-link:hover span:last-child {
-  transform: translateX(4px);
-}
-.card-action:hover span {
-  transform: translate(3px, -3px);
-}
-.about-scroll-link:hover span {
-  transform: translateY(3px);
-}
-.product-intro-link:hover span {
-  transform: translateY(3px);
+.text-link,
+.operations-link,
+.card-action,
+.about-scroll-link,
+.product-intro-link {
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
 /* Capability cards carry a hairline rule that appears on hover and on keyboard focus,
@@ -158,12 +144,11 @@ html.scroll-reveal-ready [data-scroll-reveal].is-visible .about-kicker > span:fi
     transform: none;
     transition: none;
   }
-  .text-link span,
-  .operations-link span:last-child,
-  .card-action span,
-  .button-arrow,
-  .about-scroll-link span,
-  .product-intro-link span {
+  .text-link,
+  .operations-link,
+  .card-action,
+  .about-scroll-link,
+  .product-intro-link {
     transition: none;
   }
   .capability-card::after {
