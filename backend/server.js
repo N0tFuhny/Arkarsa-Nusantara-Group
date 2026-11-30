@@ -66,7 +66,7 @@ const legacyDefaultCopy = [
   ['contact.heroButton', 'Jadwalkan kebutuhan pasokan'],
   ['contact.quoteButton', 'Minta penawaran pasokan'],
   ['contact.mobileButton', 'Hubungi sales via WhatsApp'],
-  ['hero.badge', 'MITRA PASOKAN PANGAN B2B · JABODETABEK'],
+  ['hero.badge', 'MITRA PASOKAN PANGAN B2B - JABODETABEK'],
   ['hero.titleStart', 'Pasokan yang terjaga.'],
   ['hero.titleHighlight', 'Operasional yang lancar.'],
   ['hero.descriptionStart', 'Telur ayam negeri pilihan untuk kebutuhan rutin '],
@@ -354,7 +354,7 @@ app.use((req, res, next) => {
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-RvmwjwIKj7Zd3Bnu/PIxhQFgX+zuKJK3wfRgj/K/cYc='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self'; upgrade-insecure-requests"
+    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-klDZ+MHDgqdRkIdtgvA7buRk11V2u1vDrhccKJ1qamE='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; upgrade-insecure-requests"
   });
   if (IS_PRODUCTION && req.secure) {
     res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -646,6 +646,8 @@ const publicFiles = {
   '/admin.css': 'admin.css',
   '/styles.css': 'styles.css',
   '/editorial.css': 'editorial.css',
+  '/story-workspace.css': 'story-workspace.css',
+  '/story-workspace.js': 'story-workspace.js',
   '/motion.css': 'motion.css',
   '/product.css': 'product.css',
   '/about.css': 'about.css',
@@ -657,10 +659,15 @@ const publicFiles = {
   '/reveal.js': 'reveal.js',
   '/site-content.json': 'site-content.json',
   '/Artifacts/arkarsa_nusantara_group_logo.jpeg': 'Artifacts/arkarsa_nusantara_group_logo.jpeg',
+  '/Artifacts/arkarsa-wordmark-transparent.png': 'Artifacts/arkarsa-wordmark-transparent.png',
   '/Artifacts/image_1.jpg': 'Artifacts/image_1.jpg',
   '/Artifacts/image_2.jpg': 'Artifacts/image_2.jpg',
   '/Artifacts/image_3.jpg': 'Artifacts/image_3.jpg',
   '/Artifacts/image_4.jpg': 'Artifacts/image_4.jpg',
+  '/Artifacts/image_1-optimized.webp': 'Artifacts/image_1-optimized.webp',
+  '/Artifacts/image_2-optimized.webp': 'Artifacts/image_2-optimized.webp',
+  '/Artifacts/image_3-optimized.webp': 'Artifacts/image_3-optimized.webp',
+  '/Artifacts/image_4-optimized.webp': 'Artifacts/image_4-optimized.webp',
   '/arkarsa_nusantara_group_logo.jpeg': 'Artifacts/arkarsa_nusantara_group_logo.jpeg'
 };
 

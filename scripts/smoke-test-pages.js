@@ -1,10 +1,9 @@
 const assert = require('assert/strict');
 const jwt = require('jsonwebtoken');
 const pool = require('../backend/db');
-const app = require('../server');
 let savedImage = null;
 
-pool.query = async (query, values = []) => {
+const mockMediaQuery = async (query, values = []) => {
   if (query.includes('SELECT media_key, updated_at')) {
     return { rows: savedImage ? [{ media_key: savedImage.key, updated_at: savedImage.updatedAt }] : [] };
   }
@@ -21,6 +20,9 @@ pool.query = async (query, values = []) => {
   }
   throw new Error('Unexpected query in page and media smoke test.');
 };
+pool.query = mockMediaQuery;
+pool.runQuery = mockMediaQuery;
+const app = require('../server');
 
 const server = app.listen(0, '127.0.0.1', async () => {
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
@@ -33,15 +35,23 @@ const server = app.listen(0, '127.0.0.1', async () => {
       ['/produk', 'request-completion-progress'],
       ['/tentang-kami', 'TENTANG ARKARSA NUSANTARA GROUP'],
       ['/tentang-kami', 'data-content="aboutPage.storyTitle"'],
-      ['/', 'id="grade-guide-dialog"'],
-      ['/', 'data-content="gradeGuide.dialogDescription"'],
-      ['/landing.js', 'gradeDialog.showModal()'],
+      ['/', 'data-story-chapter="sorting"'],
+      ['/', 'data-story-chapter="order"'],
+      ['/', 'id="stock-label"'],
+      ['/', 'role="tablist"'],
+      ['/', 'id="order-simulator"'],
+      ['/story-workspace.js', 'order-brief-text'],
+      ['/story-workspace.js', 'Stok Harian Terbatas'],
+      ['/story-workspace.js', 'Cek Jadwal Restock via WhatsApp'],
+      ['/story-workspace.css', 'prefers-reduced-motion'],
+      ['/landing.js', 'menuToggle.addEventListener'],
+      ['/story-workspace.js', 'applySiteContent(data.content'],
+      ['/products.js', 'new URLSearchParams(window.location.search)'],
       ['/site-media.js', 'loadSiteImage'],
       ['/products.js', 'isValidRequestTemplate'],
       ['/about.css', '.about-cover'],
       ['/editorial.css', '--editorial-paper'],
       ['/about.js', 'loadAboutContact'],
-      ['/reveal.js', 'IntersectionObserver']
     ]) {
       const response = await fetch(`${baseUrl}${route}`);
       assert.equal(response.status, 200, `${route} should return HTTP 200`);
@@ -51,14 +61,20 @@ const server = app.listen(0, '127.0.0.1', async () => {
 
     for (const asset of [
       '/Artifacts/arkarsa_nusantara_group_logo.jpeg',
+      '/Artifacts/arkarsa-wordmark-transparent.png',
       '/Artifacts/image_1.jpg',
       '/Artifacts/image_2.jpg',
       '/Artifacts/image_3.jpg',
-      '/Artifacts/image_4.jpg'
+      '/Artifacts/image_4.jpg',
+      '/Artifacts/image_1-optimized.webp',
+      '/Artifacts/image_2-optimized.webp',
+      '/Artifacts/image_3-optimized.webp',
+      '/Artifacts/image_4-optimized.webp'
     ]) {
       const response = await fetch(`${baseUrl}${asset}`);
       assert.equal(response.status, 200, `${asset} should return HTTP 200`);
-      assert.match(response.headers.get('content-type') || '', /^image\/jpeg/);
+      const expectedType = asset.endsWith('.webp') ? /^image\/webp/ : asset.endsWith('.png') ? /^image\/png/ : /^image\/jpeg/;
+      assert.match(response.headers.get('content-type') || '', expectedType);
       assert.ok(Number(response.headers.get('content-length')) > 0, `${asset} should not be empty`);
     }
 

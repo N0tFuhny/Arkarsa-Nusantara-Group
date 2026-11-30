@@ -5,6 +5,17 @@ const priceFormatter = new Intl.NumberFormat('id-ID', {
 });
 
 const productForm = document.getElementById('supply-request-form');
+const query = new URLSearchParams(window.location.search);
+const requestedBusiness = query.get('usaha');
+const requestedCrates = query.get('peti');
+const requestedLocation = query.get('lokasi');
+const categoryField = document.getElementById('business-category');
+const quantityField = document.getElementById('order-quantity');
+const unitField = document.getElementById('order-unit');
+const locationField = document.getElementById('delivery-location');
+if (requestedBusiness && [...categoryField.options].some((option) => option.value === requestedBusiness)) categoryField.value = requestedBusiness;
+if (requestedCrates && /^\d+$/.test(requestedCrates) && Number(requestedCrates) > 0) { quantityField.value = requestedCrates; unitField.value = 'peti'; }
+if (requestedLocation) locationField.value = requestedLocation.slice(0, 120);
 const requestButton = document.getElementById('request-submit');
 const requestMessage = document.getElementById('request-message');
 const quantityInput = document.getElementById('order-quantity');
@@ -154,7 +165,7 @@ productForm.addEventListener('submit', (event) => {
   const buyerWhatsapp = String(formData.get('buyerWhatsapp')).trim();
   const whatsappDigits = buyerWhatsapp.replace(/\D/g, '');
   if (!/^[0-9]{8,20}$/.test(buyerWhatsapp) || !/^\d{8,15}$/.test(whatsappDigits)) {
-    showRequestError('Nomor WhatsApp belum valid. Gunakan 8–15 digit angka, diawali 0 atau 62.');
+    showRequestError('Nomor WhatsApp belum valid. Gunakan 8-15 digit angka, diawali 0 atau 62.');
     return;
   }
   const quantity = Number(formData.get('quantity'));
