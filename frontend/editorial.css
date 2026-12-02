@@ -180,7 +180,7 @@ body { background: var(--editorial-paper); }
   border: 1px solid rgb(15 44 89 / 18%);
   background: rgb(250 250 237 / 94%);
   color: #0F2C59;
-  font-size: .62rem;
+  font-size: max(12px, .62rem);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -233,14 +233,14 @@ body { background: var(--editorial-paper); }
   border: 1px solid rgb(250 250 237 / 30%);
   background: transparent;
   color: #F7F5E9;
-  font-size: .72rem;
+  font-size: max(12px, .72rem);
   font-weight: 700;
   text-align: left;
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
 .sector-tab span:first-child {
   color: #FFD27A;
-  font-size: .62rem;
+  font-size: max(12px, .62rem);
 }
 .sector-tab:hover {
   border-color: #FFD27A;
@@ -304,7 +304,7 @@ body { background: var(--editorial-paper); }
 }
 .insight-number {
   color: #8B5C0A;
-  font: 700 .68rem var(--font-display);
+  font: 700 max(12px, .68rem) var(--font-display);
 }
 .insight-card h3 {
   max-width: 300px;
@@ -317,7 +317,7 @@ body { background: var(--editorial-paper); }
   max-width: 360px;
   margin-top: .7rem;
   color: var(--ink-soft);
-  font-size: .73rem;
+  font-size: max(12px, .73rem);
   line-height: 1.75;
 }
 .footer-bottom,
@@ -410,7 +410,7 @@ body { background: var(--editorial-paper); }
   }
   .hero-photo-notes li {
     padding: .38rem .5rem;
-    font-size: .58rem;
+    font-size: max(12px, .58rem);
   }
   .proof-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -456,7 +456,7 @@ body { background: var(--editorial-paper); }
   .sector-tab {
     justify-content: flex-start;
     padding: .65rem;
-    font-size: .65rem;
+    font-size: max(12px, .65rem);
   }
   .sector-grid,
   .sector-grid.is-tabbed {
@@ -705,7 +705,7 @@ button:disabled,
   .proof-grid { column-gap:1rem; }
   .capability-card,.capability-card:nth-child(n) { min-height:245px; padding:.85rem; }
   .capability-card h3 { font-size:1.15rem; }
-  .capability-card p { font-size:.67rem; }
+  .capability-card p { font-size:max(12px, .67rem); }
   .capability-icon { margin:1.2rem 0 .8rem; }
   .product-photo { aspect-ratio:4 / 3; height:auto; min-height:0; }
   .product-photo img { min-height:0; }
@@ -757,7 +757,7 @@ button:disabled,
   padding: .25rem .4rem;
   background: rgb(20 43 36 / 88%);
   color: #fffefa;
-  font-size: .55rem;
+  font-size: max(12px, .55rem);
   font-weight: 700;
   letter-spacing: .12em;
 }
@@ -1052,7 +1052,7 @@ button:disabled,
   align-items: center;
   gap: .55rem;
   color: var(--ink-soft);
-  font-size: .68rem;
+  font-size: max(12px, .68rem);
   font-weight: 700;
   border-right: 1px solid var(--editorial-rule);
 }
@@ -1065,7 +1065,7 @@ button:disabled,
 .operational-docket b {
   color: var(--ink-accent);
   font-family: var(--font-display);
-  font-size: .62rem;
+  font-size: max(12px, .62rem);
   font-weight: 700;
 }
 .hero-assurances {
