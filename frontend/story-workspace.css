@@ -98,7 +98,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .delivery-terms { display: grid; gap: .65rem; margin-top: 1.5rem; }
 .delivery-terms p { display: grid; grid-template-columns: minmax(135px, .65fr) 1fr; gap: 1rem; margin: 0; padding-top: .65rem; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: .84rem; }
 .delivery-terms strong { color: var(--color-navy); }
-.order-chapter { background: var(--color-surface-alt); }
+.order-workspace-section { padding: clamp(4rem, 8vw, 7rem) 0; background: var(--color-surface-alt); }
+.order-workspace-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(2rem, 6vw, 6rem); }
+.order-workspace-intro { max-width: 520px; }
+.order-workspace-intro h2 { max-width: 520px; color: var(--color-navy); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; letter-spacing: -.06em; line-height: 1.12; }
+.order-workspace-intro .chapter-copy { margin-top: 1rem; }
+.order-workspace-content { min-width: 0; }
+.order-workspace-content .order-simulator { margin-top: 0; }
 .order-simulator { display: grid; grid-template-columns: 1fr; gap: .55rem; max-width: 680px; margin-top: 1.5rem; }
 .order-simulator label { margin-top: .6rem; color: var(--color-navy); font-size: .83rem; font-weight: 700; }
 .order-simulator input, .order-simulator select { width: 100%; min-height: 48px; padding: .7rem .8rem; border: 1px solid #aab5c2; border-radius: 3px; background: #fff; color: var(--color-navy); }
@@ -169,6 +175,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .mobile-order-bar a { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: .55rem .85rem; border-radius: 3px; background: var(--color-amber); color: var(--color-navy); font-size: .8rem; font-weight: 700; }
 }
 @media (max-width: 900px) {
+  .order-workspace-layout { grid-template-columns: 1fr; gap: 1.5rem; }
   .header-inner { position: relative; }
   .menu-toggle { display: flex; width: 44px; height: 44px; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--color-border); background: #fff; cursor: pointer; }
   .menu-toggle > span:not(.sr-only) { width: 18px; height: 2px; background: var(--color-navy); }

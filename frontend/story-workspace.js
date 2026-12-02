@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const index = chapters.indexOf(chapter);
     if (index === activeIndex) return;
     activeIndex = index;
-    const imageKey = chapter.dataset.storyChapter === 'order' ? 'farm' : chapter.dataset.storyChapter;
+    const imageKey = chapter.dataset.storyChapter;
     images.forEach((image) => image.classList.toggle('is-active', image.dataset.storyImage === imageKey));
     visualTitle.textContent = chapter.dataset.storyLabel;
     visualIndex.textContent = `${String(index + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}`;
