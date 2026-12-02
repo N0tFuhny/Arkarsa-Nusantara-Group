@@ -245,8 +245,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .product-page .product-intro h1, .product-page .product-details-heading h2, .product-page .request-intro h2, .about-page .about-copy h1, .about-page .about-copy h2 { font-family: var(--font-site); color: #0c284c; }
 .product-page .product-stock-line, .product-page .product-fact-list dd { color: #0c284c; }
 .product-page .product-price-block > strong { color: #0c284c; }
-.product-page .request-section { background: #f4f6f9; }
-.product-page .request-form { border-color: #d9dee6; }
+.product-page .product-hero { background: var(--color-surface); }
+.product-page .product-overview { background: var(--color-surface-alt); }
+.product-page .product-details-section { background: var(--color-surface); }
+.product-page .request-section { background: var(--color-surface-alt); }
+.product-page .request-form { background: var(--color-surface); border-color: var(--color-border); }
+.product-page .request-summary { background: var(--color-surface-alt); }
+.product-page .request-summary > div:hover { background: var(--color-surface); }
+.product-page .request-field :is(input, select, textarea) { background: var(--color-surface); }
+.product-page .product-photo { background: var(--color-surface-alt); }
 .product-page .product-photo, .product-page .product-photo img { border-radius: 0; box-shadow: none; }
 .product-page .product-photo, .about-page .about-story-photo { max-height: 440px; }
 .product-page .product-photo img, .about-page .about-story-photo img { max-height: 440px; object-fit: cover; }
