@@ -24,6 +24,7 @@ async function loadAboutContact() {
   if (
     !result.success ||
     !/^\d{8,15}$/.test(number) ||
+    typeof data.is_stock_ready !== 'boolean' ||
     !Number.isSafeInteger(Number(data.price_per_kg)) ||
     Number(data.price_per_kg) <= 0 ||
     !Number.isSafeInteger(Number(data.price_per_crate)) ||
@@ -41,14 +42,16 @@ async function loadAboutContact() {
 
   const areaServed = content.seo?.areaServed || 'Jabodetabek';
   document.getElementById('about-service-area').textContent = areaServed;
-  document.getElementById('about-utility-status').textContent = `Pasokan telur untuk usaha di ${areaServed}`;
+  document.getElementById('about-utility-status').textContent = data.is_stock_ready
+    ? (content.navigation?.utilityStockReady || `Pasokan tersedia. Tanyakan jadwal kirim ke ${areaServed}.`)
+    : (content.navigation?.utilityStockCheck || `Tanyakan ketersediaan dan jadwal kirim ke ${areaServed}.`);
 
   const formatPrice = (value) => new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
     maximumFractionDigits: 0
   }).format(value);
-  const message = `Halo Tim Arkarsa Nusantara Group, saya ingin mengenal layanan pasokan telur untuk usaha saya.\nHarga referensi: ${formatPrice(data.price_per_kg)}/kg (${formatPrice(data.price_per_crate)} / ${content.hero.crateUnit}).\nMohon konfirmasi harga, ketersediaan, dan cakupan pengiriman. Terima kasih.`;
+  const message = `Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nHarga referensi: ${formatPrice(data.price_per_kg)}/kg (${formatPrice(data.price_per_crate)}/ikat (15 kg).\nMohon konfirmasi harga hari ini, ketersediaan, ongkir, dan jadwal kirim ke lokasi saya. Terima kasih.`;
   const link = document.getElementById('about-whatsapp-link');
   link.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   link.target = '_blank';
@@ -75,7 +78,10 @@ async function loadFallbackAboutContact() {
   const number = content?.contact?.whatsappNumber;
   if (!/^\d{8,15}$/.test(number)) throw new Error('Nomor WhatsApp fallback tidak valid');
 
-  const message = 'Halo Tim Arkarsa Nusantara Group, saya ingin mengenal layanan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan cakupan pengiriman. Terima kasih.';
+  const message = content.contact.whatsappMessages?.header;
+  if (typeof message !== 'string') throw new Error('Template kontak fallback tidak valid');
+  document.getElementById('about-utility-status').textContent =
+    content.navigation?.utilityStockCheck || 'Tanyakan ketersediaan dan jadwal kepada tim sales.';
   const link = document.getElementById('about-whatsapp-link');
   link.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   link.target = '_blank';

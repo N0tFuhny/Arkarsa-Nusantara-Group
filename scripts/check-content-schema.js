@@ -27,8 +27,16 @@ assert.ok(
   'The product request WhatsApp template must be editable.'
 );
 const requestTemplate = content.defaults.products.requestWhatsappTemplate;
-for (const token of ['name', 'business', 'quantity', 'unit', 'location']) {
+const requestTemplateTokens = [...requestTemplate.matchAll(/\{([^}]+)\}/g)].map(([, token]) => token);
+const allowedRequestTemplateTokens = [
+  'name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location',
+  'frequency', 'schedule', 'notes', 'price', 'cratePrice'
+];
+for (const token of allowedRequestTemplateTokens) {
   assert.ok(requestTemplate.includes(`{${token}}`), `Product WhatsApp template is missing {${token}}.`);
+}
+for (const token of requestTemplateTokens) {
+  assert.ok(allowedRequestTemplateTokens.includes(token), `Product WhatsApp template has an unsupported token: {${token}}.`);
 }
 
 for (const file of ['index.html', 'products.html', 'about.html']) {

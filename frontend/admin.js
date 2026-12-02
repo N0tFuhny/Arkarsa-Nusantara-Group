@@ -432,7 +432,7 @@ updateForm.addEventListener('submit', async (event) => {
     pricePerKg <= 0 ||
     !Number.isSafeInteger(pricePerKg * KILOGRAMS_PER_CRATE)
   ) {
-    showMessage(updateMessage, 'Harga per kg harus berupa bilangan bulat positif dengan total per peti yang valid.', true);
+    showMessage(updateMessage, 'Harga per kg harus berupa bilangan bulat positif dengan total per ikat yang valid.', true);
     return;
   }
   const pricePerCrate = pricePerKg * KILOGRAMS_PER_CRATE;

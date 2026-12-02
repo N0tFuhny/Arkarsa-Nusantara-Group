@@ -16,23 +16,52 @@ document.addEventListener('DOMContentLoaded', () => {
   const progress = document.getElementById('story-progress-value');
   const visualTitle = document.getElementById('story-visual-title');
   const visualIndex = document.getElementById('story-visual-index');
+  const visualFrame = document.querySelector('.story-visual-frame');
+  const mobileVisuals = new Map([...document.querySelectorAll('[data-mobile-story-container]')]
+    .map((figure) => [figure.dataset.mobileStoryContainer, figure]));
+  const compactViewport = window.matchMedia('(max-width: 1023px)');
+  const compactContent = window.matchMedia('(max-width: 760px)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeIndex = -1;
-
-  const primaryStoryImage = document.querySelector('[data-story-image="sorting"]');
-  if (primaryStoryImage && typeof loadSiteImage === 'function') {
-    loadSiteImage(primaryStoryImage, 'home-hero').catch((error) => console.warn('Gagal memuat foto beranda:', error));
-    const mobileStoryImage = document.querySelector('[data-mobile-story-image="sorting"]');
-    if (mobileStoryImage) loadSiteImage(mobileStoryImage, 'home-hero').catch((error) => console.warn('Gagal memuat foto bab produk:', error));
-  }
 
   function activateChapter(chapter) {
     const index = chapters.indexOf(chapter);
     if (index === activeIndex) return;
     activeIndex = index;
     const imageKey = chapter.dataset.storyChapter;
-    images.forEach((image) => image.classList.toggle('is-active', image.dataset.storyImage === imageKey));
+    images.forEach((image) => {
+      image.classList.toggle('is-active', !compactViewport.matches && image.dataset.storyImage === imageKey);
+    });
     visualTitle.textContent = chapter.dataset.storyLabel;
     visualIndex.textContent = `${String(index + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}`;
+    if (reduceMotion.matches) progress.style.transform = `scaleY(${(index + 1) / chapters.length})`;
+  }
+
+  function syncStoryImagePlacement() {
+    const activeChapter = chapters[activeIndex] || chapters[0];
+    images.forEach((image) => {
+      const target = compactViewport.matches ? mobileVisuals.get(image.dataset.storyImage) : visualFrame;
+      if (!target) throw new Error(`Wadah foto cerita tidak ditemukan: ${image.dataset.storyImage}`);
+      target.append(image);
+      image.classList.toggle('story-visual', !compactViewport.matches);
+      if (compactViewport.matches) image.classList.remove('is-active');
+    });
+    activeIndex = -1;
+    if (activeChapter) activateChapter(activeChapter);
+  }
+
+  syncStoryImagePlacement();
+  compactViewport.addEventListener('change', syncStoryImagePlacement);
+  function syncMobileDisclosures() {
+    const open = !compactContent.matches;
+    document.querySelectorAll('[data-mobile-disclosure]').forEach((details) => { details.open = open; });
+  }
+  syncMobileDisclosures();
+  compactContent.addEventListener('change', syncMobileDisclosures);
+
+  const primaryStoryImage = document.querySelector('[data-story-image="sorting"]');
+  if (primaryStoryImage && typeof loadSiteImage === 'function') {
+    loadSiteImage(primaryStoryImage, 'home-hero').catch((error) => console.warn('Gagal memuat foto beranda:', error));
   }
 
   if ('IntersectionObserver' in window) {
@@ -53,12 +82,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const ratio = Math.min(1, Math.max(0, -bounds.top / scrollable));
     progress.style.transform = `scaleY(${ratio})`;
   }
-  window.addEventListener('scroll', () => {
+  function scheduleProgress() {
     if (scheduled) return;
     scheduled = true;
     window.requestAnimationFrame(updateProgress);
-  }, { passive: true });
-  updateProgress();
+  }
+  function syncProgressMotion() {
+    window.removeEventListener('scroll', scheduleProgress);
+    if (reduceMotion.matches) {
+      progress.style.transform = `scaleY(${Math.max(0, activeIndex + 1) / chapters.length})`;
+      return;
+    }
+    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    updateProgress();
+  }
+  reduceMotion.addEventListener('change', syncProgressMotion);
+  syncProgressMotion();
 
   const tabs = [...document.querySelectorAll('[data-business-tab]')];
   function selectTab(selected, moveFocus = false) {
@@ -92,20 +131,42 @@ document.addEventListener('DOMContentLoaded', () => {
   const formLink = document.getElementById('order-product-form');
   const amount = document.getElementById('order-estimate');
   let pricePerKg = 0;
+  let pricePerCrate = 0;
   let whatsappNumber = '6281278060632';
   const formatRupiah = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
 
   function updateBrief() {
     const crates = Math.max(1, Number(quantity.value) || 1);
     const kg = crates * 15;
-    const destination = location.value.trim() || 'belum disebutkan';
-    const business = category.value;
-    document.getElementById('weight-total').textContent = `${kg.toLocaleString('id-ID')} kg`;
+    const destination = location.value.trim() || 'belum ditentukan';
+    const business = category.value || 'belum dipilih';
+    const formattedCrates = crates.toLocaleString('id-ID');
+    const formattedKg = kg.toLocaleString('id-ID');
+
+    document.getElementById('weight-total').textContent = `${formattedKg} kg`;
     amount.textContent = pricePerKg > 0 ? formatRupiah(kg * pricePerKg) : 'Harga dikonfirmasi tim sales';
-    brief.textContent = `Telur ayam negeri Grade A, ${crates.toLocaleString('id-ID')} peti (${kg.toLocaleString('id-ID')} kg), untuk ${business}, tujuan ${destination}. Mohon konfirmasi harga akhir, ketersediaan stok, ongkir, dan jadwal pengiriman.`;
-    const parameters = new URLSearchParams({ usaha: business, peti: String(crates), lokasi: location.value.trim() });
+
+    const parameters = new URLSearchParams({ usaha: business, ikat: String(crates), lokasi: location.value.trim() });
     formLink.href = `/produk?${parameters.toString()}#supply-request-form`;
-    const message = `${brief.textContent}\nHarga referensi: ${pricePerKg > 0 ? `${formatRupiah(pricePerKg)}/kg, subtotal produk ${formatRupiah(kg * pricePerKg)}` : 'dikonfirmasi tim sales'}. Ongkir dikonfirmasi tim sales.`;
+
+    const referencePrices = [];
+    if (pricePerKg > 0) referencePrices.push(`${formatRupiah(pricePerKg)}/kg`);
+    if (pricePerCrate > 0) referencePrices.push(`${formatRupiah(pricePerCrate)}/ikat (15 kg)`);
+    const priceSummary = referencePrices.length ? referencePrices.join(' atau ') : 'dikonfirmasi tim sales';
+    const estimatedOrder = pricePerKg > 0
+      ? `${formatRupiah(kg * pricePerKg)}, belum termasuk ongkir`
+      : 'menunggu konfirmasi harga dari tim sales';
+    const message = [
+      'Halo Tim Arkarsa Nusantara Group, saya ingin meminta informasi pasokan telur Grade A.',
+      `Jenis usaha: ${business}`,
+      `Jumlah pesanan: ${formattedCrates} ikat (${formattedKg} kg)`,
+      `Kecamatan/kota tujuan: ${destination}`,
+      `Harga acuan: ${priceSummary}`,
+      `Estimasi nilai produk: ${estimatedOrder}`,
+      'Mohon konfirmasi harga akhir, ketersediaan stok, ongkir, dan jadwal pengiriman. Terima kasih.'
+    ].join('\n');
+
+    brief.textContent = message;
     document.getElementById('order-whatsapp').href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   }
 
@@ -122,9 +183,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const feedback = document.getElementById('order-feedback');
     try {
       await navigator.clipboard.writeText(brief.textContent);
-      feedback.textContent = 'Ringkasan kebutuhan tersalin.';
+      feedback.textContent = 'Ringkasan kebutuhan berhasil disalin ke papan klip.';
     } catch {
-      feedback.textContent = 'Penyalinan tidak tersedia di browser ini. Pilih teks ringkasan untuk menyalinnya.';
+      feedback.textContent = 'Penyalinan otomatis tidak didukung browser ini. Silakan blok dan salin teks ringkasan secara manual.';
     }
   });
 
@@ -135,10 +196,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const data = result.data;
     if (!result.success || !data || typeof data.is_stock_ready !== 'boolean' || !data.content?.contact) throw new Error('Settings tidak valid');
     pricePerKg = Number(data.price_per_kg) || 0;
+    pricePerCrate = Number(data.price_per_crate) || 0;
     whatsappNumber = data.content.contact.whatsappNumber;
-    applySiteContent(data.content, pricePerKg > 0 ? formatRupiah(pricePerKg) : 'Hubungi sales');
+    applySiteContent(data.content, pricePerKg > 0 ? formatRupiah(pricePerKg) : 'Konfirmasi sales');
+
     const advantagePrice = document.getElementById('advantage-price');
-    if (advantagePrice) advantagePrice.textContent = pricePerKg > 0 ? `${formatRupiah(pricePerKg)} / kg` : 'Hubungi sales';
+    if (advantagePrice) advantagePrice.textContent = pricePerKg > 0 ? `${formatRupiah(pricePerKg)} / kg` : 'Konfirmasi sales';
+
     const gradeTitle = document.getElementById('grade-guide-title');
     const gradeTitleParts = gradeTitle.textContent.match(/^(.*?)(Grade A)$/);
     if (gradeTitleParts) {
@@ -147,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       gradeLabel.textContent = gradeTitleParts[2];
       gradeTitle.replaceChildren(document.createTextNode(gradeTitleParts[1]), gradeLabel);
     }
+
     document.querySelectorAll('.wa-link[data-wa-message]').forEach((link) => {
       const template = data.content.contact.whatsappMessages?.[link.dataset.waMessage];
       if (typeof template !== 'string') return;
@@ -154,26 +219,41 @@ document.addEventListener('DOMContentLoaded', () => {
         .replaceAll('{cratePrice}', Number(data.price_per_crate) > 0 ? formatRupiah(Number(data.price_per_crate)) : 'konfirmasi sales');
       link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     });
-    document.getElementById('price-kg').textContent = pricePerKg > 0 ? formatRupiah(pricePerKg) : 'Hubungi sales';
-    document.getElementById('price-crate').textContent = Number(data.price_per_crate) > 0 ? `${formatRupiah(Number(data.price_per_crate))} / peti` : 'Hubungi sales';
-    const stock = data.is_stock_ready ? 'Pasokan tersedia, konfirmasi jumlah' : 'Stok Harian Terbatas - Konfirmasi Jadwal Berikutnya';
+
+    document.getElementById('price-kg').textContent = pricePerKg > 0 ? formatRupiah(pricePerKg) : 'Konfirmasi sales';
+    document.getElementById('price-crate').textContent = Number(data.price_per_crate) > 0 ? `${formatRupiah(Number(data.price_per_crate))} / ikat (15 kg)` : 'Konfirmasi sales';
+
+    const readyStockText = data.content.stock?.readyLabel || 'Pasokan siap dijadwalkan';
+    const unavailableStockText = data.content.stock?.unavailableLabel || 'Tanyakan ketersediaan kepada sales';
+    const stock = data.is_stock_ready ? readyStockText : unavailableStockText;
+
     document.getElementById('stock-label').textContent = stock;
-    document.getElementById('utility-stock').textContent = stock;
+    document.getElementById('utility-stock').textContent = data.is_stock_ready
+      ? (data.content.navigation?.utilityStockReady || stock)
+      : (data.content.navigation?.utilityStockCheck || stock);
     document.getElementById('story-stage-stock').textContent = stock;
     document.getElementById('story-stage-price').textContent = pricePerKg > 0 ? `${formatRupiah(pricePerKg)} / kg` : 'Harga dikonfirmasi tim sales';
+
     const mobileStock = document.getElementById('mobile-stock-label');
-    if (mobileStock) mobileStock.textContent = data.is_stock_ready ? 'Pasokan tersedia, konfirmasi jumlah' : 'Stok terbatas, cek jadwal berikutnya';
+    if (mobileStock) mobileStock.textContent = data.is_stock_ready ? 'Pasokan siap dijadwalkan' : 'Tanyakan ketersediaan kepada sales';
+
     const updated = new Date(data.updated_at);
-    document.getElementById('operations-date').textContent = Number.isNaN(updated.getTime()) ? 'Hubungi tim sales' : new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(updated);
+    document.getElementById('operations-date').textContent = Number.isNaN(updated.getTime()) ? 'Konfirmasi tim sales' : new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(updated);
+
     const cta = document.getElementById('order-whatsapp');
-    cta.textContent = data.is_stock_ready ? 'Kirim Brief ke WhatsApp Admin' : 'Cek Jadwal Restock via WhatsApp';
+    cta.textContent = data.is_stock_ready ? 'Tanyakan pasokan via WhatsApp' : 'Cek ketersediaan via WhatsApp';
     cta.classList.toggle('is-restock', !data.is_stock_ready);
     updateBrief();
-  }).catch(() => {
-    document.getElementById('stock-label').textContent = 'Tanyakan ketersediaan ke tim sales';
-    document.getElementById('operations-date').textContent = 'Hubungi tim sales';
-    document.getElementById('story-stage-stock').textContent = 'Tanyakan ketersediaan ke tim sales';
-    document.getElementById('story-stage-price').textContent = 'Harga dikonfirmasi tim sales';
+  }).catch((error) => {
+    console.warn('Pengaturan pasokan tidak dapat dimuat; menampilkan konfirmasi sales.', error);
+    document.getElementById('price-kg').textContent = 'Konfirmasi sales';
+    document.getElementById('price-crate').textContent = 'Konfirmasi sales';
+    document.getElementById('stock-label').textContent = 'Tanyakan ketersediaan kepada tim sales';
+    document.getElementById('utility-stock').textContent = 'Tanyakan ketersediaan kepada tim sales';
+    document.getElementById('operations-date').textContent = 'Konfirmasi tim sales';
+    document.getElementById('story-stage-stock').textContent = 'Tanyakan ketersediaan kepada tim sales';
+    document.getElementById('story-stage-price').textContent = 'Harga harian dikonfirmasi tim sales';
+    document.getElementById('mobile-stock-label').textContent = 'Tanyakan ketersediaan kepada tim sales';
     amount.textContent = 'Harga harian dikonfirmasi tim sales';
     updateBrief();
   });

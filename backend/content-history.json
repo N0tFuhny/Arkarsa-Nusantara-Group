@@ -37,9 +37,9 @@
       "mobileButton": "Hubungi sales via WhatsApp",
       "whatsappMessages": {
         "header": "Halo Tim Arkarsa Nusantara Group, saya ingin mendiskusikan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan pilihan jadwal pengiriman. Terima kasih.",
-        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
-        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
-        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
+        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/ikat 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
+        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/ikat 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
+        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
       }
     },
     "stock": {
@@ -206,7 +206,7 @@
       "infoLabel": "INFORMASI PASOKAN",
       "gradeLabel": "Grade",
       "unitLabel": "Satuan pasokan",
-      "unitValue": "Kg atau peti 15 kg",
+      "unitValue": "Kg atau ikat 15 kg",
       "priceNote": "Harga dan ketersediaan mengikuti konfirmasi tim sales sebelum pesanan disepakati.",
       "detailsEyebrow": "RINGKASAN PRODUK",
       "detailsTitle": "Informasi produk untuk kebutuhan usaha.",
@@ -214,7 +214,7 @@
       "specOneTitle": "Pemeriksaan sebelum pasokan",
       "specOneDescription": "Kondisi produk diperiksa sebelum pasokan disiapkan.",
       "specTwoTitle": "Pilihan satuan",
-      "specTwoDescription": "Ajukan kebutuhan dalam kilogram atau peti 15 kg.",
+      "specTwoDescription": "Ajukan kebutuhan dalam kilogram atau ikat 15 kg.",
       "specThreeTitle": "Pengiriman terkoordinasi",
       "specThreeDescription": "Jadwal dan cakupan dikonfirmasi berdasarkan lokasi serta volume.",
       "requestEyebrow": "PERMINTAAN PASOKAN",
@@ -293,9 +293,9 @@
       "mobileButton": "Tanya pasokan via WhatsApp",
       "whatsappMessages": {
         "header": "Halo Tim Arkarsa Nusantara Group, saya ingin mendiskusikan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan pilihan jadwal pengiriman. Terima kasih.",
-        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
-        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
-        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
+        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/ikat 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
+        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/ikat 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
+        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
       }
     },
     "stock": {
@@ -462,15 +462,15 @@
       "infoLabel": "HARGA & KETERSEDIAAN",
       "gradeLabel": "Grade",
       "unitLabel": "Satuan pasokan",
-      "unitValue": "Kg atau peti 15 kg",
+      "unitValue": "Kg atau ikat 15 kg",
       "priceNote": "Hubungi tim sales untuk memastikan harga dan stok sebelum memesan.",
       "detailsEyebrow": "TENTANG PRODUK",
       "detailsTitle": "Telur Grade A untuk kebutuhan usaha.",
       "detailsDescription": "Produk ini ditujukan untuk kebutuhan produksi maupun penjualan kembali. Tanyakan kondisi dan ketersediaan sebelum menentukan jumlah pesanan.",
       "specOneTitle": "Pemeriksaan produk",
       "specOneDescription": "Tim kami memeriksa kondisi telur sebelum menyiapkan pasokan.",
-      "specTwoTitle": "Dijual per kilogram atau peti",
-      "specTwoDescription": "Sampaikan kebutuhan dalam kilogram atau peti berisi 15 kg.",
+      "specTwoTitle": "Dijual per kilogram atau ikat",
+      "specTwoDescription": "Sampaikan kebutuhan dalam kilogram atau ikat berisi 15 kg.",
       "specThreeTitle": "Jadwal sesuai alamat tujuan",
       "specThreeDescription": "Tim sales mengecek cakupan dan waktu pengiriman berdasarkan lokasi Anda.",
       "requestEyebrow": "TANYAKAN PASOKAN",
@@ -549,9 +549,9 @@
       "mobileButton": "Minta Penawaran via WhatsApp",
       "whatsappMessages": {
         "header": "Halo Tim Arkarsa Nusantara Group, saya ingin mendiskusikan pasokan telur untuk usaha saya. Mohon informasi harga terbaru, ketersediaan, dan pilihan jadwal pengiriman. Terima kasih.",
-        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
-        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/peti 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
-        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/peti]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
+        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan kebutuhan pasokan telur.\nHarga referensi: {price}/kg ({cratePrice}/ikat 15 kg).\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi harga, ketersediaan, dan jadwal. Terima kasih.",
+        "quote": "Halo Tim Arkarsa Nusantara Group, mohon bantu siapkan penawaran pasokan untuk usaha saya.\nHarga referensi: {price}/kg ({cratePrice}/ikat 15 kg).\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon konfirmasi minimum pemesanan, biaya, ketersediaan, dan jadwal pengiriman. Terima kasih.",
+        "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg/ikat]\nLokasi pengiriman: [isi kecamatan/kota]\nMohon informasi harga dan jadwal yang tersedia. Terima kasih."
       }
     },
     "stock": {
@@ -728,15 +728,15 @@
       "infoLabel": "HARGA & KETERSEDIAAN",
       "gradeLabel": "Grade",
       "unitLabel": "Satuan pasokan",
-      "unitValue": "Kg atau peti 15 kg",
+      "unitValue": "Kg atau ikat 15 kg",
       "priceNote": "Hubungi tim sales untuk memastikan harga dan stok sebelum memesan.",
       "detailsEyebrow": "TENTANG PRODUK",
       "detailsTitle": "Telur Grade A untuk kebutuhan usaha.",
       "detailsDescription": "Grade A adalah kategori produk yang ditawarkan Arkarsa, bukan klaim sertifikasi tertentu. Ukuran dan kondisi telur mengikuti spesifikasi pemasok. Tim sales akan mengonfirmasi detail produk, ketersediaan, dan pengiriman sebelum pesanan disepakati.",
       "specOneTitle": "Pemeriksaan produk",
       "specOneDescription": "Tim kami memeriksa kondisi telur sebelum menyiapkan pasokan.",
-      "specTwoTitle": "Dijual per kilogram atau peti",
-      "specTwoDescription": "Sampaikan kebutuhan dalam kilogram atau peti berisi 15 kg.",
+      "specTwoTitle": "Dijual per kilogram atau ikat",
+      "specTwoDescription": "Sampaikan kebutuhan dalam kilogram atau ikat berisi 15 kg.",
       "specThreeTitle": "Jadwal sesuai alamat tujuan",
       "specThreeDescription": "Tim sales mengecek cakupan dan waktu pengiriman berdasarkan lokasi Anda.",
       "requestEyebrow": "TANYAKAN PASOKAN",
@@ -780,7 +780,7 @@
   },
   {
     "delivery": {
-      "description": "Setiap peti ditimbang hingga 15 kg. Biaya dan jadwal kirim Jabodetabek dikonfirmasi berdasarkan jumlah serta alamat tujuan."
+      "description": "Setiap ikat ditimbang hingga 15 kg. Biaya dan jadwal kirim Jabodetabek dikonfirmasi berdasarkan jumlah serta alamat tujuan."
     }
   },
   {

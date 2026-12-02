@@ -7,14 +7,14 @@ const priceFormatter = new Intl.NumberFormat('id-ID', {
 const productForm = document.getElementById('supply-request-form');
 const query = new URLSearchParams(window.location.search);
 const requestedBusiness = query.get('usaha');
-const requestedCrates = query.get('peti');
+const requestedCrates = query.get('ikat');
 const requestedLocation = query.get('lokasi');
 const categoryField = document.getElementById('business-category');
 const quantityField = document.getElementById('order-quantity');
 const unitField = document.getElementById('order-unit');
 const locationField = document.getElementById('delivery-location');
 if (requestedBusiness && [...categoryField.options].some((option) => option.value === requestedBusiness)) categoryField.value = requestedBusiness;
-if (requestedCrates && /^\d+$/.test(requestedCrates) && Number(requestedCrates) > 0) { quantityField.value = requestedCrates; unitField.value = 'peti'; }
+if (requestedCrates && /^\d+$/.test(requestedCrates) && Number(requestedCrates) > 0) { quantityField.value = requestedCrates; unitField.value = 'ikat'; }
 if (requestedLocation) locationField.value = requestedLocation.slice(0, 120);
 const requestButton = document.getElementById('request-submit');
 const requestMessage = document.getElementById('request-message');
@@ -29,9 +29,23 @@ const productState = {
   requestTemplate: ''
 };
 
+function formatDeliverySchedule(value) {
+  if (!value) return 'Tidak dicantumkan';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  }).format(date) + ' WIB';
+}
+
 function isValidRequestTemplate(template) {
   const allowedTokens = new Set([
-    'name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location', 'frequency', 'schedule', 'notes', 'price'
+    'name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location', 'frequency', 'schedule', 'notes', 'price', 'cratePrice'
   ]);
   const tokens = [...template.matchAll(/\{([^}]+)\}/g)].map(([, token]) => token);
   return ['name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location'].every((token) => tokens.includes(token)) &&
@@ -41,20 +55,26 @@ function isValidRequestTemplate(template) {
 function updateRequestPreview() {
   const quantity = Number(quantityInput.value);
   const quantitySummary = document.getElementById('request-quantity-summary');
-  quantitySummary.textContent = Number.isSafeInteger(quantity) && quantity > 0
-    ? `${quantity.toLocaleString('id-ID')} ${unitInput.value === 'peti' ? 'peti (15 kg)' : 'kg'}`
-    : 'Belum diisi';
-  const unitPrice = unitInput.value === 'peti' ? productState.pricePerCrate : productState.pricePerKg;
+  if (Number.isSafeInteger(quantity) && quantity > 0) {
+    const formattedQty = quantity.toLocaleString('id-ID');
+    quantitySummary.textContent = unitInput.value === 'ikat'
+      ? `${formattedQty} ikat (${(quantity * 15).toLocaleString('id-ID')} kg)`
+      : `${formattedQty} kg`;
+  } else {
+    quantitySummary.textContent = 'Belum diisi';
+  }
+
+  const unitPrice = unitInput.value === 'ikat' ? productState.pricePerCrate : productState.pricePerKg;
   document.getElementById('request-price-summary').textContent = unitPrice > 0
-    ? `${priceFormatter.format(unitPrice)} / ${unitInput.value === 'peti' ? 'peti 15 kg' : 'kg'}`
-    : 'Mohon konfirmasi harga terbaru';
+    ? `${priceFormatter.format(unitPrice)} / ${unitInput.value === 'ikat' ? 'ikat (15 kg)' : 'kg'}`
+    : 'Dikonfirmasi tim sales';
 
   const requiredFields = [...productForm.querySelectorAll('[required]')];
   const completed = requiredFields.filter((field) => field.value.trim() && field.checkValidity()).length;
   const progress = document.getElementById('request-completion-progress');
   progress.setAttribute('aria-valuemax', String(requiredFields.length));
   progress.setAttribute('aria-valuenow', String(completed));
-  progress.setAttribute('aria-valuetext', `${completed} dari ${requiredFields.length} informasi wajib terisi`);
+  progress.setAttribute('aria-valuetext', `${completed} dari ${requiredFields.length} data wajib terisi`);
   progress.style.setProperty('--completion', `${(completed / requiredFields.length) * 100}%`);
   document.querySelector('.request-form-step').textContent =
     `${String(completed).padStart(2, '0')} / ${String(requiredFields.length).padStart(2, '0')}`;
@@ -64,6 +84,13 @@ function updateRequestPreview() {
 
 productForm.addEventListener('input', updateRequestPreview);
 productForm.addEventListener('change', updateRequestPreview);
+function clearRequestMessage() {
+  requestMessage.textContent = '';
+  requestMessage.classList.remove('is-error');
+}
+productForm.addEventListener('input', clearRequestMessage);
+productForm.addEventListener('change', clearRequestMessage);
+productForm.addEventListener('invalid', clearRequestMessage, true);
 updateRequestPreview();
 
 const menuToggle = document.querySelector('.menu-toggle');
@@ -122,28 +149,29 @@ async function loadProductSettings() {
 
   const kgPrice = productState.pricePerKg > 0
     ? priceFormatter.format(productState.pricePerKg)
-    : 'Hubungi sales';
+    : 'Konfirmasi sales';
   document.getElementById('product-price-kg').textContent = kgPrice;
   document.getElementById('product-price-crate').textContent = productState.pricePerCrate > 0
-    ? `${priceFormatter.format(productState.pricePerCrate)} / peti 15 kg`
-    : 'Harga peti 15 kg dikonfirmasi sales';
+    ? `${priceFormatter.format(productState.pricePerCrate)} / ikat (15 kg)`
+    : 'Harga ikat (15 kg) dikonfirmasi tim sales';
   document.getElementById('request-price-summary').textContent = productState.pricePerKg > 0
     ? `${kgPrice} / kg`
-    : 'Mohon konfirmasi harga terbaru';
+    : 'Dikonfirmasi tim sales';
   document.getElementById('product-region').textContent = productState.areaServed;
   const productImage = document.getElementById('product-main-image');
   loadSiteImage(productImage, 'product-main').catch((error) => {
     console.warn('Gagal memuat gambar produk:', error);
   });
+
+  const readyStockText = data.content.stock?.readyLabel || 'Pasokan siap dijadwalkan';
+  const unavailableStockText = data.content.stock?.unavailableLabel || 'Tanyakan ketersediaan kepada sales';
   document.getElementById('product-utility-status').textContent = productState.stockReady
-    ? `Pasokan tersedia untuk dijadwalkan di ${productState.areaServed}`
-    : `Tanyakan ketersediaan untuk wilayah ${productState.areaServed}`;
+    ? (data.content.navigation?.utilityStockReady || `Pasokan tersedia. Tanyakan jadwal kirim ke ${productState.areaServed}.`)
+    : (data.content.navigation?.utilityStockCheck || `Tanyakan ketersediaan dan jadwal kirim ke ${productState.areaServed}.`);
 
   const stockLabel = document.getElementById('product-stock-label');
   const stockLine = stockLabel.parentElement;
-  stockLabel.textContent = productState.stockReady
-    ? 'Tersedia untuk dijadwalkan'
-    : 'Tanyakan ketersediaan ke tim sales';
+  stockLabel.textContent = productState.stockReady ? readyStockText : unavailableStockText;
   stockLine.classList.toggle('is-ready', productState.stockReady);
   stockLine.classList.toggle('is-check', !productState.stockReady);
   requestButton.disabled = false;
@@ -154,10 +182,11 @@ async function loadProductSettings() {
 
 productForm.addEventListener('submit', (event) => {
   event.preventDefault();
+  requestMessage.textContent = '';
   requestMessage.classList.remove('is-error');
   if (!productForm.reportValidity()) return;
   if (!productState.whatsappNumber) {
-    showRequestError('Data kontak sales belum tersedia. Muat ulang halaman atau hubungi sales melalui beranda.');
+    showRequestError('Kontak sales belum tersedia. Muat ulang halaman atau hubungi tim sales melalui beranda.');
     return;
   }
 
@@ -165,49 +194,57 @@ productForm.addEventListener('submit', (event) => {
   const buyerWhatsapp = String(formData.get('buyerWhatsapp')).trim();
   const whatsappDigits = buyerWhatsapp.replace(/\D/g, '');
   if (!/^[0-9]{8,20}$/.test(buyerWhatsapp) || !/^\d{8,15}$/.test(whatsappDigits)) {
-    showRequestError('Nomor WhatsApp belum valid. Gunakan 8-15 digit angka, diawali 0 atau 62.');
+    showRequestError('Nomor WhatsApp belum sesuai. Masukkan 8 hingga 15 digit, misalnya 081234567890.');
     return;
   }
   const quantity = Number(formData.get('quantity'));
   const unit = formData.get('unit');
-  const unitPrice = unit === 'peti' ? productState.pricePerCrate : productState.pricePerKg;
+  const unitPrice = unit === 'ikat' ? productState.pricePerCrate : productState.pricePerKg;
   const priceText = unitPrice > 0
-    ? `${priceFormatter.format(unitPrice)} / ${unit === 'peti' ? 'peti 15 kg' : 'kg'}`
-    : 'Mohon informasikan harga terbaru';
+    ? `${priceFormatter.format(unitPrice)} / ${unit === 'ikat' ? 'ikat (15 kg)' : 'kg'}`
+    : 'Mohon konfirmasi harga terbaru';
+  const formattedQty = quantity.toLocaleString('id-ID');
+  const unitDisplay = unit === 'ikat'
+    ? `ikat (total ${(quantity * 15).toLocaleString('id-ID')} kg)`
+    : 'kg';
+
   const messageValues = {
     name: String(formData.get('buyerName')).trim(),
     business: String(formData.get('businessName')).trim(),
     category: String(formData.get('businessCategory')).trim(),
     whatsapp: buyerWhatsapp,
-    quantity: quantity.toLocaleString('id-ID'),
-    unit: unit === 'peti' ? 'peti 15 kg' : 'kg',
+    quantity: formattedQty,
+    unit: unitDisplay,
     location: String(formData.get('deliveryLocation')).trim(),
     frequency: String(formData.get('deliveryFrequency')).trim() || 'Tidak ditentukan',
-    schedule: String(formData.get('deliverySchedule')).trim() || 'Tidak dicantumkan',
+    schedule: formatDeliverySchedule(String(formData.get('deliverySchedule')).trim()),
     notes: String(formData.get('notes')).trim() || 'Tidak ada',
-    price: priceText
+    price: priceText,
+    cratePrice: productState.pricePerCrate > 0
+      ? priceFormatter.format(productState.pricePerCrate)
+      : 'konfirmasi tim sales'
   };
   const message = productState.requestTemplate.replace(
-    /\{(name|business|category|whatsapp|quantity|unit|location|frequency|schedule|notes|price)\}/g,
+    /\{(name|business|category|whatsapp|quantity|unit|location|frequency|schedule|notes|price|cratePrice)\}/g,
     (placeholder, key) => messageValues[key]
   );
   if (/\{[^}]+\}/.test(message)) {
-    showRequestError('Template WhatsApp memiliki placeholder yang belum didukung. Hubungi admin situs.');
+    showRequestError('Format template WhatsApp memiliki variabel yang belum dikenali. Silakan hubungi admin situs.');
     return;
   }
 
   const whatsappUrl = `https://wa.me/${productState.whatsappNumber}?text=${encodeURIComponent(message)}`;
   const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   if (whatsappWindow) whatsappWindow.opener = null;
-  requestMessage.textContent = 'Ringkasan permintaan dibuka di WhatsApp. Tinjau lalu kirim pesan untuk menghubungi sales.';
+  requestMessage.textContent = 'Draf permintaan sudah dibuka di WhatsApp. Periksa rinciannya, lalu kirim pesan kepada tim sales.';
 });
 
 loadProductSettings().catch((error) => {
-  document.getElementById('product-price-kg').textContent = 'Tanyakan ke tim sales';
-  document.getElementById('product-price-crate').textContent = 'Harga dan stok akan dikonfirmasi oleh tim sales';
-  document.getElementById('request-price-summary').textContent = 'Mohon konfirmasi harga terbaru';
-  document.getElementById('product-stock-label').textContent = 'Tanyakan ketersediaan ke tim sales';
+  document.getElementById('product-price-kg').textContent = 'Konfirmasi sales';
+  document.getElementById('product-price-crate').textContent = 'Harga ikat (15 kg) dan stok dikonfirmasi tim sales';
+  document.getElementById('request-price-summary').textContent = 'Dikonfirmasi tim sales';
+  document.getElementById('product-stock-label').textContent = 'Tanyakan ketersediaan kepada sales';
   document.getElementById('product-stock-label').parentElement.classList.add('is-check');
-  showRequestError('Data kontak sales belum termuat, sehingga formulir belum dapat membuka WhatsApp. Coba muat ulang halaman.');
+  showRequestError('Harga atau kontak sales belum dapat dimuat. Muat ulang halaman untuk mencoba kembali.');
   console.warn('Gagal memuat informasi produk dari API:', error);
 });

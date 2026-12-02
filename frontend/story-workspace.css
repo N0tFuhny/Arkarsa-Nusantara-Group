@@ -123,7 +123,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .brief-preview { max-width: 680px; margin-top: .75rem; padding: 1rem; background: #fff; }
 .brief-preview-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--color-amber-text); font-size: max(12px, .7rem); font-weight: 700; letter-spacing: .08em; }
 .copy-brief-button { min-height: 44px; padding: .4rem .65rem; border: 1px solid var(--color-border); border-radius: 3px; background: white; color: var(--color-navy); cursor: pointer; font-size: .76rem; letter-spacing: 0; }
-.brief-preview > p { margin-top: .6rem; color: var(--color-text-muted); font-size: .88rem; }
+.brief-preview > p { margin-top: .6rem; color: var(--color-text-muted); font-size: .88rem; white-space: pre-line; }
 .order-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: 1rem; }
 .order-actions .button { text-align: center; }
 .order-actions .form-followup-link { margin-top: 0; }
@@ -251,6 +251,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .product-page .request-section { background: var(--color-surface-alt); }
 .product-page .request-form { background: var(--color-surface); border-color: var(--color-border); }
 .product-page .request-summary { background: var(--color-surface-alt); }
+.product-page .schedule-hint { margin: .1rem 0 0; color: var(--color-text-muted); font-size: max(12px, .59rem); line-height: 1.55; }
 .product-page .request-summary > div:hover { background: var(--color-surface); }
 .product-page .request-field :is(input, select, textarea) { background: var(--color-surface); }
 .product-page .product-photo { background: var(--color-surface-alt); }
@@ -299,3 +300,51 @@ body.about-page .about-contact h2 { font-size: var(--text-h2); }
 body.home-page h3,
 body.product-page h3,
 body.about-page h3 { font-size: var(--text-h3); }
+
+:root { --section-space: clamp(4.5rem, 6.7vw, 6rem); }
+.home-page :is(.section, .story-chapter, .order-workspace-section, .service-note-section, .about-note-section, .contact-note-section, .insights-section),
+.product-page :is(.section, .product-details-section, .request-section),
+.about-page :is(.section, .about-story, .about-method, .about-principles, .about-contact) {
+  padding-block: var(--section-space);
+}
+.mobile-condensed > summary {
+  color: var(--color-navy);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.mobile-condensed > summary:focus-visible {
+  outline: 3px solid var(--color-amber-text);
+  outline-offset: 3px;
+}
+@media (min-width: 761px) {
+  .mobile-condensed > summary { display: none; }
+}
+@media (max-width: 1023px) {
+  :root { --section-space: 3.5rem; }
+}
+@media (max-width: 760px) {
+  :root { --section-space: 2.5rem; }
+  .mobile-condensed > summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: .5rem 0;
+  }
+  .chapter-mobile-visual:empty { display: none; }
+  .chapter-mobile-visual { max-height: 144px; }
+  .chapter-mobile-visual img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .chapter-disclosure[open] > summary { margin-bottom: .75rem; }
+  .chapter-disclosure .grade-disclosure { margin: 0; }
+  .service-note-list, .insight-list { margin-top: 1rem; }
+  .story-opening .opening-price-note { padding-bottom: 0; }
+  #delivery .chapter-facts, .contact-note-secondary { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-visual, .story-progress span { transition: none; }
+}

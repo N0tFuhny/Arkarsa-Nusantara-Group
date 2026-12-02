@@ -1,0 +1,34 @@
+.location-autocomplete { position: relative; }
+.location-suggestions {
+  position: absolute;
+  inset: calc(100% + .35rem) 0 auto;
+  z-index: 30;
+  max-height: min(20rem, 42vh);
+  overflow: auto;
+  margin: 0;
+  padding: .25rem;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  list-style: none;
+}
+.location-suggestions[hidden] { display: none; }
+.location-suggestions [role="option"] {
+  display: grid;
+  min-height: 56px;
+  align-content: center;
+  gap: .15rem;
+  padding: .55rem .7rem;
+  cursor: pointer;
+}
+.location-suggestions [role="option"]:hover,
+.location-suggestions [role="option"][aria-selected="true"] { background: var(--color-surface-alt); }
+.location-suggestions [role="option"]:active { background: #e8a024; }
+.location-suggestion-name { color: var(--color-navy); font-size: .88rem; font-weight: 700; }
+.location-suggestion-context { color: var(--color-text-muted); font-size: .75rem; line-height: 1.4; }
+.location-hint, .location-status {
+  margin: .35rem 0 0;
+  color: var(--color-text-muted);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.location-status:empty { display: none; }
