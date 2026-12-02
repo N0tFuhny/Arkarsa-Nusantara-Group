@@ -370,27 +370,15 @@
       "multiline": false
     },
     {
-      "path": "navigation.capabilities",
-      "section": "Navigasi & beranda",
-      "label": "Menu layanan",
-      "multiline": false
-    },
-    {
       "path": "navigation.sectors",
       "section": "Navigasi & beranda",
-      "label": "Menu industri",
-      "multiline": false
-    },
-    {
-      "path": "navigation.delivery",
-      "section": "Navigasi & beranda",
-      "label": "Menu distribusi",
+      "label": "Menu Untuk Bisnis",
       "multiline": false
     },
     {
       "path": "navigation.about",
       "section": "Navigasi & beranda",
-      "label": "Menu tentang kami",
+      "label": "Menu Tentang Kami",
       "multiline": false
     },
     {
