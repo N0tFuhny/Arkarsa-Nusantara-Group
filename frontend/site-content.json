@@ -18,12 +18,12 @@
     },
     "navigation": {
       "capabilities": "Layanan",
-      "sectors": "Jenis usaha",
+      "sectors": "Untuk Bisnis",
       "delivery": "Pengiriman",
-      "about": "Tentang kami",
+      "about": "Tentang Kami",
       "routinePrompt": "Mencari pasokan rutin?",
       "routineLink": "Hubungi tim sales",
-      "secondaryAction": "Kenali Produk",
+      "secondaryAction": "Lihat detail produk",
       "utilityStockReady": "Pasokan telur untuk usaha di Jabodetabek",
       "utilityStockCheck": "Tanyakan ketersediaan kepada tim sales",
       "partnerLabel": "LAYANAN PASOKAN TELUR",
@@ -48,19 +48,19 @@
     },
     "hero": {
       "badge": "PASOKAN TELUR UNTUK USAHA · JABODETABEK",
-      "titleStart": "Pasokan telur berkualitas",
-      "titleHighlight": "untuk pertumbuhan bisnis Anda.",
+      "titleStart": "Pasokan telur ayam negeri",
+      "titleHighlight": "dari peternakan sendiri untuk usaha Anda.",
       "descriptionStart": "Solusi pasokan telur ayam negeri untuk ",
       "bakeryAudience": "bakery dan toko kue",
       "descriptionMiddle": ", serta ",
       "groceryAudience": "grosir dan mitra distribusi",
-      "descriptionEnd": " di Jabodetabek. Tim kami membantu mengecek kebutuhan, harga, ketersediaan, dan jadwal pengiriman.",
+      "descriptionEnd": " di Jabodetabek. Tim Arkarsa membantu mengecek jumlah, harga, dan jadwal.",
       "operationsLabel": "INFORMASI PASOKAN",
-      "operationsUpdateLabel": "PEMBARUAN PASOKAN",
-      "photoAlt": "Tumpukan tray telur ayam untuk pasokan usaha.",
-      "priceLabel": "HARGA TERKINI",
+      "operationsUpdateLabel": "Pembaruan pasokan",
+      "photoAlt": "Telur ayam yang disiapkan untuk pemeriksaan sebelum dikirim",
+      "priceLabel": "Harga per kilogram",
       "priceUnit": "/ kg",
-      "crateUnit": "Peti 15 kg",
+      "crateUnit": "Harga peti 15 kg",
       "priceDisclaimer": "Harga dan ketersediaan dapat berubah. Hubungi tim sales sebelum membuat pesanan.",
       "trustFeatures": [
         "Pemeriksaan produk",
@@ -129,18 +129,18 @@
       ]
     },
     "solutions": {
-      "title": "Untuk produksi maupun penjualan kembali.",
+      "title": "Pasokan mengikuti kebutuhan usaha.",
       "eyebrow": "SIAPA YANG KAMI LAYANI",
       "lead": "Kebutuhan bakery dan grosir berbeda. Ceritakan volume serta jadwal yang Anda perlukan kepada tim kami.",
       "cards": [
         {
-          "badge": "PRODUKSI PANGAN",
-          "title": "Bakery, Pastry & Toko Kue",
-          "summary": "Pasokan telur untuk mendukung kebutuhan produksi bakery dan toko kue.",
+          "badge": "Bakery & toko kue",
+          "title": "Bakery, pastry & toko kue",
+          "summary": "Ceritakan jumlah dan ritme produksi. Tim sales akan membantu mengonfirmasi pasokan dan waktu penerimaan.",
           "points": [
             {
               "lead": "Kebutuhan produksi:",
-              "text": " sampaikan jumlah yang diperlukan untuk kegiatan usaha Anda."
+              "text": " sampaikan jumlah untuk kegiatan usaha."
             },
             {
               "lead": "Jadwal pengiriman:",
@@ -153,9 +153,9 @@
           ]
         },
         {
-          "badge": "DISTRIBUSI & RETAIL",
-          "title": "Grosir Sembako & Agen Telur",
-          "summary": "Pasokan untuk grosir dan agen yang menjual telur kembali.",
+          "badge": "Grosir & agen",
+          "title": "Grosir sembako & agen telur",
+          "summary": "Sampaikan perkiraan volume dan lokasi usaha untuk membahas harga serta jadwal pengiriman.",
           "points": [
             {
               "lead": "Jumlah pesanan:",
@@ -163,7 +163,7 @@
             },
             {
               "lead": "Pasokan rutin:",
-              "text": " sampaikan jadwal pengadaan yang biasa digunakan."
+              "text": " sampaikan jadwal pengadaan."
             },
             {
               "lead": "Harga terbaru:",
@@ -175,13 +175,13 @@
     },
     "delivery": {
       "eyebrow": "DISTRIBUSI & PENGIRIMAN",
-      "title": "Tentukan jadwal kirim bersama tim kami.",
-      "description": "Sampaikan jumlah pesanan dan alamat tujuan. Tim sales akan mengecek cakupan layanan, biaya, dan waktu pengiriman.",
+      "title": "Peti 15 kg untuk kebutuhan usaha.",
+      "description": "Setiap peti ditimbang hingga 15 kg. Biaya dan jadwal kirim Jabodetabek dikonfirmasi berdasarkan jumlah serta alamat tujuan.",
       "minimumLabel": "Minimum pemesanan",
       "minimumValue": "Tanyakan kepada tim sales",
       "freeShippingLabel": "Cakupan layanan",
       "freeShippingValue": "Jabodetabek, disesuaikan dengan alamat tujuan.",
-      "noteTitle": "CATATAN PENGIRIMAN",
+      "noteTitle": "Catatan pengiriman",
       "noteDescription": "Tim sales mengonfirmasi biaya dan waktu kirim setelah menerima jumlah pesanan serta alamat tujuan."
     },
     "about": {
@@ -263,7 +263,7 @@
       "contactTitle": "Sedang mencari pasokan telur untuk usaha?",
       "contactDescription": "Kirim jumlah kebutuhan dan alamat tujuan. Tim sales akan membantu mengecek harga, stok, dan jadwal pengiriman.",
       "photoCaption": "PASOKAN TELUR UNTUK USAHA",
-      "photoAlt": "Telur ayam dalam genggaman dengan latar kandang ayam."
+      "photoAlt": "Telur ayam di area peternakan"
     }
   },
   "fields": [
