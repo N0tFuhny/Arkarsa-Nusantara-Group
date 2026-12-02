@@ -248,7 +248,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     line-height: 1.15;
   }
 }
-.about-page .about-cover, .about-page .about-contact { background-color: #0c284c; } .about-page .about-story { background-color: #f4f6f9; } .about-page .about-principles { background-color: #fff; } .about-page .about-cover-index { border-radius: 0; background: transparent; } .about-page .about-cover h1 em { color: #e8c98f; } .about-page .about-contact-panel { background: #fff; }
+.about-page .about-cover, .about-page .about-contact { background-color: #0c284c; } .about-page .about-story { background-color: #f4f6f9; } .about-page .about-principles { background-color: #fff; } .about-page .about-cover-index { border-radius: 0; background: transparent; } .about-page .about-cover-index .about-index-label, .about-page .about-cover-index dt, .about-page .about-cover-index .about-index-footer { color: #e8c98f; } .about-page .about-cover-index dd, .about-page .about-cover-bottom .container { color: #e1e7ef; } .about-page .about-cover h1 em { color: #e8c98f; } .about-page .about-contact-panel { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .product-page, .about-page, .product-page *, .about-page * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 .home-page .site-header { box-shadow: none; }
 .home-page .site-footer { margin-top: 0; }
