@@ -63,9 +63,9 @@
       "crateUnit": "Harga peti 15 kg",
       "priceDisclaimer": "Harga dan ketersediaan dapat berubah. Hubungi tim sales sebelum membuat pesanan.",
       "trustFeatures": [
-        "Pemeriksaan produk",
-        "Jadwal dibicarakan",
-        "Pengiriman dikoordinasikan"
+        "Peternakan sendiri",
+        "Sortir setiap hari",
+        "Timbangan presisi"
       ]
     },
     "proof": {
@@ -412,12 +412,6 @@
       "multiline": false
     },
     {
-      "path": "navigation.partnerLabel",
-      "section": "Navigasi & beranda",
-      "label": "Label bawah hero",
-      "multiline": false
-    },
-    {
       "path": "navigation.regionLabel",
       "section": "Navigasi & beranda",
       "label": "Wilayah bawah hero",
@@ -557,20 +551,20 @@
     },
     {
       "path": "hero.trustFeatures.0",
-      "section": "Harga & ketersediaan",
-      "label": "Poin layanan singkat 1",
+      "section": "Hero dan pasokan",
+      "label": "Fakta pasokan singkat 1",
       "multiline": false
     },
     {
       "path": "hero.trustFeatures.1",
-      "section": "Harga & ketersediaan",
-      "label": "Poin layanan singkat 2",
+      "section": "Hero dan pasokan",
+      "label": "Fakta pasokan singkat 2",
       "multiline": false
     },
     {
       "path": "hero.trustFeatures.2",
-      "section": "Harga & ketersediaan",
-      "label": "Poin layanan singkat 3",
+      "section": "Hero dan pasokan",
+      "label": "Fakta pasokan singkat 3",
       "multiline": false
     },
     {
