@@ -253,3 +253,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .home-page .site-header { box-shadow: none; }
 .home-page .site-footer { margin-top: 0; }
 .home-page .story-primary-action.is-restock { background: #e8a024; }
+/* Keep shared public navigation and utility links usable as touch targets. */
+.site-header .brand-link,
+.site-footer .footer-brand-link { min-height: 44px; }
+.skip-link,
+.product-skip-link,
+.about-skip-link { display: inline-flex; min-height: 44px; align-items: center; }
+.home-page .about-note-routine a,
+.product-page .product-breadcrumb a { display: inline-flex; min-height: 44px; align-items: center; }
