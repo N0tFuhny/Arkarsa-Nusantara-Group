@@ -444,7 +444,7 @@
     {
       "path": "products.requestWhatsappTemplate",
       "section": "Pesan untuk sales",
-      "label": "Template formulir produk (placeholder: {name}, {business}, {category}, {whatsapp}, {quantity}, {unit}, {location}, {frequency}, {schedule}, {notes}, {price})",
+      "label": "Template formulir produk (placeholder: {name}, {business}, {category}, {whatsapp}, {quantity}, {unit}, {location}, {frequency}, {schedule}, {notes}, {price}, {cratePrice})",
       "multiline": true
     },
     {

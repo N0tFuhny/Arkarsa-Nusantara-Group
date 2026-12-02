@@ -453,7 +453,7 @@ updateForm.addEventListener('submit', async (event) => {
     const requiredTemplateTokens = ['name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location'];
     const missingTemplateTokens = requiredTemplateTokens.filter((token) => !templateTokens.includes(token));
     const unsupportedTemplateTokens = templateTokens.filter((token) =>
-      !['name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location', 'frequency', 'schedule', 'notes', 'price'].includes(token)
+      !['name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location', 'frequency', 'schedule', 'notes', 'price', 'cratePrice'].includes(token)
     );
     if (missingTemplateTokens.length || unsupportedTemplateTokens.length) {
       showMessage(

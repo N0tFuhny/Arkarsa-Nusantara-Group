@@ -28,12 +28,15 @@ assert.ok(
 );
 const requestTemplate = content.defaults.products.requestWhatsappTemplate;
 const requestTemplateTokens = [...requestTemplate.matchAll(/\{([^}]+)\}/g)].map(([, token]) => token);
+const requestTemplateField = content.fields.find((field) => field.path === 'products.requestWhatsappTemplate');
+const requestTemplateLabelTokens = [...requestTemplateField.label.matchAll(/\{([^}]+)\}/g)].map(([, token]) => token);
 const allowedRequestTemplateTokens = [
   'name', 'business', 'category', 'whatsapp', 'quantity', 'unit', 'location',
   'frequency', 'schedule', 'notes', 'price', 'cratePrice'
 ];
 for (const token of allowedRequestTemplateTokens) {
   assert.ok(requestTemplate.includes(`{${token}}`), `Product WhatsApp template is missing {${token}}.`);
+  assert.ok(requestTemplateLabelTokens.includes(token), `Product WhatsApp template label must list {${token}}.`);
 }
 for (const token of requestTemplateTokens) {
   assert.ok(allowedRequestTemplateTokens.includes(token), `Product WhatsApp template has an unsupported token: {${token}}.`);

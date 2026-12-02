@@ -158,7 +158,7 @@ Dashboard Sections:
 | `hero` | Home hero CTA | `{price}`, `{cratePrice}` |
 | `quote` | Home contact CTA, order workspace | `{price}`, `{cratePrice}` |
 | `mobile` | Mobile bar | `{price}` |
-| `products.requestWhatsappTemplate` | Products form submit | `{name}`, `{business}`, `{category}`, `{whatsapp}`, `{quantity}`, `{unit}`, `{location}`, `{frequency}`, `{schedule}`, `{notes}`, `{price}` |
+| `products.requestWhatsappTemplate` | Products form submit | `{name}`, `{business}`, `{category}`, `{whatsapp}`, `{quantity}`, `{unit}`, `{location}`, `{frequency}`, `{schedule}`, `{notes}`, `{price}`, `{cratePrice}` |
 
 **All templates auto-replace `{price}` and `{cratePrice}` with formatted API prices.**
 
