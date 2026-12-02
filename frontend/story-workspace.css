@@ -9,6 +9,12 @@
   --color-text-muted: #4a5568;
   --color-border: #d9dee6;
   --text-display: clamp(2.25rem, 1.6rem + 3.2vw, 4.25rem);
+  --text-h1: clamp(2rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-h2: clamp(1.625rem, 1.25rem + 1.6vw, 2.5rem);
+  --text-h3: clamp(1.125rem, 1rem + .6vw, 1.375rem);
+  --text-body: 1rem;
+  --text-small: .875rem;
+  --text-label: .75rem;
   --font-site: "Plus Jakarta Sans", Arial, sans-serif;
   --font-body: var(--font-site);
   --font-display: var(--font-site);
@@ -271,3 +277,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .about-skip-link { display: inline-flex; min-height: 44px; align-items: center; }
 .home-page .about-note-routine a,
 .product-page .product-breadcrumb a { display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Shared public type scale: display belongs to the homepage; supporting pages use h1. */
+body.home-page .story-opening h1 { font-size: var(--text-display); }
+body.product-page .product-intro h1,
+body.about-page .about-cover h1 { font-size: var(--text-h1); }
+body.home-page h2 { font-size: var(--text-h2); }
+body.product-page .product-details-heading h2,
+body.product-page .request-intro h2,
+body.about-page .about-story-copy h2,
+body.about-page .about-method-heading h2,
+body.about-page .about-principles-layout h2,
+body.about-page .about-contact h2 { font-size: var(--text-h2); }
+body.home-page h3,
+body.product-page h3,
+body.about-page h3 { font-size: var(--text-h3); }
