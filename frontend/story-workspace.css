@@ -41,7 +41,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .primary-navigation > a:not(.button):hover, .text-link:hover { color: var(--color-amber-text); }
 .button, .button-small { min-height: 48px; padding: .75rem 1.2rem; border: 1px solid var(--color-amber); border-radius: 3px; background: var(--color-amber); color: var(--color-navy); box-shadow: none; font: 700 .88rem/1.3 var(--font-site); transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
 .button:hover, .button-primary:hover { transform: none; background: #f3b94f; color: var(--color-navy); box-shadow: none; }
-.story-opening { position: relative; overflow: hidden; padding: clamp(2rem, 5vw, 4.5rem) 0 0; background: var(--color-navy); color: #fff; }
+.story-opening { position: relative; overflow: hidden; padding: clamp(2rem, 5vw, 4.5rem) 0 11rem; background: var(--color-navy); color: #fff; }
 .story-opening-inner { position: relative; z-index: 1; }
 .story-kicker { color: #e8c98f; font-size: max(12px, .72rem); font-weight: 700; letter-spacing: .1em; }
 .story-opening h1 { max-width: 1320px; margin: clamp(1.25rem, 2.4vw, 2.25rem) 0; font-size: var(--text-display); font-weight: 600; letter-spacing: -.06em; line-height: 1.08; }
@@ -63,7 +63,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .live-data-strip strong { color: #fff; font-size: .99rem; }
 .live-data-strip small { color: #ced7e2; font-size: .75rem; }
 .live-stock-value { color: #ffdb8b !important; }
-.opening-watermark { position: absolute; right: -2rem; bottom: 1rem; z-index: 0; width: clamp(20rem, 45vw, 42rem); height: auto; opacity: .045; filter: brightness(0) invert(1); pointer-events: none; }
+.opening-watermark { position: absolute; right: max(1.5rem, calc((100vw - 1320px) / 2)); bottom: 1.5rem; z-index: 0; width: clamp(15rem, 24vw, 22rem); height: auto; opacity: .06; filter: brightness(0) invert(1); pointer-events: none; }
 .story-workspace { display: grid; width: min(calc(100% - 2rem), 1280px); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: clamp(3.5rem, 4vw, 4rem); margin: 0 auto; padding: 0 2rem; }
 .story-visual-column { position: sticky; top: 96px; display: block; width: 100%; max-height: calc(100vh - 140px); overflow: hidden; padding: .75rem; border-radius: 12px; background: var(--color-surface-alt); }
 .story-visual-frame { position: relative; width: 100%; max-height: min(440px, calc(100vh - 288px)); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: var(--color-surface-alt); }
@@ -170,7 +170,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 @media (max-width: 1023px) {
   body { padding-bottom: 72px; }
-  .story-opening { padding-top: 2.5rem; }
+  .story-opening { padding-top: 2.5rem; padding-bottom: 11rem; }
+  .opening-watermark { width: min(42vw, 16rem); }
   .story-opening h1 { margin: 1.25rem 0; font-size: var(--text-display); line-height: 1.08; }
   .story-workspace { display: block; width: 100%; padding: 0; }
   .story-visual-column { position: static; display: none; max-height: none; }
@@ -195,7 +196,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .container { width: min(100% - 2rem, 680px); }
   .header-inner { min-height: 70px; }
   .header-logo { height: 36px; max-width: 92px; }
-  .story-opening { padding-top: 1.5rem; }
+  .story-opening { padding: 1.5rem 0 7rem; }
   .story-kicker { font-size: max(12px, .65rem); letter-spacing: .07em; line-height: 1.4; }
   .story-opening h1 { margin: 1rem 0; font-size: var(--text-display); line-height: 1.1; }
   .story-opening h1 br { display: none; }
@@ -203,7 +204,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .brand-descriptor { display: none; }
   .story-opening-bottom { align-items: flex-start; flex-direction: column; gap: 1rem; padding-bottom: 1.5rem; }
   .opening-operational-note { gap: .35rem .8rem; margin-top: .65rem; }
-  .opening-watermark { right: -1.5rem; bottom: 4rem; width: min(88vw, 24rem); opacity: .035; }
+  .opening-watermark { right: 1rem; bottom: 1rem; width: min(42vw, 12rem); opacity: .06; }
   .story-opening-actions { gap: .75rem 1.1rem; }
   .live-data-strip { grid-template-columns: 1fr 1fr; }
   .live-data-strip > div { min-height: 78px; padding: .8rem .6rem .8rem 0; }
