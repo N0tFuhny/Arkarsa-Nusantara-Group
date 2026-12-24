@@ -818,6 +818,8 @@ const publicFiles = {
   '/location-autocomplete.js': 'location-autocomplete.js',
   '/indonesia-locations.json': 'indonesia-locations.json',
   '/site-media.js': 'site-media.js',
+  '/wa-captcha.js': 'wa-captcha.js',
+  '/wa-captcha.css': 'wa-captcha.css',
   '/reveal.js': 'reveal.js',
   '/site-content.json': 'site-content.json',
   '/Artifacts/arkarsa_nusantara_group_logo.jpeg': 'Artifacts/arkarsa_nusantara_group_logo.jpeg',

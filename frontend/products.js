@@ -7,20 +7,6 @@ const priceFormatter = new Intl.NumberFormat('id-ID', {
 const productForm = document.getElementById('supply-request-form');
 const formOpenedAt = Date.now();
 const productHoneypot = document.getElementById('company-website');
-const productCaptchaQuestion = document.getElementById('product-captcha-question');
-const productCaptchaInput = document.getElementById('product-captcha-answer');
-const productCaptchaRefresh = document.getElementById('product-captcha-refresh');
-let productCaptchaAnswer = 0;
-
-function refreshProductCaptcha() {
-  const a = Math.floor(Math.random() * 8) + 2;
-  const b = Math.floor(Math.random() * 8) + 1;
-  productCaptchaAnswer = a + b;
-  if (productCaptchaQuestion) productCaptchaQuestion.textContent = `Berapa ${a} + ${b}?`;
-  if (productCaptchaInput) productCaptchaInput.value = '';
-}
-refreshProductCaptcha();
-if (productCaptchaRefresh) productCaptchaRefresh.addEventListener('click', refreshProductCaptcha);
 const query = new URLSearchParams(window.location.search);
 const requestedBusiness = query.get('usaha');
 const requestedCrates = query.get('ikat');
@@ -220,12 +206,6 @@ productForm.addEventListener('submit', (event) => {
     showRequestError('Mohon tunggu sebentar sebelum mengirim permintaan.');
     return;
   }
-  if (productCaptchaInput && Number(productCaptchaInput.value) !== productCaptchaAnswer) {
-    showRequestError('Jawaban verifikasi sederhana belum tepat. Silakan isi hasil penjumlahan yang benar.');
-    refreshProductCaptcha();
-    productCaptchaInput.focus();
-    return;
-  }
   if (!productForm.reportValidity()) return;
   if (!productState.whatsappNumber) {
     showRequestError('Kontak sales belum tersedia. Muat ulang halaman atau hubungi tim sales melalui beranda.');
@@ -276,22 +256,30 @@ productForm.addEventListener('submit', (event) => {
   }
 
   const whatsappUrl = `https://wa.me/${productState.whatsappNumber}?text=${encodeURIComponent(message)}`;
-  const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  if (whatsappWindow) {
-    whatsappWindow.opener = null;
-    requestMessage.textContent = 'Draf permintaan sudah dibuka di WhatsApp. Periksa rinciannya, lalu kirim pesan kepada tim sales.';
-    return;
+  const openWhatsApp = () => {
+    const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      requestMessage.textContent = 'Draf permintaan sudah dibuka di WhatsApp. Periksa rinciannya, lalu kirim pesan kepada tim sales.';
+      return;
+    }
+    const manualLink = document.createElement('a');
+    manualLink.href = whatsappUrl;
+    manualLink.target = '_blank';
+    manualLink.rel = 'noopener noreferrer';
+    manualLink.textContent = 'Buka WhatsApp secara manual';
+    requestMessage.replaceChildren(
+      document.createTextNode('Browser memblokir jendela otomatis. '),
+      manualLink,
+      document.createTextNode(' untuk mengirim draf permintaan ke tim sales.')
+    );
+  };
+
+  if (typeof window.requestWhatsAppVerification === 'function') {
+    window.requestWhatsAppVerification(openWhatsApp, requestButton);
+  } else {
+    openWhatsApp();
   }
-  const manualLink = document.createElement('a');
-  manualLink.href = whatsappUrl;
-  manualLink.target = '_blank';
-  manualLink.rel = 'noopener noreferrer';
-  manualLink.textContent = 'Buka WhatsApp secara manual';
-  requestMessage.replaceChildren(
-    document.createTextNode('Browser memblokir jendela otomatis. '),
-    manualLink,
-    document.createTextNode(' untuk mengirim draf permintaan ke tim sales.')
-  );
 });
 
 async function loadFallbackProductSettings() {

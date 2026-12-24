@@ -1,0 +1,142 @@
+.wa-captcha-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(12 40 76 / 68%);
+  backdrop-filter: blur(3px);
+}
+.wa-captcha-backdrop[hidden] { display: none; }
+.wa-captcha-dialog {
+  width: min(100%, 380px);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  color: #172b43;
+  box-shadow: 0 24px 60px rgb(12 40 76 / 28%);
+  font-family: var(--font-site, "Plus Jakarta Sans", Arial, sans-serif);
+}
+.wa-captcha-header {
+  padding: 1rem 1.15rem;
+  background: #0c284c;
+  color: #fff;
+}
+.wa-captcha-header small {
+  display: block;
+  color: #e8c98f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.wa-captcha-header h2 {
+  margin: .25rem 0 0;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.wa-captcha-body { padding: 1rem 1.15rem; }
+.wa-captcha-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+.wa-captcha-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  min-height: 82px;
+  padding: .5rem;
+  border: 2px solid #d9dee6;
+  border-radius: 6px;
+  background: #f4f6f9;
+  color: #0c284c;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+}
+.wa-captcha-tile:hover {
+  border-color: #0c284c;
+  background: #e9eef5;
+}
+.wa-captcha-tile:focus-visible {
+  outline: 3px solid #8a5b11;
+  outline-offset: 2px;
+}
+.wa-captcha-tile[aria-pressed="true"] {
+  border-color: #e8a024;
+  background: #fff7e6;
+  transform: scale(0.95);
+}
+.wa-captcha-tile[aria-pressed="true"]::after {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: #0c284c;
+  color: #e8a024;
+  font-size: 12px;
+  font-weight: 800;
+  content: "\2713";
+}
+.wa-captcha-tile svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+.wa-captcha-error {
+  min-height: 1.25rem;
+  margin: .65rem 0 0;
+  color: #9a443b;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.wa-captcha-error:empty { display: none; }
+.wa-captcha-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .75rem 1.15rem 1rem;
+  border-top: 1px solid #d9dee6;
+}
+.wa-captcha-actions { display: flex; gap: .5rem; align-items: center; }
+.wa-captcha-btn {
+  min-height: 44px;
+  padding: .55rem .9rem;
+  border-radius: 4px;
+  font: 700 .85rem/1.2 var(--font-site, "Plus Jakarta Sans", Arial, sans-serif);
+  cursor: pointer;
+}
+.wa-captcha-btn-ghost {
+  border: 1px solid #d9dee6;
+  background: #fff;
+  color: #0c284c;
+}
+.wa-captcha-btn-ghost:hover { background: #f4f6f9; }
+.wa-captcha-btn-primary {
+  border: 1px solid #e8a024;
+  background: #e8a024;
+  color: #0c284c;
+}
+.wa-captcha-btn-primary:hover { background: #f3b94f; }
+.wa-captcha-note {
+  margin: .5rem 0 0;
+  color: #4a5568;
+  font-size: 12px;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-captcha-tile { transition: none; }
+  .wa-captcha-tile[aria-pressed="true"] { transform: none; }
+}

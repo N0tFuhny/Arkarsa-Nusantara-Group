@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="story-workspace.css" />
   <link rel="stylesheet" href="location-autocomplete.css" />
   <link rel="stylesheet" href="motion.css" />
+  <link rel="stylesheet" href="wa-captcha.css" />
   <script type="application/ld+json" id="business-schema">
   {"@context":"https://schema.org","@type":"WholesaleStore","name":"Arkarsa Nusantara Group","image":"/Artifacts/arkarsa_nusantara_group_logo.jpeg","description":"Distributor B2B telur ayam negeri Grade A dari peternakan sendiri untuk kebutuhan produksi bakery, toko kue, grosir sembako, dan agen telur di Jabodetabek.","telephone":"+6281278060632","areaServed":"Jabodetabek","priceRange":"Hubungi sales","address":{"@type":"PostalAddress","addressLocality":"Bekasi","addressRegion":"Jawa Barat","addressCountry":"ID"}}
   </script>
@@ -135,13 +136,6 @@
             </div>
             <p id="order-location-hint" class="location-hint">Ketik minimal dua karakter untuk melihat daftar kecamatan/kota di Jabodetabek. Pengiriman di luar Jabodetabek memerlukan konfirmasi ketersediaan armada.</p>
             <div class="estimate-line"><span>Estimasi subtotal produk (belum termasuk ongkir)</span><strong id="order-estimate" class="numeric-value">Harga dikonfirmasi tim sales</strong></div>
-            <div class="simple-captcha" style="margin-top:.5rem;">
-              <label for="order-captcha-answer">Verifikasi sederhana: <strong id="order-captcha-question">...</strong></label>
-              <div style="display:flex;gap:.5rem;align-items:center;margin-top:.3rem;">
-                <input id="order-captcha-answer" name="orderCaptcha" type="number" inputmode="numeric" placeholder="Tulis jawaban angka" autocomplete="off" style="max-width:200px;" />
-                <button type="button" id="order-captcha-refresh" class="copy-brief-button">Ganti soal</button>
-              </div>
-            </div>
           </form>
           <details class="mobile-condensed order-brief-disclosure" open data-mobile-disclosure><summary>Lihat pratinjau ringkasan pesanan</summary><div class="brief-preview">
             <div class="brief-preview-heading"><span>PRATINJAU PESANAN</span><button type="button" id="copy-order-brief" class="copy-brief-button">Salin teks brief</button></div>
@@ -163,6 +157,7 @@
   <footer class="site-footer"><div class="container footer-main"><a href="#home" class="footer-brand-link"><img src="/Artifacts/arkarsa_nusantara_group_logo.jpeg" alt="" /><span><strong data-content="footer.brand">ARKARSA NUSANTARA GROUP</strong><small data-content="footer.descriptor">SUPPLY &amp; DISTRIBUTION</small></span></a><p data-content="footer.text">© 2026 Arkarsa Nusantara Group. Pasokan telur ayam negeri untuk usaha di Jabodetabek.</p><a href="#home" class="back-top"><span data-content="footer.backToTop">KEMBALI KE ATAS</span></a></div><div class="container footer-bottom"><span data-content="footer.region">BEKASI - JAWA BARAT - INDONESIA</span><span data-content="navigation.regionLabel">JABODETABEK - INDONESIA</span><span data-content="footer.tagline">PASOKAN TELUR UNTUK USAHA</span></div></footer>
   <div class="mobile-order-bar"><strong id="mobile-stock-label">Status pasokan dimuat</strong><a href="#order-workspace" data-content="contact.mobileButton">Minta Penawaran via WhatsApp</a></div>
   <script src="/site-media.js" defer></script>
+  <script src="/wa-captcha.js" defer></script>
   <script src="story-workspace.js" defer></script>
   <script src="location-autocomplete.js" defer></script>
   <script src="landing.js" defer></script>

@@ -136,20 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let whatsappNumber = '';
   const simulatorOpenedAt = Date.now();
   const simulatorHoneypot = document.getElementById('order-website');
-  const orderCaptchaQuestion = document.getElementById('order-captcha-question');
-  const orderCaptchaInput = document.getElementById('order-captcha-answer');
-  const orderCaptchaRefresh = document.getElementById('order-captcha-refresh');
-  let orderCaptchaAnswer = 0;
-
-  function refreshOrderCaptcha() {
-    const a = Math.floor(Math.random() * 8) + 2;
-    const b = Math.floor(Math.random() * 8) + 1;
-    orderCaptchaAnswer = a + b;
-    if (orderCaptchaQuestion) orderCaptchaQuestion.textContent = `Berapa ${a} + ${b}?`;
-    if (orderCaptchaInput) orderCaptchaInput.value = '';
-  }
-  refreshOrderCaptcha();
-  if (orderCaptchaRefresh) orderCaptchaRefresh.addEventListener('click', refreshOrderCaptcha);
   const formatRupiah = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
 
   function updateBrief() {
@@ -205,13 +191,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!whatsappNumber) {
       event.preventDefault();
       feedback.textContent = 'Nomor WhatsApp sales sedang dimuat. Silakan coba beberapa saat lagi.';
-      return;
-    }
-    if (orderCaptchaInput && Number(orderCaptchaInput.value) !== orderCaptchaAnswer) {
-      event.preventDefault();
-      feedback.textContent = 'Jawaban verifikasi sederhana belum tepat. Silakan isi hasil penjumlahan yang benar.';
-      refreshOrderCaptcha();
-      orderCaptchaInput.focus();
     }
   });
 
