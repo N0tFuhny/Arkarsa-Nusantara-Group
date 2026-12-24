@@ -135,6 +135,13 @@
             </div>
             <p id="order-location-hint" class="location-hint">Ketik minimal dua karakter untuk melihat daftar kecamatan/kota di Jabodetabek. Pengiriman di luar Jabodetabek memerlukan konfirmasi ketersediaan armada.</p>
             <div class="estimate-line"><span>Estimasi subtotal produk (belum termasuk ongkir)</span><strong id="order-estimate" class="numeric-value">Harga dikonfirmasi tim sales</strong></div>
+            <div class="simple-captcha" style="margin-top:.5rem;">
+              <label for="order-captcha-answer">Verifikasi sederhana: <strong id="order-captcha-question">...</strong></label>
+              <div style="display:flex;gap:.5rem;align-items:center;margin-top:.3rem;">
+                <input id="order-captcha-answer" name="orderCaptcha" type="number" inputmode="numeric" placeholder="Tulis jawaban angka" autocomplete="off" style="max-width:200px;" />
+                <button type="button" id="order-captcha-refresh" class="copy-brief-button">Ganti soal</button>
+              </div>
+            </div>
           </form>
           <details class="mobile-condensed order-brief-disclosure" open data-mobile-disclosure><summary>Lihat pratinjau ringkasan pesanan</summary><div class="brief-preview">
             <div class="brief-preview-heading"><span>PRATINJAU PESANAN</span><button type="button" id="copy-order-brief" class="copy-brief-button">Salin teks brief</button></div>

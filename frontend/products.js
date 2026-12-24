@@ -7,6 +7,20 @@ const priceFormatter = new Intl.NumberFormat('id-ID', {
 const productForm = document.getElementById('supply-request-form');
 const formOpenedAt = Date.now();
 const productHoneypot = document.getElementById('company-website');
+const productCaptchaQuestion = document.getElementById('product-captcha-question');
+const productCaptchaInput = document.getElementById('product-captcha-answer');
+const productCaptchaRefresh = document.getElementById('product-captcha-refresh');
+let productCaptchaAnswer = 0;
+
+function refreshProductCaptcha() {
+  const a = Math.floor(Math.random() * 8) + 2;
+  const b = Math.floor(Math.random() * 8) + 1;
+  productCaptchaAnswer = a + b;
+  if (productCaptchaQuestion) productCaptchaQuestion.textContent = `Berapa ${a} + ${b}?`;
+  if (productCaptchaInput) productCaptchaInput.value = '';
+}
+refreshProductCaptcha();
+if (productCaptchaRefresh) productCaptchaRefresh.addEventListener('click', refreshProductCaptcha);
 const query = new URLSearchParams(window.location.search);
 const requestedBusiness = query.get('usaha');
 const requestedCrates = query.get('ikat');
@@ -204,6 +218,12 @@ productForm.addEventListener('submit', (event) => {
   }
   if (Date.now() - formOpenedAt < 2500) {
     showRequestError('Mohon tunggu sebentar sebelum mengirim permintaan.');
+    return;
+  }
+  if (productCaptchaInput && Number(productCaptchaInput.value) !== productCaptchaAnswer) {
+    showRequestError('Jawaban verifikasi sederhana belum tepat. Silakan isi hasil penjumlahan yang benar.');
+    refreshProductCaptcha();
+    productCaptchaInput.focus();
     return;
   }
   if (!productForm.reportValidity()) return;

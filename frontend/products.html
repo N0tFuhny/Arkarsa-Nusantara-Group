@@ -169,6 +169,13 @@
               <label for="request-notes">Catatan operasional <span>(opsional)</span></label>
               <textarea id="request-notes" name="notes" rows="3" maxlength="400" placeholder="Contoh: akses kendaraan ke gang terbatas atau patokan lokasi bongkar muat"></textarea>
             </div>
+            <div class="request-field request-field-wide">
+              <label for="product-captcha-answer">Verifikasi sederhana: <strong id="product-captcha-question">...</strong></label>
+              <div style="display:flex;gap:.5rem;align-items:center;">
+                <input id="product-captcha-answer" name="productCaptcha" type="number" inputmode="numeric" placeholder="Tulis jawaban angka" autocomplete="off" required style="max-width:200px;" />
+                <button type="button" id="product-captcha-refresh" class="button button-outline" style="min-height:45px;padding:.5rem .9rem;">Ganti soal</button>
+              </div>
+            </div>
           </div>
           <p class="request-privacy-note" data-content="products.requestPrivacy">Rincian formulir ini tidak disimpan di website. Isian digunakan untuk menyusun draf WhatsApp yang dapat Anda periksa sebelum dikirim ke tim sales.</p>
           <p class="request-message" id="request-message" role="status" aria-live="polite"></p>
