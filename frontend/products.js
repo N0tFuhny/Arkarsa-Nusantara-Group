@@ -6,7 +6,6 @@ const priceFormatter = new Intl.NumberFormat('id-ID', {
 
 const productForm = document.getElementById('supply-request-form');
 const formOpenedAt = Date.now();
-const productHoneypot = document.getElementById('company-website');
 const query = new URLSearchParams(window.location.search);
 const requestedBusiness = query.get('usaha');
 const requestedCrates = query.get('ikat');
@@ -198,10 +197,6 @@ productForm.addEventListener('submit', (event) => {
   event.preventDefault();
   requestMessage.textContent = '';
   requestMessage.classList.remove('is-error');
-  if (productHoneypot && productHoneypot.value.trim()) {
-    showRequestError('Permintaan tidak dapat diproses otomatis. Silakan muat ulang halaman dan coba lagi.');
-    return;
-  }
   if (Date.now() - formOpenedAt < 2500) {
     showRequestError('Mohon tunggu sebentar sebelum mengirim permintaan.');
     return;
