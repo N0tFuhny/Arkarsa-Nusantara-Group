@@ -37,8 +37,8 @@
       "mobileButton": "Minta Penawaran via WhatsApp",
       "whatsappMessages": {
         "header": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha. Mohon informasi harga hari ini, ketersediaan, dan jadwal kirim ke lokasi saya. Terima kasih.",
-        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan pasokan telur untuk usaha.\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg atau ikat (15 kg)]\nLokasi pengiriman: [isi kecamatan atau kota]\nHarga referensi: {price}/kg ({cratePrice}/ikat (15 kg)\nMohon cek harga hari ini, ketersediaan stok, ongkir, dan pilihan jadwal. Terima kasih.",
-        "quote": "Halo Tim Arkarsa Nusantara Group, mohon siapkan penawaran pasokan telur untuk usaha saya.\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg atau ikat (15 kg)]\nLokasi pengiriman: [isi kecamatan atau kota]\nHarga referensi: {price}/kg ({cratePrice}/ikat (15 kg)\nMohon konfirmasi harga akhir, minimum pemesanan, ongkir, ketersediaan stok, dan jadwal kirim. Terima kasih.",
+        "hero": "Halo Tim Arkarsa Nusantara Group, saya ingin menjadwalkan pasokan telur untuk usaha.\nJenis usaha: [isi jenis usaha]\nKebutuhan: [isi jumlah kg atau ikat (15 kg)]\nLokasi pengiriman: [isi kecamatan atau kota]\nHarga referensi: {price}/kg ({cratePrice}/ikat 15 kg)\nMohon cek harga hari ini, ketersediaan stok, ongkir, dan pilihan jadwal. Terima kasih.",
+        "quote": "Halo Tim Arkarsa Nusantara Group, mohon siapkan penawaran pasokan telur untuk usaha saya.\nJenis usaha: [isi jenis usaha]\nJumlah kebutuhan: [isi jumlah kg atau ikat (15 kg)]\nLokasi pengiriman: [isi kecamatan atau kota]\nHarga referensi: {price}/kg ({cratePrice}/ikat 15 kg)\nMohon konfirmasi harga akhir, minimum pemesanan, ongkir, ketersediaan stok, dan jadwal kirim. Terima kasih.",
         "mobile": "Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nKebutuhan: [isi jumlah kg atau ikat (15 kg)]\nLokasi pengiriman: [isi kecamatan atau kota]\nMohon info harga hari ini, ketersediaan, dan jadwal kirim. Terima kasih."
       }
     },

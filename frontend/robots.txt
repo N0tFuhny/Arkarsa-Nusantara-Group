@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://arkarsa-nusantara-group.vercel.app/sitemap.xml

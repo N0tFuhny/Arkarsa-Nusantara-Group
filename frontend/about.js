@@ -14,21 +14,33 @@ navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click'
   menuToggle.querySelector('.sr-only').textContent = 'Buka menu';
 }));
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function loadAboutContact() {
-  const response = await fetch('/api/settings', { headers: { Accept: 'application/json' } });
+  const response = await fetchWithTimeout('/api/settings', { headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const result = await response.json();
   const data = result.data;
   const content = data?.content;
   const number = content?.contact?.whatsappNumber;
+  const pricePerKg = Number(data?.price_per_kg);
+  const pricePerCrate = Number(data?.price_per_crate);
   if (
     !result.success ||
     !/^\d{8,15}$/.test(number) ||
     typeof data.is_stock_ready !== 'boolean' ||
-    !Number.isSafeInteger(Number(data.price_per_kg)) ||
-    Number(data.price_per_kg) <= 0 ||
-    !Number.isSafeInteger(Number(data.price_per_crate)) ||
-    Number(data.price_per_crate) <= 0
+    !Number.isSafeInteger(pricePerKg) ||
+    pricePerKg < 0 ||
+    !Number.isSafeInteger(pricePerCrate) ||
+    pricePerCrate < 0
   ) {
     throw new Error('Kontak sales tidak valid');
   }
@@ -51,16 +63,21 @@ async function loadAboutContact() {
     currency: 'IDR',
     maximumFractionDigits: 0
   }).format(value);
-  const message = `Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nHarga referensi: ${formatPrice(data.price_per_kg)}/kg (${formatPrice(data.price_per_crate)}/ikat (15 kg).\nMohon konfirmasi harga hari ini, ketersediaan, ongkir, dan jadwal kirim ke lokasi saya. Terima kasih.`;
+  const priceSummary = pricePerKg > 0 && pricePerCrate > 0
+    ? `${formatPrice(pricePerKg)}/kg (${formatPrice(pricePerCrate)}/ikat 15 kg)`
+    : 'dikonfirmasi tim sales';
+  const message = `Halo Tim Arkarsa Nusantara Group, saya ingin menanyakan pasokan telur untuk usaha.\nHarga referensi: ${priceSummary}.\nMohon konfirmasi harga hari ini, ketersediaan, ongkir, dan jadwal kirim ke lokasi saya. Terima kasih.`;
   const link = document.getElementById('about-whatsapp-link');
   link.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
 
   const profileImage = document.getElementById('about-profile-image');
-  loadSiteImage(profileImage, 'about-profile').catch((error) => {
-    console.warn('Gagal memuat gambar profil:', error);
-  });
+  if (profileImage && typeof loadSiteImage === 'function') {
+    loadSiteImage(profileImage, 'about-profile').catch((error) => {
+      console.warn('Gagal memuat gambar profil:', error);
+    });
+  }
 }
 
 loadAboutContact().catch((error) => {

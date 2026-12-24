@@ -1,12 +1,13 @@
 function applySiteContent(content, formattedPrice) {
-  const updates = [...document.querySelectorAll('[data-content]')].map((element) => {
+  document.querySelectorAll('[data-content]').forEach((element) => {
     const value = element.dataset.content.split('.').reduce((current, key) => current && current[key], content);
-    if (typeof value !== 'string') throw new Error(`Konten website tidak valid: ${element.dataset.content}`);
-    return { element, value: value.replaceAll('{price}', formattedPrice) };
-  });
-  updates.forEach(({ element, value }) => {
-    if (element.dataset.contentAttribute) element.setAttribute(element.dataset.contentAttribute, value);
-    else element.textContent = value;
+    if (typeof value !== 'string') {
+      console.warn(`Konten website dilewati karena tidak valid: ${element.dataset.content}`);
+      return;
+    }
+    const nextValue = value.replaceAll('{price}', formattedPrice);
+    if (element.dataset.contentAttribute) element.setAttribute(element.dataset.contentAttribute, nextValue);
+    else element.textContent = nextValue;
   });
 }
 
@@ -172,8 +173,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   slider.addEventListener('input', () => { quantity.value = slider.value; updateBrief(); });
   quantity.addEventListener('input', () => {
-    const value = Math.max(1, Number(quantity.value) || 1);
+    const value = Math.max(1, Math.trunc(Number(quantity.value) || 1));
     if (value <= 100) slider.value = String(value);
+    updateBrief();
+  });
+  quantity.addEventListener('change', () => {
+    const clamped = Math.min(100000, Math.max(1, Math.trunc(Number(quantity.value) || 1)));
+    quantity.value = String(clamped);
+    slider.value = String(Math.min(100, clamped));
     updateBrief();
   });
   location.addEventListener('input', updateBrief);
@@ -189,10 +196,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  fetch('/api/settings', { headers: { Accept: 'application/json' } }).then((response) => {
+  const settingsController = new AbortController();
+  const settingsTimeout = setTimeout(() => settingsController.abort(), 6000);
+  fetch('/api/settings', { headers: { Accept: 'application/json' }, signal: settingsController.signal }).then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
-  }).then((result) => {
+  }).finally(() => clearTimeout(settingsTimeout)).then((result) => {
     const data = result.data;
     if (!result.success || !data || typeof data.is_stock_ready !== 'boolean' || !data.content?.contact) throw new Error('Settings tidak valid');
     pricePerKg = Number(data.price_per_kg) || 0;
@@ -238,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileStock) mobileStock.textContent = data.is_stock_ready ? 'Pasokan siap dijadwalkan' : 'Tanyakan ketersediaan kepada sales';
 
     const updated = new Date(data.updated_at);
-    document.getElementById('operations-date').textContent = Number.isNaN(updated.getTime()) ? 'Konfirmasi tim sales' : new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(updated);
+    document.getElementById('operations-date').textContent = Number.isNaN(updated.getTime()) ? 'Konfirmasi tim sales' : new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(updated);
 
     const cta = document.getElementById('order-whatsapp');
     cta.textContent = data.is_stock_ready ? 'Tanyakan pasokan via WhatsApp' : 'Cek ketersediaan via WhatsApp';

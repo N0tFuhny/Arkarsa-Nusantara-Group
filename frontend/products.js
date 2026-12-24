@@ -112,8 +112,18 @@ function showRequestError(message) {
   requestMessage.classList.add('is-error');
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function loadProductSettings() {
-  const response = await fetch('/api/settings', { headers: { Accept: 'application/json' } });
+  const response = await fetchWithTimeout('/api/settings', { headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
   const result = await response.json();
@@ -159,9 +169,11 @@ async function loadProductSettings() {
     : 'Dikonfirmasi tim sales';
   document.getElementById('product-region').textContent = productState.areaServed;
   const productImage = document.getElementById('product-main-image');
-  loadSiteImage(productImage, 'product-main').catch((error) => {
-    console.warn('Gagal memuat gambar produk:', error);
-  });
+  if (productImage && typeof loadSiteImage === 'function') {
+    loadSiteImage(productImage, 'product-main').catch((error) => {
+      console.warn('Gagal memuat gambar produk:', error);
+    });
+  }
 
   const readyStockText = data.content.stock?.readyLabel || 'Pasokan siap dijadwalkan';
   const unavailableStockText = data.content.stock?.unavailableLabel || 'Tanyakan ketersediaan kepada sales';
@@ -192,8 +204,8 @@ productForm.addEventListener('submit', (event) => {
 
   const formData = new FormData(productForm);
   const buyerWhatsapp = String(formData.get('buyerWhatsapp')).trim();
-  const whatsappDigits = buyerWhatsapp.replace(/\D/g, '');
-  if (!/^[0-9]{8,20}$/.test(buyerWhatsapp) || !/^\d{8,15}$/.test(whatsappDigits)) {
+  const whatsappNormalized = buyerWhatsapp.replace(/[\s\-()]/g, '').replace(/^\+/, '');
+  if (!/^\d{8,15}$/.test(whatsappNormalized)) {
     showRequestError('Nomor WhatsApp belum sesuai. Masukkan 8 hingga 15 digit, misalnya 081234567890.');
     return;
   }
@@ -235,9 +247,41 @@ productForm.addEventListener('submit', (event) => {
 
   const whatsappUrl = `https://wa.me/${productState.whatsappNumber}?text=${encodeURIComponent(message)}`;
   const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  if (whatsappWindow) whatsappWindow.opener = null;
-  requestMessage.textContent = 'Draf permintaan sudah dibuka di WhatsApp. Periksa rinciannya, lalu kirim pesan kepada tim sales.';
+  if (whatsappWindow) {
+    whatsappWindow.opener = null;
+    requestMessage.textContent = 'Draf permintaan sudah dibuka di WhatsApp. Periksa rinciannya, lalu kirim pesan kepada tim sales.';
+    return;
+  }
+  const manualLink = document.createElement('a');
+  manualLink.href = whatsappUrl;
+  manualLink.target = '_blank';
+  manualLink.rel = 'noopener noreferrer';
+  manualLink.textContent = 'Buka WhatsApp secara manual';
+  requestMessage.replaceChildren(
+    document.createTextNode('Browser memblokir jendela otomatis. '),
+    manualLink,
+    document.createTextNode(' untuk mengirim draf permintaan ke tim sales.')
+  );
 });
+
+async function loadFallbackProductSettings() {
+  const response = await fetchWithTimeout('/site-content.json', { headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const result = await response.json();
+  const defaults = result.defaults;
+  const fallbackNumber = defaults?.contact?.whatsappNumber;
+  const fallbackTemplate = defaults?.products?.requestWhatsappTemplate;
+  if (!/^\d{8,15}$/.test(fallbackNumber) || typeof fallbackTemplate !== 'string' || !isValidRequestTemplate(fallbackTemplate)) {
+    throw new Error('Konfigurasi fallback produk tidak valid');
+  }
+  productState.whatsappNumber = fallbackNumber;
+  productState.requestTemplate = fallbackTemplate;
+  productState.areaServed = defaults.seo?.areaServed || 'Jabodetabek';
+  requestButton.disabled = false;
+  requestMessage.textContent = 'Harga live sedang tidak tersedia. Anda tetap dapat mengirim rincian kebutuhan ke WhatsApp tim sales.';
+  requestMessage.classList.remove('is-error');
+  updateRequestPreview();
+}
 
 loadProductSettings().catch((error) => {
   document.getElementById('product-price-kg').textContent = 'Konfirmasi sales';
@@ -245,6 +289,9 @@ loadProductSettings().catch((error) => {
   document.getElementById('request-price-summary').textContent = 'Dikonfirmasi tim sales';
   document.getElementById('product-stock-label').textContent = 'Tanyakan ketersediaan kepada sales';
   document.getElementById('product-stock-label').parentElement.classList.add('is-check');
-  showRequestError('Harga atau kontak sales belum dapat dimuat. Muat ulang halaman untuk mencoba kembali.');
   console.warn('Gagal memuat informasi produk dari API:', error);
+  loadFallbackProductSettings().catch((fallbackError) => {
+    showRequestError('Harga atau kontak sales belum dapat dimuat. Muat ulang halaman untuk mencoba kembali.');
+    console.warn('Gagal memuat fallback produk:', fallbackError);
+  });
 });

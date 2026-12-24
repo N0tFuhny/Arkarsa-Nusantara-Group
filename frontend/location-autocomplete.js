@@ -108,6 +108,7 @@
     let activeIndex = -1;
     let currentResults = [];
     let suppressSearch = false;
+    let searchTimer = 0;
 
     function closeSuggestions(clearStatus = false) {
       list.hidden = true;
@@ -216,7 +217,8 @@
         return;
       }
       delete input.dataset.locationCode;
-      updateSuggestions();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(updateSuggestions, 120);
     });
     input.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowDown' && !list.hidden) {

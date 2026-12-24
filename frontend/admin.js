@@ -8,7 +8,16 @@ const updateForm = document.getElementById('form-update');
 const loginMessage = document.getElementById('login-message');
 const updateMessage = document.getElementById('update-message');
 let contentConfig = null;
+let isDirty = false;
 const KILOGRAMS_PER_CRATE = 15;
+
+updateForm.addEventListener('input', () => { isDirty = true; });
+updateForm.addEventListener('change', () => { isDirty = true; });
+window.addEventListener('beforeunload', (event) => {
+  if (!isDirty || !authToken) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
 
 const pricePerKgInput = document.getElementById('input-price-kg');
 const pricePerCrateInput = document.getElementById('input-price-crate');
@@ -473,6 +482,7 @@ updateForm.addEventListener('submit', async (event) => {
         content
       })
     });
+    isDirty = false;
     showMessage(updateMessage, result.message || 'Pengaturan berhasil diperbarui.');
   } catch (error) {
     showMessage(updateMessage, error.message, true);
@@ -481,6 +491,7 @@ updateForm.addEventListener('submit', async (event) => {
 
 document.getElementById('btn-logout').addEventListener('click', () => {
   authToken = null;
+  isDirty = false;
   updateForm.reset();
   loginView.classList.remove('hidden');
   dashboardView.classList.add('hidden');

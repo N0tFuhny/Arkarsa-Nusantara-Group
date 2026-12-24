@@ -506,7 +506,7 @@ app.use((req, res, next) => {
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-klDZ+MHDgqdRkIdtgvA7buRk11V2u1vDrhccKJ1qamE='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; upgrade-insecure-requests"
+    'Content-Security-Policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-nPq3HNU7MnXGWCP6kq4vejbibpk76dksRQQi5IVPEUQ='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; upgrade-insecure-requests"
   });
   if (IS_PRODUCTION && req.secure) {
     res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -603,6 +603,11 @@ app.delete('/api/admin/media/:key', (req, res, next) => authenticateToken(req, r
 // -------------------------------------------------------------
 // 1. PUBLIC ENDPOINT: Diambil oleh Landing Page (index.html)
 // -------------------------------------------------------------
+app.get('/api/health', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ success: true, status: 'ok' });
+});
+
 app.get('/api/settings', async (req, res) => {
   try {
     const result = await runQuery(
@@ -611,6 +616,7 @@ app.get('/api/settings', async (req, res) => {
     if (result.rows.length === 0) {
       return res.status(404).json({ success: false, message: 'Data setting tidak ditemukan' });
     }
+    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
     res.json({
       success: true,
       data: {
@@ -739,12 +745,13 @@ app.put('/api/admin/settings', authenticateToken, async (req, res) => {
   const calculatedCratePrice = price_per_kg * 15;
   if (
     !Number.isSafeInteger(price_per_kg) ||
-    price_per_kg <= 0 ||
+    price_per_kg < 1000 ||
+    price_per_kg > 1000000 ||
     !Number.isSafeInteger(calculatedCratePrice) ||
     (price_per_crate !== undefined && price_per_crate !== calculatedCratePrice) ||
     typeof is_stock_ready !== 'boolean'
   ) {
-    return res.status(400).json({ success: false, message: 'Harga atau status stok tidak valid' });
+    return res.status(400).json({ success: false, message: 'Harga per kg harus antara Rp 1.000 sampai Rp 1.000.000 dan status stok harus valid' });
   }
   if (
     content !== undefined &&
@@ -823,6 +830,9 @@ const publicFiles = {
   '/Artifacts/image_2-optimized.webp': 'Artifacts/image_2-optimized.webp',
   '/Artifacts/image_3-optimized.webp': 'Artifacts/image_3-optimized.webp',
   '/Artifacts/image_4-optimized.webp': 'Artifacts/image_4-optimized.webp',
+  '/Artifacts/image_5-optimized.webp': 'Artifacts/image_5-optimized.webp',
+  '/robots.txt': 'robots.txt',
+  '/sitemap.xml': 'sitemap.xml',
   '/arkarsa_nusantara_group_logo.jpeg': 'Artifacts/arkarsa_nusantara_group_logo.jpeg'
 };
 
@@ -836,6 +846,22 @@ app.get(Object.keys(publicFiles), (req, res, next) => {
   res.sendFile(path.join(frontendRoot, publicFiles[req.path]), (err) => {
     if (err) next(err);
   });
+});
+
+app.use((req, res) => {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ success: false, message: 'Endpoint tidak ditemukan.' });
+  }
+  return res.status(404).sendFile(path.join(frontendRoot, '404.html'));
+});
+
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({ success: false, message: 'Format JSON tidak valid.' });
+  }
+  console.error('Unhandled server error:', err);
+  return res.status(500).json({ success: false, message: 'Terjadi kesalahan pada server.' });
 });
 
 // Start Server
