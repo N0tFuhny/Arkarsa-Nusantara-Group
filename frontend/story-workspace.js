@@ -133,7 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const amount = document.getElementById('order-estimate');
   let pricePerKg = 0;
   let pricePerCrate = 0;
-  let whatsappNumber = '6281278060632';
+  let whatsappNumber = '';
+  const simulatorOpenedAt = Date.now();
+  const simulatorHoneypot = document.getElementById('order-website');
   const formatRupiah = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
 
   function updateBrief() {
@@ -168,8 +170,29 @@ document.addEventListener('DOMContentLoaded', () => {
     ].join('\n');
 
     brief.textContent = message;
-    document.getElementById('order-whatsapp').href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    const whatsappCta = document.getElementById('order-whatsapp');
+    if (whatsappNumber) {
+      whatsappCta.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
   }
+
+  document.getElementById('order-whatsapp').addEventListener('click', (event) => {
+    const feedback = document.getElementById('order-feedback');
+    if (simulatorHoneypot && simulatorHoneypot.value.trim()) {
+      event.preventDefault();
+      feedback.textContent = 'Permintaan tidak dapat diproses otomatis. Silakan muat ulang halaman dan coba lagi.';
+      return;
+    }
+    if (Date.now() - simulatorOpenedAt < 2000) {
+      event.preventDefault();
+      feedback.textContent = 'Mohon periksa ringkasan pesanan sebentar sebelum mengirim ke WhatsApp.';
+      return;
+    }
+    if (!whatsappNumber) {
+      event.preventDefault();
+      feedback.textContent = 'Nomor WhatsApp sales sedang dimuat. Silakan coba beberapa saat lagi.';
+    }
+  });
 
   slider.addEventListener('input', () => { quantity.value = slider.value; updateBrief(); });
   quantity.addEventListener('input', () => {
@@ -264,6 +287,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('story-stage-price').textContent = 'Harga harian dikonfirmasi tim sales';
     document.getElementById('mobile-stock-label').textContent = 'Tanyakan ketersediaan kepada tim sales';
     amount.textContent = 'Harga harian dikonfirmasi tim sales';
-    updateBrief();
+    fetch('/site-content.json', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        const fallbackNumber = cfg?.defaults?.contact?.whatsappNumber;
+        if (typeof fallbackNumber === 'string' && /^\d{8,15}$/.test(fallbackNumber)) {
+          whatsappNumber = fallbackNumber;
+        }
+        updateBrief();
+      })
+      .catch(() => updateBrief());
   });
 });
